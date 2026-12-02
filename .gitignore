@@ -40,3 +40,13 @@ dump/
 
 # NCBI genomic-context fetch cache (raw responses; regenerated, not committed)
 data-pipeline/ncbi_cache/
+
+# Impeccable (design tooling). PRODUCT.md, DESIGN.md, .impeccable/config.json,
+# .impeccable/design.json, .impeccable/surfaces/ and .impeccable/critique/ignore.md are
+# committed; per-developer config and runtime output are not.
+.impeccable/config.local.json
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/critique/*
+!.impeccable/critique/ignore.md
