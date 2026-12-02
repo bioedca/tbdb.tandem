@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T23:00:00Z",
+  "title": "Design System: tbdb.tandem",
+  "extensions": {
+    "colorMeta": {
+      "brand": {
+        "role": "primary",
+        "displayName": "Forest Ink",
+        "canonical": "#193932",
+        "tonalRamp": [
+          "#1a322d",
+          "#2e5c52",
+          "#3f8878",
+          "#52b39d",
+          "#7fc3b4",
+          "#aad4cb",
+          "#d4e8e4",
+          "#eff6f4"
+        ]
+      },
+      "brand-strong": {
+        "role": "primary",
+        "displayName": "Deep Ink",
+        "canonical": "#102621",
+        "tonalRamp": [
+          "#1a332d",
+          "#2d5d52",
+          "#3e8978",
+          "#4fb59e",
+          "#7dc4b4",
+          "#a9d5cb",
+          "#d3e8e4",
+          "#eef6f4"
+        ]
+      },
+      "brand-subtle": {
+        "role": "primary",
+        "displayName": "Celadon Wash",
+        "canonical": "#dce8e6",
+        "tonalRamp": [
+          "#202d2a",
+          "#39514d",
+          "#507770",
+          "#689c93",
+          "#8fb3ad",
+          "#b4cac7",
+          "#d9e3e1",
+          "#f0f4f4"
+        ]
+      },
+      "brand-on-dark": {
+        "role": "primary",
+        "displayName": "Light Celadon",
+        "canonical": "#acd8ce",
+        "tonalRamp": [
+          "#1b312c",
+          "#2f5a51",
+          "#428576",
+          "#55af9a",
+          "#81c0b2",
+          "#acd3ca",
+          "#d5e7e3",
+          "#eff6f4"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Forest Ink",
+        "canonical": "#193932",
+        "tonalRamp": [
+          "#1a322d",
+          "#2e5c52",
+          "#3f8878",
+          "#52b39d",
+          "#7fc3b4",
+          "#aad4cb",
+          "#d4e8e4",
+          "#eff6f4"
+        ]
+      },
+      "body": {
+        "role": "neutral",
+        "displayName": "Body Ink",
+        "canonical": "#2b433b",
+        "tonalRamp": [
+          "#202d28",
+          "#385249",
+          "#4f786a",
+          "#679d8b",
+          "#8eb4a7",
+          "#b3cbc3",
+          "#d8e3e0",
+          "#f0f4f3"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Moss Grey",
+        "canonical": "#526456",
+        "tonalRamp": [
+          "#232925",
+          "#3f4b42",
+          "#5a6d5e",
+          "#768e7b",
+          "#98a99c",
+          "#bac5bc",
+          "#dbe0dc",
+          "#f1f3f2"
+        ]
+      },
+      "control": {
+        "role": "neutral",
+        "displayName": "Control Line",
+        "canonical": "#758a75",
+        "tonalRamp": [
+          "#242924",
+          "#404a40",
+          "#5c6b5c",
+          "#788c78",
+          "#99a899",
+          "#bbc4bb",
+          "#dce0dc",
+          "#f1f3f1"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "#b2bca9",
+        "tonalRamp": [
+          "#262a22",
+          "#444c3d",
+          "#636f58",
+          "#819173",
+          "#a0ab96",
+          "#bfc6b9",
+          "#dee1db",
+          "#f2f3f1"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#cdd5c5",
+        "tonalRamp": [
+          "#262b21",
+          "#454e3b",
+          "#637255",
+          "#82966e",
+          "#a1af93",
+          "#bfc8b7",
+          "#dee2da",
+          "#f2f4f1"
+        ]
+      },
+      "surface-subtle": {
+        "role": "neutral",
+        "displayName": "Sage Tint",
+        "canonical": "#e4ecd9",
+        "tonalRamp": [
+          "#28301c",
+          "#485931",
+          "#688244",
+          "#89ab59",
+          "#a5be84",
+          "#c2d1ad",
+          "#dfe6d5",
+          "#f3f5ef"
+        ]
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "Sage Paper",
+        "canonical": "#f1f4eb",
+        "tonalRamp": [
+          "#292f1d",
+          "#4b5634",
+          "#6c7e48",
+          "#8ea65e",
+          "#a9ba87",
+          "#c4cfb0",
+          "#e0e5d6",
+          "#f3f5f0"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Raised Paper",
+        "canonical": "#f6f8f1",
+        "tonalRamp": [
+          "#2b301c",
+          "#4d5931",
+          "#718244",
+          "#94ab59",
+          "#adbe84",
+          "#c7d1ad",
+          "#e2e6d5",
+          "#f4f5ef"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Panel Paper",
+        "canonical": "#fafbf7",
+        "tonalRamp": [
+          "#2b301c",
+          "#4f5931",
+          "#738244",
+          "#97ab59",
+          "#afbe84",
+          "#c8d1ad",
+          "#e2e6d5",
+          "#f4f5ef"
+        ]
+      },
+      "chrome": {
+        "role": "neutral",
+        "displayName": "Ink Surface",
+        "canonical": "#193932",
+        "tonalRamp": [
+          "#1a322d",
+          "#2e5c52",
+          "#3f8878",
+          "#52b39d",
+          "#7fc3b4",
+          "#aad4cb",
+          "#d4e8e4",
+          "#eff6f4"
+        ]
+      },
+      "chrome-fg": {
+        "role": "neutral",
+        "displayName": "Paper on Ink",
+        "canonical": "#f1f4eb",
+        "tonalRamp": [
+          "#292f1d",
+          "#4b5634",
+          "#6c7e48",
+          "#8ea65e",
+          "#a9ba87",
+          "#c4cfb0",
+          "#e0e5d6",
+          "#f3f5f0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "hero": {
+        "displayName": "Hero",
+        "purpose": "One page title per route."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "KPI and stat numbers, mono."
+      },
+      "h2": {
+        "displayName": "H2",
+        "purpose": "Every card and section title."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Standfirst under a page title."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Controls, table cells."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Hints and the 12px floor."
+      },
+      "data-label": {
+        "displayName": "Data label",
+        "purpose": "Mono capital label over a measurement."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Exponential ease-out for colour transitions."
+      },
+      {
+        "name": "fast",
+        "value": "150ms",
+        "purpose": "Hover and focus colour changes."
+      },
+      {
+        "name": "base",
+        "value": "200ms",
+        "purpose": "Button fills, cross-filter fades."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "2xl",
+        "value": "1536px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink fill, paper text. The main action in a panel.",
+      "html": "<button class=\"ds-btn-primary\">Download script</button>",
+      "css": ".ds-btn-primary{font:600 14px/1.25 \"Manrope Variable\",system-ui,sans-serif;padding:8px 14px;border-radius:5px;border:1px solid var(--color-brand);background:var(--color-brand);color:var(--color-page);cursor:pointer;transition:background-color .2s cubic-bezier(.16,1,.3,1)}.ds-btn-primary:hover{background:var(--color-brand-strong);border-color:var(--color-brand-strong)}.ds-btn-primary:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Outline at control contrast; secondary actions.",
+      "html": "<button class=\"ds-btn-ghost\">Export CSV</button>",
+      "css": ".ds-btn-ghost{font:600 14px/1.25 \"Manrope Variable\",system-ui,sans-serif;padding:8px 14px;border-radius:5px;border:1px solid var(--color-control);background:transparent;color:var(--color-ink);cursor:pointer;transition:background-color .2s cubic-bezier(.16,1,.3,1),border-color .2s cubic-bezier(.16,1,.3,1)}.ds-btn-ghost:hover{border-color:var(--color-brand);background:var(--color-surface-subtle)}.ds-btn-ghost:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Panel paper with a control outline.",
+      "html": "<input class=\"ds-input\" type=\"search\" placeholder=\"Search loci…\">",
+      "css": ".ds-input{font:500 14px/1.25 \"Manrope Variable\",system-ui,sans-serif;padding:8px 12px;border-radius:5px;border:1px solid var(--color-control);background:var(--color-surface);color:var(--color-ink);width:16rem}.ds-input::placeholder{color:var(--color-muted);font-weight:400}.ds-input:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Text links; the current page is ink on a sage pill.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-on\" href=\"#\">Dashboard</a><a href=\"#\">Browse</a><a href=\"#\">Similarity map</a></nav>",
+      "css": ".ds-nav{display:flex;gap:4px;font:600 14px/1.25 \"Manrope Variable\",system-ui,sans-serif}.ds-nav a{padding:6px 10px;border-radius:5px;color:var(--color-muted);text-decoration:none;transition:color .15s cubic-bezier(.16,1,.3,1)}.ds-nav a:hover{color:var(--color-ink)}.ds-nav a.ds-nav-on{color:var(--color-ink);background:var(--color-surface-subtle)}.ds-nav a:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}"
+    },
+    {
+      "name": "Facet Chip",
+      "kind": "chip",
+      "refersTo": "facet-chip",
+      "description": "One active filter, removable.",
+      "html": "<span class=\"ds-chip\"><i></i><span>specifier:</span><b>TRP</b></span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:6px;font:400 14px/1.25 \"Manrope Variable\",system-ui,sans-serif;padding:3px 8px;border:1px solid var(--color-hairline-strong);border-radius:4px;background:var(--color-surface);color:var(--color-ink)}.ds-chip span{color:var(--color-muted)}.ds-chip b{font-weight:600}.ds-chip i{width:12px;height:12px;border-radius:3px;background:#9333ea}"
+    },
+    {
+      "name": "Badge",
+      "kind": "chip",
+      "refersTo": "badge-high",
+      "description": "High confidence is the one filled badge.",
+      "html": "<span class=\"ds-badge ds-badge-high\">high</span> <span class=\"ds-badge\">low</span>",
+      "css": ".ds-badge{font:600 12px/1.3 \"Manrope Variable\",system-ui,sans-serif;padding:2px 6px;border-radius:4px;border:1px solid var(--color-hairline-strong);color:var(--color-muted)}.ds-badge-high{background:var(--color-surface-subtle);color:var(--color-ink)}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Panel paper, hairline border, no shadow.",
+      "html": "<section class=\"ds-card\"><header><h2>Specificity overview</h2></header><div>Charts sit on the lightest surface.</div></section>",
+      "css": ".ds-card{background:var(--color-surface);border:1px solid var(--color-hairline);border-radius:9px;font:400 14px/1.4 \"Manrope Variable\",system-ui,sans-serif;color:var(--color-body)}.ds-card header{padding:16px 24px;border-bottom:1px solid var(--color-hairline)}.ds-card h2{margin:0;font-size:21px;font-weight:600;letter-spacing:-.025em;color:var(--color-ink)}.ds-card div{padding:20px 24px}"
+    },
+    {
+      "name": "KPI Cell",
+      "kind": "custom",
+      "refersTo": "kpi-cell",
+      "description": "Mono data label over a mono number.",
+      "html": "<div class=\"ds-kpi\"><div class=\"ds-kpi-l\">LOCI</div><div class=\"ds-kpi-v\">470</div><div class=\"ds-kpi-h\">tandem T-box loci</div></div>",
+      "css": ".ds-kpi{background:var(--color-surface);border:1px solid var(--color-hairline);border-radius:9px;padding:16px 20px;width:12rem}.ds-kpi-l{font:500 12px/1.3 \"JetBrains Mono Variable\",ui-monospace,monospace;letter-spacing:.06em;color:var(--color-muted)}.ds-kpi-v{font:600 32px/1 \"JetBrains Mono Variable\",ui-monospace,monospace;color:var(--color-ink);margin-top:8px}.ds-kpi-h{font:400 14px/1.35 \"Manrope Variable\",system-ui,sans-serif;color:var(--color-muted);margin-top:6px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Field Notebook",
+    "overview": "A researcher's notebook: sage-tinted paper, one forest ink, ruled lines. Everything the interface\ndraws is ink on paper, so the only saturated colour on any screen is the data itself. The twenty\namino-acid colours, the stem colours and the function classes are the pigment; the interface is the\npage they are plotted on.\n\nThe mood is calm and exact. Structure comes from hairlines and from three bands of paper (page,\npanel, sage tint), never from shadow. Type is confident at the top of a page and small and even\nbelow it. The monospace face appears only where there is data to read.\n\nDensity stays high. The dashboard keeps its wide container and its stacked panels, because the\ncharts need the room.",
+    "keyCharacteristics": [
+      "Sage paper and forest ink, with no chromatic accent in the interface.",
+      "Hairlines in place of shadows; no `box-shadow` anywhere.",
+      "Manrope for the interface, JetBrains Mono reserved for data.",
+      "Small radii: 4px, 5px and 9px.",
+      "Interaction marked by ink, weight, underline, border or fill.",
+      "Data colours untouched and always on the lightest surface."
+    ],
+    "rules": [
+      {
+        "name": "The Chrome and Data Rule",
+        "body": "Interface colour never overlaps data colour. `assertChromeDataDisjoint()` in `src/lib/color.ts` proves it: the four `brand` inks sit at least 20 degrees of hue from every specifier colour (measured 23.6), and every neutral is less saturated than the least saturated specifier (0.45 against 0.64). The reference's exact ink (`#19392e`, hue 159.4) misses the hue clause by 3.4 degrees, so this system's ink is `#193932` (hue 166.9): four steps of blue, not visible to the eye, and the proof holds as written.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Accent Rule",
+        "body": "The reference's sage fill and rust alarm are not part of this system. They sit on top of the aliphatic greens and the polar oranges, and in the reference they mean something in exactly the places this app puts specifier colour. Nothing in the interface is sage-filled or rust.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lightest Surface Rule",
+        "body": "Charts, trees, matrices and sequence views sit on `surface`. The pale limes (GLY, VAL) lose contrast on every step toward the sage tint.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Ramp Rule",
+        "body": "Size alone orders the tiers at every width: hero, display, h2, lead, body, small, caption.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Is Data Rule",
+        "body": "If it is not a number, an identifier, a sequence or the label of a measurement, it is not in the mono face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tone Not Weight Rule",
+        "body": "Emphasis inside a heading or the wordmark comes from stepping one part down to `muted`, not from a second colour.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "A surface is separated by a 1px rule or a change of paper, never by a shadow, a gradient or a texture.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep every chart, tree and sequence view on panel paper.",
+      "**Do** mark interaction with ink, weight, underline, border or fill.",
+      "**Do** give form controls the `control` outline so their boundary reaches 3:1.",
+      "**Do** set numbers, identifiers and sequences in the mono face with tabular figures.",
+      "**Do** keep text at or above 12px and at AA contrast on the surface it sits on."
+    ],
+    "donts": [
+      "**Don't** add a shadow, gradient, texture or dark bar.",
+      "**Don't** use sage, rust or any specifier hue for a control, badge or status.",
+      "**Don't** put a chart on the sage tint.",
+      "**Don't** change a colour in `src/lib/color.ts` to suit the interface.",
+      "**Don't** let prose run the full container width."
+    ]
+  }
+}

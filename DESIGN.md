@@ -1,29 +1,30 @@
 ---
 name: tbdb.tandem
-description: Static explorer for the 470 tandem T-box riboswitch loci (system as shipped in v1.0.1, before the Tortuga restyle)
+description: Static explorer for the 470 tandem T-box riboswitch loci, set on sage paper in forest ink
 colors:
-  brand: "#15677d"
-  brand-strong: "#0e5364"
-  brand-subtle: "#e4f1f4"
-  brand-on-dark: "#5ec2d6"
-  ink: "#0d1726"
-  body: "#3a4656"
-  muted: "#5d6b7d"
-  hairline: "#dce2ea"
-  hairline-strong: "#cdd5e0"
-  surface: "#ffffff"
-  surface-raised: "#fafbfd"
-  surface-subtle: "#eef1f5"
-  page: "#f3f5f8"
-  chrome: "#11313d"
-  chrome-fg: "#dbe7ec"
+  brand: "#193932"
+  brand-strong: "#102621"
+  brand-subtle: "#dce8e6"
+  brand-on-dark: "#acd8ce"
+  ink: "#193932"
+  body: "#2b433b"
+  muted: "#526456"
+  control: "#758a75"
+  hairline-strong: "#b2bca9"
+  hairline: "#cdd5c5"
+  surface-subtle: "#e4ecd9"
+  page: "#f1f4eb"
+  surface-raised: "#f6f8f1"
+  surface: "#fafbf7"
+  chrome: "#193932"
+  chrome-fg: "#f1f4eb"
 typography:
   hero:
-    fontFamily: "Inter Variable, Inter Fallback, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Manrope Variable, Manrope Fallback, ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(1.875rem, 1.3rem + 2.2vw, 2.625rem)"
     fontWeight: 600
-    lineHeight: 1.05
-    letterSpacing: "-0.011em"
+    lineHeight: 1.08
+    letterSpacing: "-0.035em"
   display:
     fontFamily: "JetBrains Mono Variable, ui-monospace, monospace"
     fontSize: "clamp(1.625rem, 1.35rem + 1.4vw, 2.125rem)"
@@ -31,199 +32,295 @@ typography:
     lineHeight: 1.05
     letterSpacing: "-0.01em"
   h2:
-    fontFamily: "Inter Variable, Inter Fallback, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Manrope Variable, Manrope Fallback, ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(1.1875rem, 1rem + 0.8vw, 1.4375rem)"
     fontWeight: 600
-    lineHeight: 1.25
-    letterSpacing: "-0.006em"
+    lineHeight: 1.2
+    letterSpacing: "-0.025em"
   lead:
-    fontFamily: "Inter Variable, Inter Fallback, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Manrope Variable, Manrope Fallback, ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(1.0625rem, 0.95rem + 0.5vw, 1.1875rem)"
-    lineHeight: 1.6
+    fontWeight: 400
+    lineHeight: 1.65
   body:
-    fontFamily: "Inter Variable, Inter Fallback, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Manrope Variable, Manrope Fallback, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
+    fontWeight: 400
     lineHeight: "1.5rem"
   small:
+    fontFamily: "Manrope Variable, Manrope Fallback, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.875rem"
     lineHeight: "1.25rem"
   caption:
+    fontFamily: "Manrope Variable, Manrope Fallback, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.75rem"
     lineHeight: "1rem"
+  data-label:
+    fontFamily: "JetBrains Mono Variable, ui-monospace, monospace"
+    fontSize: "0.75rem"
+    fontWeight: 500
+    lineHeight: "1rem"
+    letterSpacing: "0.06em"
 rounded:
-  sm: "0.375rem"
-  md: "0.5rem"
-  panel: "0.625rem"
+  sm: "0.25rem"
+  md: "0.3125rem"
+  panel: "0.5625rem"
 components:
   button-primary:
     backgroundColor: "{colors.brand}"
-    textColor: "{colors.surface}"
+    textColor: "{colors.page}"
     rounded: "{rounded.md}"
-    padding: "6px 12px"
+    padding: "8px 14px"
   button-primary-hover:
     backgroundColor: "{colors.brand-strong}"
   button-ghost:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.body}"
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
     rounded: "{rounded.md}"
-    padding: "6px 12px"
+    padding: "8px 14px"
   button-ghost-hover:
-    backgroundColor: "{colors.brand-subtle}"
-    textColor: "{colors.brand-strong}"
+    backgroundColor: "{colors.surface-subtle}"
   card:
     backgroundColor: "{colors.surface}"
     rounded: "{rounded.panel}"
     padding: "20px 24px"
-  badge-high:
-    backgroundColor: "{colors.brand-subtle}"
-    textColor: "{colors.brand-strong}"
-    rounded: "{rounded.sm}"
-    padding: "2px 6px"
   kpi-cell:
-    backgroundColor: "{colors.surface-raised}"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     padding: "16px 20px"
+  badge-high:
+    backgroundColor: "{colors.surface-subtle}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: "2px 6px"
+  badge-outline:
+    backgroundColor: "transparent"
+    textColor: "{colors.muted}"
+    rounded: "{rounded.sm}"
+    padding: "2px 6px"
+  facet-chip:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: "2px 4px 2px 8px"
+  input:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    padding: "8px 12px"
+  segmented-tab-active:
+    backgroundColor: "{colors.brand}"
+    textColor: "{colors.page}"
+    rounded: "{rounded.sm}"
+    padding: "6px 12px"
+  tooltip:
+    backgroundColor: "{colors.chrome}"
+    textColor: "{colors.chrome-fg}"
+    rounded: "{rounded.md}"
+    padding: "8px 12px"
 ---
 
 # Design System: tbdb.tandem
 
-This file records the system as it shipped in v1.0.1, captured before the restyle to the "Tortuga"
-reference. The next commit on this branch replaces it with the target system; this version stays in
-history as the before picture.
+The target system for the restyle to the Impeccable gallery reference "Tortuga". It replaces the
+teal "Slate Instrument" system, which is preserved in this file's history. The reference is a
+landing page and this is a dense data tool, so the system transfers and the page layout does not.
 
 ## Overview
 
-**Creative North Star: "The Slate Instrument"**
+**Creative North Star: "The Field Notebook"**
 
-The app presents itself as a calibrated lab instrument. A deep anodized-teal bar sits across the
-top and bottom like machined metal, the page is cool blue-grey graph paper with a faint dot grid,
-and white panels are lifted off it with layered, cool-tinted shadows. One teal accent marks every
-interactive affordance. Numbers and identifiers are set in a monospace face with tabular figures so
-they read as a meter.
+A researcher's notebook: sage-tinted paper, one forest ink, ruled lines. Everything the interface
+draws is ink on paper, so the only saturated colour on any screen is the data itself. The twenty
+amino-acid colours, the stem colours and the function classes are the pigment; the interface is the
+page they are plotted on.
 
-Density is high. The dashboard stacks a six-cell KPI strip, three coordinated chart panels and a
-faceted table in one scrolling column that widens to fill very large screens.
+The mood is calm and exact. Structure comes from hairlines and from three bands of paper (page,
+panel, sage tint), never from shadow. Type is confident at the top of a page and small and even
+below it. The monospace face appears only where there is data to read.
+
+Density stays high. The dashboard keeps its wide container and its stacked panels, because the
+charts need the room.
 
 **Key Characteristics:**
-- Cool slate neutrals with a single teal accent, chosen 28.5 degrees of hue away from the nearest
-  amino-acid data colour.
-- White cards with a hairline border and a two-layer shadow.
-- A dark teal header and footer bar with a subtle gradient and inner sheen.
-- Inter for interface text, JetBrains Mono for data.
-- A fluid, strictly ordered type ramp with a 12px floor.
+- Sage paper and forest ink, with no chromatic accent in the interface.
+- Hairlines in place of shadows; no `box-shadow` anywhere.
+- Manrope for the interface, JetBrains Mono reserved for data.
+- Small radii: 4px, 5px and 9px.
+- Interaction marked by ink, weight, underline, border or fill.
+- Data colours untouched and always on the lightest surface.
 
 ## Colors
 
-Cool, low-saturation neutrals carry the interface; one teal carries interaction; saturated hues are
-reserved for data.
+One ink, four papers, three rules. Saturated colour belongs to the data.
 
 ### Primary
-- **Anodized Teal** (`brand`): links, focus rings, primary buttons, active facet and segmented
-  control fills, slider thumbs, progress bars.
-- **Deep Teal** (`brand-strong`): hover, pressed and visited states.
-- **Teal Wash** (`brand-subtle`): selected-state wells and the high-confidence badge.
-- **Light Teal** (`brand-on-dark`): the wordmark suffix and active nav underline on the dark bar.
+- **Forest Ink** (`brand`, `ink`): all strong text, links, focus rings, primary button fills, the
+  active tab pill, slider and checkbox fills, in-chart selection outlines.
+- **Deep Ink** (`brand-strong`): hover and pressed states of ink-filled controls.
+- **Celadon Wash** (`brand-subtle`): pressed and selected wells.
+- **Light Celadon** (`brand-on-dark`): the second bar of the mark and other small marks on an ink
+  surface.
 
 ### Neutral
-- **Cool Near-Black** (`ink`): headings, KPI numbers, the tooltip surface.
-- **Cool Slate** (`body`): body text.
-- **Blue-Slate** (`muted`): secondary text, captions, axis labels.
-- **Blue-Grey Hairline** (`hairline`, `hairline-strong`): 1px rules, card borders, cell dividers.
-- **White** (`surface`), **Near-White** (`surface-raised`), **Cool Inset** (`surface-subtle`):
-  cards, the KPI row, table headers and code wells.
-- **Instrument Paper** (`page`): the page background, with a 22px dot lattice and a soft teal
-  top-light.
-- **Chrome Teal** (`chrome`, `chrome-fg`): the header and footer bar and its text.
+- **Body Ink** (`body`): running text.
+- **Moss Grey** (`muted`): secondary text, labels, captions, axis text, inactive navigation.
+- **Control Line** (`control`): the outline of inputs, facet menus and ghost buttons. It is the
+  only rule that must reach 3:1 against its surface.
+- **Strong Hairline** (`hairline-strong`): chip and badge outlines.
+- **Hairline** (`hairline`): every decorative rule and panel border.
+- **Sage Tint** (`surface-subtle`): table heads, control strips, the selected navigation item, the
+  filled "high" badge. Never under a chart.
+- **Sage Paper** (`page`): the page.
+- **Raised Paper** (`surface-raised`): row hover and inner wells.
+- **Panel Paper** (`surface`): cards and panels, the lightest layer. Charts live here.
+- **Ink Surface** (`chrome`, `chrome-fg`): definition tooltips and any single dark band.
 
 ### Named Rules
-**The Chrome and Data Rule.** Interface colour never overlaps data colour. Brand accents sit at
-least 20 degrees of hue from every amino-acid specifier colour, and every neutral is less saturated
-than the least saturated specifier (0.642). `assertChromeDataDisjoint()` in `src/lib/color.ts`
-enforces this at dev time and in the unit tests.
+**The Chrome and Data Rule.** Interface colour never overlaps data colour.
+`assertChromeDataDisjoint()` in `src/lib/color.ts` proves it: the four `brand` inks sit at least 20
+degrees of hue from every specifier colour (measured 23.6), and every neutral is less saturated
+than the least saturated specifier (0.45 against 0.64). The reference's exact ink (`#19392e`, hue
+159.4) misses the hue clause by 3.4 degrees, so this system's ink is `#193932` (hue 166.9): four
+steps of blue, not visible to the eye, and the proof holds as written.
+
+**The No Accent Rule.** The reference's sage fill and rust alarm are not part of this system. They
+sit on top of the aliphatic greens and the polar oranges, and in the reference they mean something
+in exactly the places this app puts specifier colour. Nothing in the interface is sage-filled or
+rust.
+
+**The Lightest Surface Rule.** Charts, trees, matrices and sequence views sit on `surface`. The
+pale limes (GLY, VAL) lose contrast on every step toward the sage tint.
 
 ## Typography
 
-**Display Font:** Inter Variable (with a metric-matched Arial fallback)
-**Body Font:** Inter Variable
+**Display Font:** Manrope Variable (with a metric-matched Arial fallback)
+**Body Font:** Manrope Variable
 **Label/Mono Font:** JetBrains Mono Variable
 
-**Character:** A neutral grotesque for prose and controls, paired with a technical mono for every
-number, identifier, coordinate and sequence.
+**Character:** A warm geometric sans with tight display tracking, paired with a technical mono that
+only ever sets data: numbers, identifiers, coordinates, sequences, axis ticks, and short capital
+data labels.
 
 ### Hierarchy
-- **Hero** (600, 30px to 42px fluid, 1.05): one page title per route, fitted to a single line.
+- **Hero** (600, 30px to 42px fluid, 1.08, -0.035em): one page title per route, fitted to a line.
 - **Display** (mono 600, 26px to 34px fluid, 1.05): KPI and stat numbers.
-- **H2** (600, 19px to 23px fluid, 1.25): every card and section title.
-- **Lead** (400, 17px to 19px fluid, 1.6): the standfirst under a page title, capped at 58ch.
+- **H2** (600, 19px to 23px fluid, 1.2, -0.025em): every card and section title.
+- **Lead** (400, 17px to 19px fluid, 1.65, in `muted`): the standfirst under a page title, capped
+  at 58ch. Emphasised terms step up to ink at weight 600.
 - **Body** (400, 16px, 24px line): prose, capped at 60ch in long-form cards.
-- **Small** (14px) and **Caption** (12px): controls, table cells, hints, uppercase labels.
+- **Small** (14px) and **Caption** (12px): controls, table cells, hints. Controls and navigation
+  are weight 600.
+- **Data label** (mono 500, 12px, +0.06em, capitals): the label over a KPI number and other short
+  labels that name a measurement.
 
 ### Named Rules
 **The One Ramp Rule.** Size alone orders the tiers at every width: hero, display, h2, lead, body,
-small, caption. Nothing is set below 12px.
+small, caption.
+
+**The Twelve Pixel Floor.** The reference sets interface text at 9px to 11px. This system does not.
+Nothing is set below 12px.
+
+**The Mono Is Data Rule.** If it is not a number, an identifier, a sequence or the label of a
+measurement, it is not in the mono face.
+
+**The Tone Not Weight Rule.** Emphasis inside a heading or the wordmark comes from stepping one
+part down to `muted`, not from a second colour.
 
 ## Layout
 
-A single centred container up to 2304px wide with 16px (phone) or 24px gutters. Panels stack with
-24px gaps. Inside panels, charts sit side by side from the `lg` breakpoint and stack below it. The
-KPI strip is a 2, 3 or 6 column grid divided by 1px gaps. Prose is held to a reading measure rather
-than stretched to the container. On phones the navigation becomes a horizontally scrolling row with
-an edge fade.
+A single centred container up to 2304px wide with 16px (phone) or 24px gutters; the data views
+keep that width. Panels stack with 24px gaps. Inside panels, charts sit side by side from the `lg`
+breakpoint and stack below it. The KPI strip is one panel in a 2, 3 or 6 column grid divided by
+hairlines. Prose is held to a reading measure. On phones the navigation becomes a horizontally
+scrolling row with an edge fade.
+
+The header is flat paper: mark and wordmark left, text navigation right, one hairline underneath.
+It is not sticky. The footer mirrors it with a hairline on top.
 
 ## Elevation & Depth
 
-Lifted. Cards and the KPI strip carry a tight contact shadow under a soft ambient one, tinted with
-the ink colour, so they read as panels raised off the paper.
+Flat. There are no shadows; the shadow tokens are empty so a stray utility cannot add one. Depth is
+conveyed by hairlines and by three bands of paper: the page, the lighter panel, and the sage tint
+for strips and table heads. Floating layers (menus) take a `control` border; the definition tooltip
+is an ink surface.
 
-### Shadow Vocabulary
-- **sm** (`0 1px 1px rgba(13,23,38,.04), 0 1px 2px rgba(13,23,38,.06)`): primary buttons.
-- **md** (`0 1px 2px -1px rgba(13,23,38,.08), 0 4px 12px -2px rgba(13,23,38,.1), inset 0 0 0 1px rgba(13,23,38,.03)`):
-  cards, the KPI strip, tooltips.
-- **lg** (`0 2px 4px -2px rgba(13,23,38,.1), 0 12px 28px -6px rgba(13,23,38,.16)`): menus.
+### Named Rules
+**The Hairline Rule.** A surface is separated by a 1px rule or a change of paper, never by a
+shadow, a gradient or a texture.
 
 ## Shapes
 
-Softly rounded: 6px on chips and badges, 8px on buttons and inputs, 10px on panels. Every surface
-has a 1px hairline border.
+Small and even: 4px on chips, badges and segmented tabs, 5px on buttons and inputs, 9px on panels.
+Every panel has a full 1px hairline border. No one-sided accent bars.
 
 ## Components
 
 ### Buttons
-- **Shape:** 8px radius, 14px medium text, 6px by 12px padding.
-- **Primary:** teal fill, white text, small shadow that grows on hover.
-- **Ghost:** white fill with a hairline border; on hover a teal wash and teal text.
+- **Shape:** 5px radius, 14px weight 600, 8px by 14px padding.
+- **Primary:** ink fill, paper text. Hover deepens the fill.
+- **Ghost:** transparent with a 1px `control` outline and ink text. Hover firms the outline to ink
+  and fills with the sage tint.
+- **Disabled:** 45% opacity, no hover.
+- **Focus:** 2px ink outline, 2px offset, on every interactive element.
+- **Motion:** colour only, 150ms to 200ms, `cubic-bezier(0.16, 1, 0.3, 1)`; removed under
+  `prefers-reduced-motion`.
+
+### Links
+Ink at weight 500 with a 1px underline at 35% ink, offset 3px. Hover brings the underline to full
+ink. External links carry a small arrow glyph.
 
 ### Chips
-- **Facet chip:** white, hairline border, 6px radius, a muted label, a medium value, an optional
-  data swatch and a remove button.
-- **Badge:** caption-size pill in four chrome-only variants (high, low, unknown, inferred).
+- **Facet chip:** panel paper, strong-hairline outline, 4px radius, muted label, weight-600 value,
+  optional data swatch, a 20px remove button.
+- **Badge:** caption size, weight 600. "High" is sage-filled with ink text; "low", "unknown" and
+  "inferred" are outline only.
+
+### Segmented control
+A sage-tint strip holding text tabs; the active tab is an ink pill with paper text.
 
 ### Cards / Containers
-- **Corner Style:** 10px.
-- **Background:** white.
-- **Shadow Strategy:** `md`.
+- **Corner Style:** 9px.
+- **Background:** panel paper.
+- **Shadow Strategy:** none.
 - **Border:** 1px hairline; an optional header divided from the body by a hairline.
 - **Internal Padding:** 20px, 24px from the `sm` breakpoint.
 
 ### Inputs / Fields
-- **Style:** white, hairline border, 8px radius.
-- **Focus:** 2px teal outline, 2px offset.
+- **Style:** panel paper, 1px `control` outline, 5px radius, ink text at weight 500, muted
+  placeholder.
+- **Facet menu:** the same outline; when a filter is active the outline is ink, the fill is the
+  sage tint and a small ink counter shows the number of values.
+- **Native controls:** checkboxes, radios and range sliders take the ink through `accent-color`.
 
 ### Navigation
-A row of text links on the dark bar; the current page is white, medium weight, with a light-teal
-underline.
+Text links at 14px weight 600. Inactive items are muted and turn ink on hover; the current page is
+ink on a sage-tint pill.
 
 ### KPI strip
-One bordered, shadowed row of left-aligned cells on the near-white surface. Each cell has a small
-teal tick, an uppercase caption label with a definition tip, a large mono number and a hint line.
+One bordered panel of left-aligned cells divided by hairlines. Each cell has a mono capital data
+label with a definition tip, a large mono number, and a hint line.
+
+### Table
+A sage-tint header row with muted weight-600 labels, hairline row rules, body-ink cells, mono for
+identifiers and numbers. Rows lift to raised paper on hover and the locus identifier underlines.
+
+### Definition tip
+A 16px muted information mark that turns ink on hover or focus and opens a small ink surface with
+paper text.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep chrome colours out of the data palette's hue and saturation range.
-- **Do** set every number, identifier and sequence in the mono face with tabular figures.
-- **Do** keep text at or above 12px and at AA contrast.
+- **Do** keep every chart, tree and sequence view on panel paper.
+- **Do** mark interaction with ink, weight, underline, border or fill.
+- **Do** give form controls the `control` outline so their boundary reaches 3:1.
+- **Do** set numbers, identifiers and sequences in the mono face with tabular figures.
+- **Do** keep text at or above 12px and at AA contrast on the surface it sits on.
 
 ### Don't:
-- **Don't** use a specifier hue for a badge, status or control.
+- **Don't** add a shadow, gradient, texture or dark bar.
+- **Don't** use sage, rust or any specifier hue for a control, badge or status.
+- **Don't** put a chart on the sage tint.
+- **Don't** change a colour in `src/lib/color.ts` to suit the interface.
 - **Don't** let prose run the full container width.
