@@ -23,23 +23,24 @@
 </script>
 
 <div class="tv-app flex min-h-screen flex-col text-body">
-  <!-- Deep-teal chrome header (PLAN §8.2), dressed as machined anodized metal via `.tv-chrome`.
-       The mark = two tandem T-box elements as two OFFSET bars boxed into an ink tile (§8.1).
+  <!-- Flat paper header with one hairline underneath (DESIGN.md): no bar, no gradient.
+       The mark = two tandem T-box elements as two OFFSET bars boxed into an ink tile.
        The offset + the bounding tile are deliberate: two equal centred bars read as a ≡
        hamburger menu, so the mark is staggered and lockup-bounded so it reads as a logo. -->
-  <header class="tv-chrome bg-chrome text-chrome-fg">
+  <header class="border-b border-hairline">
     <div
-      class="mx-auto flex max-w-content flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-4 py-2.5 sm:gap-x-6 sm:px-6 sm:py-3"
+      class="mx-auto flex max-w-content flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-6 sm:py-3.5"
     >
       <a href="/" use:link class="group flex shrink-0 items-center gap-2.5" aria-label="tbdb.tandem, home">
         <svg viewBox="0 0 24 24" class="size-6 shrink-0" aria-hidden="true">
-          <rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="var(--color-ink)" />
+          <rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="var(--color-ink)" />
           <rect x="5.5" y="7.25" width="13" height="3.5" rx="1.75" fill="var(--color-chrome-fg)" />
           <rect x="8" y="13.25" width="10.5" height="3.5" rx="1.75" fill="var(--color-brand-on-dark)" />
         </svg>
         <span class="flex items-baseline gap-2">
-          <span class="text-h2 font-semibold tracking-tight text-white">tbdb<span class="text-brand-on-dark">.tandem</span></span>
-          <span class="hidden text-caption text-chrome-fg/60 sm:inline"
+          <!-- Emphasis by tone, not weight or hue: the suffix steps down to the muted ink. -->
+          <span class="text-h2 font-bold text-ink">tbdb<span class="text-muted">.tandem</span></span>
+          <span class="hidden text-caption font-medium text-muted sm:inline"
             >tandem T-box explorer</span
           >
         </span>
@@ -50,20 +51,18 @@
            `navOverflowFade` adds a directional edge fade when the row overflows (so the
            swiped-off "About & method" is discoverable), gated reflow-free with pretext. -->
       <nav
-        use:navOverflowFade={{ font: '400 14px "Inter Variable"', gap: 4, itemPad: 16 }}
-        class="tv-no-scrollbar -mx-1 flex w-full items-center gap-1 overflow-x-auto px-1 text-small sm:mx-0 sm:w-auto sm:overflow-visible sm:px-0"
+        use:navOverflowFade={{ font: '600 14px "Manrope Variable"', gap: 4, itemPad: 20 }}
+        class="tv-no-scrollbar -mx-1 flex w-full items-center gap-1 overflow-x-auto px-1 py-1.5 -my-1 text-small font-semibold sm:mx-0 sm:w-auto sm:overflow-visible sm:px-0"
         aria-label="Primary"
       >
         {#each nav as item (item.path)}
           <a
             href={item.path}
             use:link
-            class="shrink-0 whitespace-nowrap border-b-2 px-2 py-1 transition-colors duration-150 ease-standard hover:text-white"
-            class:border-brand-on-dark={router.location === item.path}
-            class:text-white={router.location === item.path}
-            class:font-medium={router.location === item.path}
-            class:border-transparent={router.location !== item.path}
-            class:text-chrome-fg={router.location !== item.path}
+            class="shrink-0 whitespace-nowrap rounded-md px-2.5 py-1.5 transition-colors duration-150 ease-standard hover:text-ink"
+            class:bg-surface-subtle={router.location === item.path}
+            class:text-ink={router.location === item.path}
+            class:text-muted={router.location !== item.path}
             aria-current={router.location === item.path ? 'page' : undefined}
           >
             {item.label}
@@ -77,7 +76,7 @@
     {#if store.status === 'error'}
       <div
         role="alert"
-        class="rounded-lg border border-hairline bg-surface p-6 text-small text-muted"
+        class="rounded-panel border border-hairline bg-surface p-6 text-small text-muted"
       >
         <p class="font-medium text-ink">Couldn't load the dataset.</p>
         <p class="mt-1">{store.error}</p>
@@ -92,9 +91,9 @@
   </main>
 
   <!-- Per-page attribution footer (PLAN §11.4, §8): Data: TBDB → citing page. -->
-  <footer class="bg-chrome text-chrome-fg/70">
+  <footer class="border-t border-hairline text-muted">
     <div
-      class="mx-auto flex max-w-content flex-wrap items-center justify-between gap-2 px-4 py-3 text-caption sm:px-6"
+      class="mx-auto flex max-w-content flex-wrap items-center justify-between gap-2 px-4 py-4 text-caption sm:px-6"
     >
       <span>tbdb.tandem, a companion to <span class="font-mono">tbdb.io</span></span>
       <span>
@@ -103,9 +102,19 @@
           href="https://tbdb.io/citing.html"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-chrome-fg underline decoration-chrome-fg/40 underline-offset-2 hover:text-white"
+          class="font-medium text-ink underline decoration-ink/35 underline-offset-[3px] transition-colors duration-150 ease-standard hover:decoration-ink"
         >
-          TBDB
+          TBDB<span class="sr-only"> (opens in a new tab)</span>
+          <svg viewBox="0 0 16 16" class="ml-0.5 inline size-3 align-[-1px]" aria-hidden="true"
+            ><path
+              d="M6 3.5H4.5A1.5 1.5 0 0 0 3 5v6.5A1.5 1.5 0 0 0 4.5 13H11a1.5 1.5 0 0 0 1.5-1.5V10M9.5 3.5H13V7M13 3.5L7.5 9"
+              stroke="currentColor"
+              stroke-width="1.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            /></svg
+          >
         </a>
       </span>
     </div>
