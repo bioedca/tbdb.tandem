@@ -97,16 +97,16 @@
       class="mx-auto flex max-w-content flex-wrap items-center justify-between gap-2 px-4 py-4 text-caption sm:px-6"
     >
       <span>tbdb.tandem, a companion to <span class="font-mono">tbdb.io</span></span>
-      <span>
+      <span class="inline-flex items-center gap-1 whitespace-nowrap">
         Data:
         <a
           href="https://tbdb.io/citing.html"
           target="_blank"
           rel="noopener noreferrer"
-          class="font-medium text-ink underline decoration-ink/35 underline-offset-[3px] transition-colors duration-150 ease-standard hover:decoration-ink"
+          class="inline-flex items-center gap-0.5 font-medium whitespace-nowrap text-ink underline decoration-ink/35 underline-offset-[3px] transition-colors duration-150 ease-standard hover:decoration-ink"
         >
           TBDB<span class="sr-only"> (opens in a new tab)</span>
-          <svg viewBox="0 0 16 16" class="ml-0.5 inline size-3 align-[-1px]" aria-hidden="true"
+          <svg viewBox="0 0 16 16" class="size-3 shrink-0" aria-hidden="true"
             ><path
               d="M6 3.5H4.5A1.5 1.5 0 0 0 3 5v6.5A1.5 1.5 0 0 0 4.5 13H11a1.5 1.5 0 0 0 1.5-1.5V10M9.5 3.5H13V7M13 3.5L7.5 9"
               stroke="currentColor"

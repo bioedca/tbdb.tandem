@@ -68,7 +68,7 @@
   <div class="relative overflow-x-auto">
     <table class="w-full border-collapse text-small">
       <thead>
-        <tr class="border-b border-hairline text-left text-caption uppercase tracking-wide text-muted">
+        <tr class="border-b border-hairline text-left font-mono text-caption font-medium uppercase tracking-[0.06em] text-muted">
           <th class="py-1.5 pr-3 font-medium">Element</th>
           <th class="py-1.5 pr-3 font-medium">
             <span class="inline-flex items-center gap-1">Specifier <InfoTip term="specifier" /></span>
@@ -144,7 +144,7 @@
   <!-- Intra-locus pairwise %-identity (identity.json) -->
   {#if pairRows.length > 0}
     <div class="space-y-1.5">
-      <h3 class="inline-flex items-center gap-1 text-caption uppercase tracking-wide text-muted">
+      <h3 class="inline-flex items-center gap-1 font-mono text-caption font-medium uppercase tracking-[0.06em] text-muted">
         Pairwise identity <InfoTip term="mean_identity" />
       </h3>
       <ul class="space-y-1">

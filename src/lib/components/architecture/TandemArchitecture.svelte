@@ -409,7 +409,7 @@
               </span>
               <button
                 type="button"
-                class="rounded px-1.5 py-0.5 text-caption font-medium text-brand hover:bg-brand-subtle"
+                class="rounded px-1.5 py-0.5 text-caption font-medium text-brand hover:bg-surface-subtle"
                 title="Copy bases (Ctrl/Cmd+C) · right-click the sequence for FASTA"
                 onclick={copyBases}>{copied ? 'Copied ✓' : 'Copy'}</button>
             </div>
@@ -482,7 +482,7 @@
         <!-- Right-click copy menu — OUTSIDE .tv-seqzoom (position:fixed) so the CSS zoom never scales it. -->
         <div
           bind:this={menuEl}
-          class="tv-seqmenu rounded-md border border-hairline bg-surface py-1 shadow-lg"
+          class="tv-seqmenu rounded-md border border-control bg-surface py-1"
           role="menu"
           tabindex="-1"
           style:left="{menu.x}px"
