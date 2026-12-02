@@ -189,7 +189,7 @@
         z: m.z,
         text: m.text,
         texttemplate: '%{text}',
-        textfont: { family: fontFamily.mono, size: cellPx, color: neutral.ink },
+        textfont: { family: fontFamily.mono, size: cellPx, color: brand.accentStrong },
         xgap: gapPx,
         ygap: gapPx,
         colorscale: COUNT_SCALE,
