@@ -10,7 +10,7 @@ import { describe, expect, test } from 'vitest'
 import { fitColumnHeaders, DEFAULT_MIN_WIDTH } from '../../src/lib/text/fitColumns'
 import { naturalWidthPx } from '../../src/lib/text/measure'
 
-const FONT = '600 14px "Inter Variable"'
+const FONT = '600 14px "Manrope Variable"'
 const CHROME = 42
 
 // Mirrors the SHIPPED FacetTable columns (title + data-driven width). Organism is the

@@ -18,14 +18,14 @@
   // Token-backed chrome only (no specifier hue): a caution amber/orange would
   // collide with MET/THR, so low/unknown stay on the neutral surface tokens.
   const styles = {
-    // high confidence — quiet brand affirmation
-    high: 'bg-brand-subtle text-brand-strong border-brand/30',
-    // low confidence — muted neutral, still readable
-    low: 'bg-surface-subtle text-body border-hairline',
-    // unknown specifier `?` — neutral grey
-    unknown: 'bg-surface-subtle text-muted border-hairline',
-    // text-inferred `func_class` — subtle, paired with the `*` marker
-    inferred: 'bg-surface text-muted border-hairline',
+    // high confidence — the one filled badge: sage tint, ink text
+    high: 'bg-surface-subtle text-ink border-hairline-strong',
+    // low confidence — outline only, body text
+    low: 'bg-transparent text-body border-hairline-strong',
+    // unknown specifier `?` — outline only, muted
+    unknown: 'bg-transparent text-muted border-hairline-strong',
+    // text-inferred `func_class` — outline only, paired with the `*` marker
+    inferred: 'bg-transparent text-muted border-hairline-strong',
   } as const
 
   const defaultLabel = {
@@ -44,7 +44,7 @@
 </script>
 
 <span
-  class="inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5 text-caption font-medium {styles[
+  class="inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5 text-caption font-semibold {styles[
     variant
   ]}"
   title={title ?? defaultTitle[variant]}

@@ -43,24 +43,23 @@
 
 <header>
   {#if kicker}
-    <!-- The page-category eyebrow: a quiet muted uppercase label (brand is reserved strictly
-         for interactive affordances, so a non-interactive kicker no longer borrows it). -->
-    <p class="mb-1.5 text-caption font-semibold uppercase tracking-[0.08em] text-muted">
+    <!-- The page-category label: a short capital label in the mono face, muted. -->
+    <p class="mb-2.5 font-mono text-caption font-medium uppercase tracking-[0.08em] text-muted">
       {kicker}
     </p>
   {/if}
   <h1
     use:fitText={{ minPx: titleMinPx }}
-    class="text-hero tracking-tight text-ink {mono ? 'font-mono' : ''}"
+    class="text-hero text-ink {mono ? 'font-mono tracking-tight' : ''}"
   >{title}</h1>
   {#if aside}
     <!-- Two-column masthead (≥xl): lead left (its own max-w-measure caps the `auto` track
          to a reading measure), aside pulled to the right edge. Stacks below xl. -->
-    <div class="mt-3 grid gap-y-4 xl:grid-cols-[auto_minmax(0,1fr)] xl:items-start xl:gap-x-10">
+    <div class="mt-3.5 grid gap-y-4 xl:grid-cols-[auto_minmax(0,1fr)] xl:items-start xl:gap-x-10">
       <div class="min-w-0">{@render children?.()}</div>
       <div class="min-w-0 xl:max-w-sm xl:justify-self-end">{@render aside()}</div>
     </div>
   {:else if children}
-    <div class="mt-3">{@render children()}</div>
+    <div class="mt-3.5">{@render children()}</div>
   {/if}
 </header>

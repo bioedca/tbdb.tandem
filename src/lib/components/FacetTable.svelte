@@ -138,7 +138,7 @@
     columnsFitted = true
     // 600 14px must match the .tabulator-header CSS; chrome = cell padding + the sort
     // arrow. fitColumnHeaders widens only what would clip and preserves Organism's grow.
-    const fitted = fitColumnHeaders(columns, '600 14px "Inter Variable"', 42)
+    const fitted = fitColumnHeaders(columns, '600 14px "Manrope Variable"', 42)
     table.setColumns(fitted)
     table.redraw(true)
   }
@@ -248,7 +248,7 @@
         placeholder="Search loci…"
         value={store.filter.search}
         oninput={(e) => store.setSearch(e.currentTarget.value)}
-        class="w-full rounded-md border border-hairline bg-surface px-3 py-1.5 text-small text-ink placeholder:text-muted sm:w-64"
+        class="w-full rounded-md border border-control bg-surface px-3 py-2 text-small font-medium text-ink placeholder:font-normal placeholder:text-muted sm:w-64"
       />
     </label>
 
@@ -256,15 +256,15 @@
       {@const active = store.filter[facet].size}
       <details class="tv-facet group relative">
         <summary
-          class="flex cursor-pointer list-none items-center gap-1.5 rounded-md border px-3 py-1.5 text-small transition-colors duration-150 ease-standard
+          class="flex cursor-pointer list-none items-center gap-1.5 rounded-md border px-3 py-2 text-small text-ink transition-colors duration-150 ease-standard
           {active > 0
-            ? 'border-brand/40 bg-brand-subtle text-brand-strong'
-            : 'border-hairline bg-surface text-body hover:bg-surface-subtle'}"
+            ? 'border-brand bg-surface-subtle'
+            : 'border-control bg-surface hover:border-brand hover:bg-surface-subtle'}"
         >
-          <span class="font-medium">{FACET_LABEL[facet]}</span>
+          <span class="font-semibold">{FACET_LABEL[facet]}</span>
           {#if active > 0}
             <span
-              class="grid min-w-4 place-items-center rounded-sm bg-brand px-1 text-caption font-semibold text-white"
+              class="grid min-w-4 place-items-center rounded-sm bg-brand px-1 font-mono text-caption font-semibold text-page"
               >{active}</span
             >
           {/if}
@@ -273,7 +273,7 @@
           </svg>
         </summary>
         <div
-          class="absolute z-10 mt-1 max-h-72 w-60 overflow-auto rounded-md border border-hairline bg-surface p-1 shadow-lg"
+          class="absolute z-10 mt-1 max-h-72 w-60 overflow-auto rounded-md border border-control bg-surface p-1"
           role="group"
           aria-label="{FACET_LABEL[facet]} filter"
         >
@@ -295,7 +295,7 @@
                 ></span>
               {/if}
               <span class="flex-1 truncate text-body" class:font-mono={facet === 'specifier'}>{value}</span>
-              <span class="text-caption tabular-nums text-muted">{facetCounts[facet].get(value) ?? 0}</span>
+              <span class="font-mono text-caption tabular-nums text-muted">{facetCounts[facet].get(value) ?? 0}</span>
             </label>
           {/each}
         </div>
@@ -332,7 +332,7 @@
   <!-- The Tabulator table (PLAN §7.1). Styled to the design tokens below. -->
   <div
     bind:this={tableWrap}
-    class="tv-table overflow-hidden rounded-panel border border-hairline bg-surface shadow-sm"
+    class="tv-table overflow-hidden rounded-panel border border-hairline bg-surface"
   >
     <div bind:this={containerEl}></div>
   </div>
@@ -348,13 +348,13 @@
     border: none;
     background: var(--color-surface);
   }
-  /* Column-label row: the cool inset surface with a firmer divider below — a neutral
-     instrument-grid header that stands clear of the white data rows. (Header font-size
+  /* Column-label row: the sage tint with a hairline below and muted labels, so the
+     header recedes and the data rows carry the weight. (Header font-size
      stays the table base 0.875rem so the `fitColumnHeaders` 14px measurement holds.) */
   :global(.tv-table .tabulator .tabulator-header) {
     background: var(--color-surface-subtle);
-    border-bottom: 1px solid var(--color-hairline-strong);
-    color: var(--color-ink);
+    border-bottom: 1px solid var(--color-hairline);
+    color: var(--color-muted);
     font-weight: 600;
   }
   :global(.tv-table .tabulator .tabulator-header .tabulator-col) {
@@ -386,18 +386,24 @@
     }
   }
   :global(.tv-table .tabulator-row:hover) {
-    background: var(--color-brand-subtle);
+    background: var(--color-surface-raised);
+  }
+  :global(.tv-table .tabulator-row:hover .tabulator-cell.tv-id) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   :global(.tv-table .tabulator-cell) {
     border-right: none;
     color: var(--color-body);
   }
-  :global(.tv-table .tv-id) {
+  /* Scoped to cells: Tabulator copies a column's cssClass onto its header too, and the
+     header row is one voice (sans, muted). */
+  :global(.tv-table .tabulator-cell.tv-id) {
     font-family: var(--font-mono);
-    font-weight: 500;
+    font-weight: 600;
     color: var(--color-brand);
   }
-  :global(.tv-table .tv-mono) {
+  :global(.tv-table .tabulator-cell.tv-mono) {
     font-family: var(--font-mono);
   }
   :global(.tv-table .tv-cell-spec) {
@@ -411,6 +417,58 @@
     border-radius: 3px;
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 12%, transparent);
     flex: 0 0 auto;
+  }
+
+  /* Sort arrows: Tabulator draws one on every column in its own grey. Unsorted columns
+     show none until hover; the sorted column's arrow is ink. */
+  :global(.tv-table .tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort='none'] .tabulator-col-content .tabulator-col-sorter .tabulator-arrow) {
+    opacity: 0;
+    border-bottom-color: var(--color-control);
+  }
+  :global(.tv-table .tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort='none']:hover .tabulator-col-content .tabulator-col-sorter .tabulator-arrow) {
+    opacity: 1;
+  }
+  :global(.tv-table .tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort='ascending'] .tabulator-col-content .tabulator-col-sorter .tabulator-arrow) {
+    border-bottom-color: var(--color-ink);
+  }
+  :global(.tv-table .tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort='descending'] .tabulator-col-content .tabulator-col-sorter .tabulator-arrow) {
+    border-top-color: var(--color-ink);
+  }
+  :global(.tv-table .tabulator .tabulator-header .tabulator-col.tabulator-sortable.tabulator-col-sorter-element:hover) {
+    background: color-mix(in srgb, var(--color-ink) 6%, transparent);
+  }
+  /* Empty state: a plain sentence at reading contrast, not Tabulator's pale 20px bold. */
+  :global(.tv-table .tabulator .tabulator-tableholder .tabulator-placeholder) {
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 1.5rem 1.25rem;
+  }
+  :global(.tv-table .tabulator .tabulator-tableholder .tabulator-placeholder .tabulator-placeholder-contents) {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0;
+    text-align: left;
+  }
+  /* The scroll holder is the table's one tab stop; give it the global ring back. */
+  :global(.tv-table .tabulator .tabulator-tableholder:focus-visible) {
+    outline: 2px solid var(--color-brand);
+    outline-offset: -2px;
+  }
+  /* Search clear button in ink, not the browser's blue. */
+  input[type='search']::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-left: 0.375rem;
+    cursor: pointer;
+    background: var(--color-muted);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 3l8 8M11 3l-8 8' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  input[type='search']::-webkit-search-cancel-button:hover {
+    background: var(--color-ink);
   }
 
   /* Native <details> facet menu: hide the default marker, keep it above the table. */

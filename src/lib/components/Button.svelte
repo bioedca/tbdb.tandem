@@ -1,6 +1,6 @@
 <script lang="ts">
-  // Primary / ghost button (PLAN §8.5). Primary = brand fill; ghost = hairline
-  // outline. Motion is brief (§8.4) and neutralized under prefers-reduced-motion
+  // Primary / ghost button. Primary = ink fill with paper text; ghost = a 1px outline
+  // at control contrast that firms up to ink on hover. No shadows (DESIGN.md). Motion is brief (§8.4) and neutralized under prefers-reduced-motion
   // by the global rule in app.css. Focus ring comes from the global :focus-visible.
   import type { Snippet } from 'svelte'
 
@@ -23,12 +23,13 @@
   } = $props()
 
   const base =
-    'inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-small font-medium ' +
-    'transition duration-200 ease-standard disabled:cursor-not-allowed disabled:opacity-50'
+    'inline-flex items-center justify-center gap-2 rounded-md border px-3.5 py-2 text-small font-semibold ' +
+    'transition-colors duration-200 ease-standard disabled:cursor-not-allowed disabled:opacity-45'
   const variants = {
-    primary: 'bg-brand text-white shadow-sm hover:bg-brand-strong hover:shadow-md',
+    primary:
+      'border-brand bg-brand text-page enabled:hover:border-brand-strong enabled:hover:bg-brand-strong enabled:hover:underline underline-offset-[3px]',
     ghost:
-      'border border-hairline bg-surface text-body hover:border-brand/40 hover:bg-brand-subtle hover:text-brand-strong',
+      'border-control bg-transparent text-ink enabled:hover:border-brand enabled:hover:bg-surface-subtle',
   } as const
 </script>
 
