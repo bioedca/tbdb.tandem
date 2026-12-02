@@ -293,7 +293,7 @@
       <button
         type="button"
         class="inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 text-caption font-medium transition-colors duration-150 ease-standard {active
-          ? 'border-brand/40 bg-brand-subtle text-brand-strong'
+          ? 'border-brand bg-surface-subtle font-semibold text-ink'
           : 'border-hairline bg-surface-subtle text-body hover:bg-surface'}"
         title="Filter by regulation mode ({t.type})"
         onclick={() => toggleType(t.type)}

@@ -37,7 +37,7 @@
         <a
           use:link
           href="/about"
-          class="text-brand underline decoration-brand/30 underline-offset-2 hover:text-brand-strong"
+          class="font-medium text-brand underline decoration-brand/35 underline-offset-[3px] transition-colors duration-150 ease-standard hover:decoration-brand"
           >About &amp; method</a
         > for what a tandem T-box locus is and how these 470 loci were detected.
       </p>
