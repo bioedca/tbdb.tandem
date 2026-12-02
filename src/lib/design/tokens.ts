@@ -47,6 +47,13 @@ export const neutral = {
 } as const
 
 /**
+ * Count ramp: the sequential scale for a cell that encodes a COUNT (the element-pair
+ * matrix). Tints of the ink on paper, so it is chrome and is registered with the neutrals
+ * in color.ts's proof. The darkest stop keeps ink text at 4.8:1.
+ */
+export const countRamp = ['#e9efe2', '#d2dfcd', '#a9c4b3', '#84a898'] as const
+
+/**
  * Type ramp (§8.3): [font-size, line-height]. Components never hard-code sizes.
  * `body` is the BASE default (set in app.css @layer base), not a `text-body`
  * size utility — that class name is the body COLOR (see app.css comment).

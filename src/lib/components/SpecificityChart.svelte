@@ -16,7 +16,7 @@
 
   import { store } from '../stores/filters.svelte'
   import { withAlpha } from '../color'
-  import { brand, fontFamily, neutral } from '../design/tokens'
+  import { brand, countRamp, fontFamily, neutral } from '../design/tokens'
   import { fitOnResize } from '../plotly'
   import { observeElementSize } from '../responsive'
   import { graphPrimitiveScale, scalePx } from '../text/graphScale'
@@ -50,13 +50,13 @@
   // No `responsive: true` — its window 'resize' listener survives `purge` and leaks
   // per dashboard mount; we refit via fitOnResize() instead (see ../plotly).
   const CONFIG = { displayModeBar: false }
-  // Count color scale — a quantitative blue ramp (chrome, NOT a specifier hue, so
+  // Count color scale — a quantitative ink-on-paper ramp from the tokens (chrome, NOT a specifier hue, so
   // the §8.2 chrome⟂data invariant holds: cells encode COUNTS, not specifiers).
   const COUNT_SCALE: [number, string][] = [
-    [0, '#eef5f9'],
-    [0.15, '#cfe5f0'],
-    [0.6, '#92c4dc'],
-    [1, '#5ba0c4'],
+    [0, countRamp[0]],
+    [0.15, countRamp[1]],
+    [0.6, countRamp[2]],
+    [1, countRamp[3]],
   ]
 
   /** Single-select-from-chart: clicking the sole active value clears it, else sets
@@ -279,7 +279,7 @@
         <InfoTip term="specifier" />
       </div>
       <div bind:this={barEl} class="h-[clamp(18rem,46vh,26rem)] w-full 2xl:h-[clamp(26rem,40vh,40rem)]"></div>
-      <p class="mt-2 text-caption text-muted">
+      <p class="mt-2 max-w-measure text-caption text-muted">
         Each locus counted once by its overall specifier; mixed loci appear as
         <span class="font-mono">A;B</span> (e.g. ILE;LEU).
       </p>
@@ -306,8 +306,8 @@
           </div>
         {/if}
       </div>
-      <p class="mt-2 text-caption text-muted">
-        Each cell = number of two-element loci with those two specifiers (row × column); darker blue = more
+      <p class="mt-2 max-w-measure text-caption text-muted">
+        Each cell = number of two-element loci with those two specifiers (row × column); darker = more
         loci, <span class="font-mono">?</span> = an element whose specifier is unresolved.
         <span class="font-medium text-body">Diagonal</span> cells = same-specifier loci (both elements sense
         the same amino acid); <span class="font-medium text-body">off-diagonal</span> = mixed. Cell color is

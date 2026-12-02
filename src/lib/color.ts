@@ -11,7 +11,7 @@
 // specifier (`ILE;LEU`, `GLY;TRP`, …) → a 45° two-tone split of its constituents.
 
 import type { FuncClass } from './data/types'
-import { brand, neutral } from './design/tokens'
+import { brand, countRamp, neutral } from './design/tokens'
 
 /** The 20 standard amino-acid 3-letter codes used as specifier keys. */
 export type AminoAcid =
@@ -579,6 +579,8 @@ const CHROME_NEUTRALS: string[] = [
   neutral.surfaceRaised,
   neutral.surfaceSubtle,
   neutral.page,
+  // The count ramp (element-pair matrix cells) is ink-on-paper chrome: gate it here too.
+  ...countRamp,
   // The muted func_class palette (S2.5) is chrome too — prove it disjoint from data
   // alongside the brand/neutral chrome, so a future edit can't drift a func_class
   // color up into specifier saturation without tripping the dev-time assertion.
