@@ -159,7 +159,7 @@ One ink, four papers, three rules. Saturated colour belongs to the data.
   active tab pill, slider and checkbox fills, in-chart selection outlines.
 - **Deep Ink** (`brand-strong`): hover and pressed states of ink-filled controls.
 - **Celadon Wash** (`brand-subtle`): pressed and selected wells.
-- **Light Celadon** (`brand-on-dark`): the second bar of the mark and other small marks on an ink
+- **Light Celadon** (`brand-on-dark`): the second stem-loop of the mark and other small marks on an ink
   surface.
 
 ### Neutral
@@ -175,6 +175,12 @@ One ink, four papers, three rules. Saturated colour belongs to the data.
 - **Raised Paper** (`surface-raised`): row hover and inner wells.
 - **Panel Paper** (`surface`): cards and panels, the lightest layer. Charts live here.
 - **Ink Surface** (`chrome`, `chrome-fg`): definition tooltips and any single dark band.
+
+### Count ramp
+
+A cell that encodes a count (the element-pair matrix) uses four tints of the ink on paper,
+`#e9efe2`, `#d2dfcd`, `#a9c4b3`, `#84a898`, from `countRamp` in `tokens.ts`. They are chrome and
+are gated with the neutrals in the proof. Cell text is the deepest ink.
 
 ### Named Rules
 **The Chrome and Data Rule.** Interface colour never overlaps data colour.
@@ -236,6 +242,8 @@ hairlines. Prose is held to a reading measure. On phones the navigation becomes 
 scrolling row with an edge fade.
 
 The header is flat paper: mark and wordmark left, text navigation right, one hairline underneath.
+The mark is one strand folding into two stem-loops in a row, on an ink tile. A page opens with
+its title; there is no small label above it.
 It is not sticky. The footer mirrors it with a hairline on top.
 
 ## Elevation & Depth
