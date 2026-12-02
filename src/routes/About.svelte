@@ -63,7 +63,7 @@
 
 {#snippet stat(value: string | number, label: string)}
   <div
-    class="flex flex-col rounded-md border border-hairline bg-surface px-3 py-2 text-center"
+    class="flex flex-col bg-surface px-4 py-3"
   >
     <span
       use:fitText={{ minPx: 12 }}
@@ -121,7 +121,7 @@
         for the structure render, genome browser, and tRNA pairing.
       </p>
       {#if s}
-        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div class="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-hairline bg-hairline sm:grid-cols-3">
           {@render stat(s.counts.loci, 'tandem loci')}
           {@render stat(s.counts.members, 'T-box elements')}
           {@render stat(s.counts.intra_locus_pairs, 'intra-locus pairs')}
@@ -202,7 +202,7 @@
         <a
           href={scriptUrl}
           download="reproduce_tandem_tbox_db.py"
-          class="inline-flex items-center justify-center gap-1.5 rounded-md bg-brand px-3 py-1.5 text-small font-medium text-white transition-colors duration-200 ease-standard hover:bg-brand-strong"
+          class="inline-flex items-center justify-center gap-1.5 rounded-md border border-brand bg-brand px-3.5 py-2 text-small font-semibold text-page transition-colors duration-200 ease-standard hover:border-brand-strong hover:bg-brand-strong"
         >
           <svg viewBox="0 0 16 16" class="size-4 shrink-0" aria-hidden="true">
             <path
@@ -218,7 +218,7 @@
         </a>
         <TbdbLink href={scriptUrl} title="View the script source in a new tab">View source</TbdbLink>
       </div>
-      <div class="rounded-md border border-hairline bg-surface px-4 py-3">
+      <div class="border-t border-hairline pt-4">
         <p class="text-small text-muted">
           <span class="font-medium text-ink">Prefer the finished table?</span> Download the
           member-level base table directly: one row per T-box element, every per-element field plus the
@@ -231,7 +231,7 @@
         <a
           href={membersCsvUrl}
           download="tbdb-tandem-members.csv"
-          class="mt-2.5 inline-flex items-center justify-center gap-1.5 rounded-md border border-hairline bg-surface px-3 py-1.5 text-small font-medium text-ink transition-colors duration-200 ease-standard hover:bg-brand-subtle"
+          class="mt-2.5 inline-flex items-center justify-center gap-1.5 rounded-md border border-control bg-transparent px-3.5 py-2 text-small font-semibold text-ink transition-colors duration-200 ease-standard hover:border-brand hover:bg-surface-subtle"
         >
           <svg viewBox="0 0 16 16" class="size-4 shrink-0" aria-hidden="true">
             <path
@@ -252,7 +252,7 @@
           run:
         </p>
         <pre
-          class="overflow-x-auto rounded-md border border-hairline bg-surface px-4 py-3 font-mono text-[0.72rem] leading-relaxed text-ink sm:text-[0.8rem]"><code
+          class="overflow-x-auto rounded-md border border-hairline bg-surface-raised px-4 py-3 font-mono text-caption leading-relaxed text-ink"><code
             >pip install "pandas&gt;=2.0" "biopython&gt;=1.81"
 
 python3 reproduce_tandem_tbox_db.py \
@@ -273,12 +273,12 @@ python3 reproduce_tandem_tbox_db.py \
           fetches each downstream gene's coordinates from NCBI, the script's one networked step:
         </p>
         <pre
-          class="overflow-x-auto rounded-md border border-hairline bg-surface px-4 py-3 font-mono text-[0.72rem] leading-relaxed text-ink sm:text-[0.8rem]"><code
+          class="overflow-x-auto rounded-md border border-hairline bg-surface-raised px-4 py-3 font-mono text-caption leading-relaxed text-ink"><code
             >NCBI_EMAIL=you@example.org python3 reproduce_tandem_tbox_db.py \
   --master Master_tboxes.csv --out ./out --genomic-context</code
           ></pre>
       </div>
-      <div class="rounded-md border border-hairline bg-surface px-4 py-3 text-small text-muted">
+      <div class="border-t border-hairline pt-4 text-small text-muted">
         <span class="font-medium text-ink">Faithful to the published dataset.</span> The
         {s ? s.counts.loci : 470}&nbsp;/&nbsp;{s ? s.counts.members : 949}&nbsp;/&nbsp;{s
           ? s.counts.intra_locus_pairs
@@ -371,7 +371,7 @@ python3 reproduce_tandem_tbox_db.py \
         The tree on the <a
           use:link
           href="/tree"
-          class="text-brand underline decoration-brand/30 underline-offset-2">Similarity map</a
+          class="font-medium text-brand underline decoration-brand/35 underline-offset-[3px] transition-colors duration-150 ease-standard hover:decoration-brand">Similarity map</a
         >
         is an exploratory sequence-similarity map for visual grouping. It is <strong>not</strong> an
         ancestral-state reconstruction. Several method choices keep it a map rather than a polarity
