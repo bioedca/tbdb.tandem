@@ -555,8 +555,9 @@ export function ddgDivergingColor(v: number | null | undefined): string {
 // ── Chrome ⟂ data disjointness proof (§8.2 invariant; S1.2 exit criterion) ──────
 
 /**
- * The chromatic BRAND accents (teals). Separated from data by HUE — this is the
- * §8.2 "brand accent chosen OUTSIDE the 20-AA hue range" requirement.
+ * The BRAND accents (the interactive forest ink and its tints, hue ≈166–170°). Separated
+ * from data by HUE — this is the §8.2 "brand accent chosen OUTSIDE the 20-AA hue range"
+ * requirement. (They are also low-saturation, but the hue clause below is what gates them.)
  */
 const BRAND_ACCENTS: string[] = [brand.accent, brand.accentStrong, brand.accentSubtle, brand.onDark]
 
@@ -573,6 +574,7 @@ const CHROME_NEUTRALS: string[] = [
   neutral.muted,
   neutral.hairline,
   neutral.hairlineStrong,
+  neutral.control,
   neutral.surface,
   neutral.surfaceRaised,
   neutral.surfaceSubtle,
