@@ -1,29 +1,26 @@
 <script lang="ts">
   // Page masthead (PLAN §8) — the SINGLE page-header treatment shared by every route, so
   // the top of Dashboard / Browse / Similarity map / Cloud / About / a locus detail all
-  // read with identical hierarchy: a small uppercase kicker, the hero title, then the lead.
+  // read with identical hierarchy: the hero title, then the lead. There is no eyebrow label
+  // above the title; the title names the page on its own.
   //
-  //   KICKER      — caption-size, brand, uppercase: the page category (orientation cue)
   //   title <h1>  — the `text-hero` tier, `use:fitText` so a long title never overflows on a
   //                 phone and re-grows to the fluid clamp() max on a wide screen (one line)
   //   children    — the lead/standfirst (and, on a locus, its at-a-glance chips); each route
   //                 supplies a `text-lead … max-w-measure` paragraph so prose stays readable
   //
   // Centralising it here is what makes the masthead cohesive: there is exactly one place that
-  // defines kicker styling, hero sizing, and the title→lead rhythm.
+  // defines hero sizing, and the title→lead rhythm.
   import type { Snippet } from 'svelte'
   import { fitText } from '../actions/fitText'
 
   let {
-    kicker,
     title,
     mono = false,
     titleMinPx = 20,
     children,
     aside,
   }: {
-    /** Small uppercase eyebrow above the title — the page category (e.g. "Overview"). */
-    kicker?: string
     /** Page title text. Single line; sized by `use:fitText` against its real box width. */
     title: string
     /** Render the title in the mono face (used for a locus ID, e.g. "T0342"). */
@@ -42,12 +39,6 @@
 </script>
 
 <header>
-  {#if kicker}
-    <!-- The page-category label: a short capital label in the mono face, muted. -->
-    <p class="mb-2.5 font-mono text-caption font-medium uppercase tracking-[0.08em] text-muted">
-      {kicker}
-    </p>
-  {/if}
   <h1
     use:fitText={{ minPx: titleMinPx }}
     class="text-hero text-ink {mono ? 'font-mono tracking-tight' : ''}"

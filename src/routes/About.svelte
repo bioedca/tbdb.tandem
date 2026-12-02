@@ -74,8 +74,8 @@
 {/snippet}
 
 <section class="space-y-6">
-  <!-- Masthead (PLAN §8): shared PageHeader — kicker, fitText hero, measure-capped lead. -->
-  <PageHeader kicker="Method &amp; provenance" title="About &amp; method">
+  <!-- Masthead (PLAN §8): shared PageHeader — fitText hero, measure-capped lead. -->
+  <PageHeader title="About &amp; method">
     <p class="max-w-measure text-lead text-muted">
       How the tandem T-box loci shown here are detected, the caveats behind every view, why the
       similarity map is not a phylogeny, and where the data come from.

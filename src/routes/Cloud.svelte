@@ -12,7 +12,7 @@
        title was previously a smaller `text-h1`, breaking the page-title hierarchy). The
        no-polarity banner is promoted into the masthead aside (up-and-right on wide
        screens) so it sits above the fold and fills the otherwise-empty right half. -->
-  <PageHeader kicker="Sequence similarity · 3D" title="Similarity cloud">
+  <PageHeader title="Similarity cloud">
     <p class="max-w-measure text-lead text-muted">
       A 3D view of the same Stem I sequence-similarity relationships as the 2D map, embedded so that
       points which sit close together have similar Stem I sequences. A flat 2D layout can only show a

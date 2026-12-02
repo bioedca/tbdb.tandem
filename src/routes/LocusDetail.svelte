@@ -79,7 +79,7 @@
          other page, in the mono face. The specifier / confidence / type / element-count
          chips and the organism line are header meta below it (previously the ID was a small
          inline `text-h1`, breaking the page-title hierarchy). -->
-    <PageHeader kicker="Tandem locus" title={locus.tandem_id} mono titleMinPx={22}>
+    <PageHeader title={locus.tandem_id} mono titleMinPx={22}>
       <div class="flex flex-wrap items-center gap-2 text-small">
         <span class="inline-flex items-center gap-1.5 rounded-sm border border-hairline bg-surface px-2 py-0.5">
           <span
