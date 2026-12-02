@@ -24,18 +24,19 @@
 
 <div class="tv-app flex min-h-screen flex-col text-body">
   <!-- Flat paper header with one hairline underneath (DESIGN.md): no bar, no gradient.
-       The mark = two tandem T-box elements as two OFFSET bars boxed into an ink tile.
-       The offset + the bounding tile are deliberate: two equal centred bars read as a ≡
-       hamburger menu, so the mark is staggered and lockup-bounded so it reads as a logo. -->
+       The mark = one RNA strand folding into two stem-loops in a row (a tandem locus),
+       on an ink tile; the second loop takes the on-dark tint. Same drawing as the favicon. -->
   <header class="border-b border-hairline">
     <div
       class="mx-auto flex max-w-content flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-6 sm:py-3.5"
     >
       <a href="/" use:link class="group flex shrink-0 items-center gap-2.5" aria-label="tbdb.tandem, home">
-        <svg viewBox="0 0 24 24" class="size-6 shrink-0" aria-hidden="true">
-          <rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="var(--color-ink)" />
-          <rect x="5.5" y="7.25" width="13" height="3.5" rx="1.75" fill="var(--color-chrome-fg)" />
-          <rect x="8" y="13.25" width="10.5" height="3.5" rx="1.75" fill="var(--color-brand-on-dark)" />
+        <svg viewBox="0 0 32 32" class="size-7 shrink-0" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="var(--color-ink)" />
+          <g fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 23.5H19.2V16.2a3.9 3.9 0 1 1 4.6 0V23.5H28.5" stroke="var(--color-brand-on-dark)" />
+            <path d="M3.5 23.5H8.2V16.2a3.9 3.9 0 1 1 4.6 0V23.5H16" stroke="var(--color-chrome-fg)" />
+          </g>
         </svg>
         <span class="flex items-baseline gap-2">
           <!-- Emphasis by tone, not weight or hue: the suffix steps down to the muted ink. -->

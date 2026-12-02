@@ -1,12 +1,12 @@
-<!-- tbdb.tandem mark (PLAN §8.1): two tandem T-box elements as two OFFSET bars on a
-     bounded ink tile. The offset (the lower bar starts further right, both right-aligned)
-     and the enclosing tile are deliberate: two equal centred bars read as a ≡ hamburger
-     menu, so the bars are staggered and boxed into a logo lockup instead. Hex literals
-     mirror the tokens — tile = --color-ink, upper bar = --color-chrome-fg, lower bar =
-     --color-brand-on-dark — so the favicon, the in-app header mark, and the design tokens
-     all carry the SAME teal (resolving the prior favicon-teal drift). -->
+<!-- tbdb.tandem mark: one RNA strand that folds into two stem-loops in a row, the tandem
+     T-box locus in a single line. The first element is drawn in paper and the second in the
+     on-dark tint, on an ink tile. Hex literals mirror the tokens: tile = --color-ink,
+     first loop = --color-chrome-fg, second loop = --color-brand-on-dark, so the favicon, the
+     in-app header mark and the design tokens carry the same ink. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="tbdb.tandem">
-  <rect width="32" height="32" rx="7" fill="#0f172a" />
-  <rect x="7.5" y="10" width="17" height="4.5" rx="2.25" fill="#e7eff2" />
-  <rect x="10.5" y="17.5" width="14" height="4.5" rx="2.25" fill="#93bfcf" />
+  <rect width="32" height="32" rx="6" fill="#193932" />
+  <g fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 23.5H19.2V16.2a3.9 3.9 0 1 1 4.6 0V23.5H28.5" stroke="#acd8ce" />
+    <path d="M3.5 23.5H8.2V16.2a3.9 3.9 0 1 1 4.6 0V23.5H16" stroke="#f1f4eb" />
+  </g>
 </svg>

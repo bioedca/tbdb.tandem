@@ -68,7 +68,8 @@ script that regenerates the dataset from the public TBDB master table.
 ## Brand Commitments
 
 - Name: tbdb.tandem, written lowercase, always presented as a companion to tbdb.io.
-- Mark: two offset horizontal bars in a rounded tile, standing for two stacked T-box elements.
+- Mark: one strand folding into two stem-loops in a row on an ink tile, standing for two T-box
+  elements in one leader.
 - Voice: plain, exact and caveated. Claims are stated as observed associations, uncertainty is
   shown (`?` specifiers, low-confidence badges, text-inferred classes marked with an asterisk), and
   nothing is dropped silently.
