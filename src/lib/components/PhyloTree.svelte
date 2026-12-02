@@ -472,7 +472,7 @@
         {tipCount} tip{tipCount === 1 ? '' : 's'}
         <span class="text-caption">({mode === 'locus' ? 'loci' : 'elements'}, {which})</span>
         {#if crossFiltered}
-          <span class="text-caption text-brand">· cross-filtered</span>
+          <span class="text-caption font-medium text-ink">· cross-filtered</span>
         {/if}
       </span>
     </div>
