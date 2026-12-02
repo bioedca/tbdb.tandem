@@ -317,10 +317,11 @@
             aria-selected={i === active}
             class="inline-flex items-center gap-1.5 rounded-sm border px-2 py-1 text-small transition-colors duration-150 ease-standard"
             class:border-brand={i === active}
-            class:bg-brand-subtle={i === active}
+            class:bg-surface-subtle={i === active}
+            class:font-semibold={i === active}
             class:text-ink={i === active}
-            class:border-hairline={i !== active}
-            class:text-muted={i !== active}
+            class:border-control={i !== active}
+            class:text-body={i !== active}
             class:hover:text-ink={i !== active}
             onclick={() => (active = i)}
           >
@@ -345,16 +346,16 @@
       <div
         role="group"
         aria-label="Conformation"
-        class="inline-flex shrink-0 items-center gap-0.5 rounded-md border border-hairline p-0.5"
+        class="inline-flex shrink-0 items-center gap-0.5 rounded-md bg-surface-subtle p-0.5"
       >
         <button
           type="button"
           aria-pressed={!isTerm}
           title="Antiterminator (gene-ON) conformation"
-          class="rounded-sm px-2 py-0.5 text-small transition-colors duration-150 ease-standard"
-          class:bg-brand-subtle={!isTerm}
-          class:text-ink={!isTerm}
-          class:text-muted={isTerm}
+          class="rounded-sm px-3 py-1 text-small font-semibold transition-colors duration-150 ease-standard"
+          class:bg-brand={!isTerm}
+          class:text-page={!isTerm}
+          class:text-body={isTerm}
           class:hover:text-ink={isTerm}
           onclick={() => (conformation = 'antiterm')}
         >
@@ -367,10 +368,10 @@
           title={hasTerminator
             ? 'Terminator (gene-OFF) conformation'
             : 'No terminator annotated for this element'}
-          class="rounded-sm px-2 py-0.5 text-small transition-colors duration-150 ease-standard disabled:cursor-not-allowed disabled:opacity-40"
-          class:bg-brand-subtle={isTerm}
-          class:text-ink={isTerm}
-          class:text-muted={!isTerm}
+          class="rounded-sm px-3 py-1 text-small font-semibold transition-colors duration-150 ease-standard disabled:cursor-not-allowed disabled:opacity-40"
+          class:bg-brand={isTerm}
+          class:text-page={isTerm}
+          class:text-body={!isTerm}
           class:hover:text-ink={!isTerm && hasTerminator}
           onclick={() => (conformation = 'term')}
         >
@@ -384,7 +385,7 @@
       <div
         role="group"
         aria-label="Structure viewer"
-        class="inline-flex shrink-0 items-center gap-0.5 rounded-md border border-hairline p-0.5"
+        class="inline-flex shrink-0 items-center gap-0.5 rounded-md bg-surface-subtle p-0.5"
       >
         <button
           type="button"
@@ -392,10 +393,10 @@
           title={isTerm
             ? 'Full-length terminator conformation (R2DT)'
             : 'RF00230 / T-box template layout (R2DT), antiterminator folded in'}
-          class="rounded-sm px-2 py-0.5 text-small transition-colors duration-150 ease-standard"
-          class:bg-brand-subtle={view === 'r2dt'}
-          class:text-ink={view === 'r2dt'}
-          class:text-muted={view !== 'r2dt'}
+          class="rounded-sm px-3 py-1 text-small font-semibold transition-colors duration-150 ease-standard"
+          class:bg-brand={view === 'r2dt'}
+          class:text-page={view === 'r2dt'}
+          class:text-body={view !== 'r2dt'}
           class:hover:text-ink={view !== 'r2dt'}
           onclick={() => (chosen = 'r2dt')}
         >
@@ -405,10 +406,10 @@
           type="button"
           aria-pressed={view === 'fornac'}
           title="Force-directed layout (fornac)"
-          class="rounded-sm px-2 py-0.5 text-small transition-colors duration-150 ease-standard"
-          class:bg-brand-subtle={view === 'fornac'}
-          class:text-ink={view === 'fornac'}
-          class:text-muted={view !== 'fornac'}
+          class="rounded-sm px-3 py-1 text-small font-semibold transition-colors duration-150 ease-standard"
+          class:bg-brand={view === 'fornac'}
+          class:text-page={view === 'fornac'}
+          class:text-body={view !== 'fornac'}
           class:hover:text-ink={view !== 'fornac'}
           onclick={() => (chosen = 'fornac')}
         >

@@ -1,6 +1,6 @@
 <script lang="ts">
-  // Card / panel — the single surface treatment (PLAN §8.4): consistent radius,
-  // hairline border, restrained shadow. Used for KPI tiles, viz panels, detail
+  // Card / panel — the single surface treatment: the lightest surface, a 9px radius and
+  // a 1px hairline. No shadow; depth is the hairline and the paper around it. Used for KPI tiles, viz panels, detail
   // blocks. Optional title/subtitle header and a top-right `actions` snippet.
   import type { Snippet } from 'svelte'
 
@@ -24,10 +24,10 @@
 </script>
 
 <section
-  class="rounded-panel border border-hairline bg-surface shadow-md {klass}"
+  class="rounded-panel border border-hairline bg-surface {klass}"
 >
   {#if title || subtitle || actions}
-    <header class="flex items-start justify-between gap-4 border-b border-hairline px-5 py-3.5 sm:px-6">
+    <header class="flex items-start justify-between gap-4 border-b border-hairline px-5 py-4 sm:px-6">
       <div class="min-w-0">
         {#if title}<h2 class="{titleClass} text-ink">{title}</h2>{/if}
         <!-- Cap the subtitle at the shared reading measure so long explanatory lines

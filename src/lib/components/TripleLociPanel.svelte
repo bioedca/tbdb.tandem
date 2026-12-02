@@ -27,11 +27,11 @@
     </div>
   {:else}
     <div class="grid gap-5 xl:grid-cols-[minmax(12rem,16rem)_1fr]">
-      <div class="rounded-md border border-brand/20 bg-brand-subtle/45 px-4 py-4">
-        <p class="text-caption font-medium uppercase tracking-wide text-brand">Three-element set</p>
+      <div class="xl:border-r xl:border-hairline xl:pr-5">
+        <p class="font-mono text-caption font-medium uppercase tracking-[0.06em] text-muted">Three-element set</p>
         <p
           use:fitText={{ minPx: 30 }}
-          class="mt-1 text-display font-semibold leading-none tabular-nums text-ink"
+          class="mt-2 font-mono text-display leading-none tabular-nums text-ink"
         >
           {triples.length}
         </p>
@@ -55,7 +55,7 @@
           <li>
             <button
               type="button"
-              class="grid h-full w-full grid-cols-[auto_1fr] items-start gap-3 rounded-md border border-hairline bg-surface px-3 py-3 text-left shadow-sm transition-colors duration-150 ease-standard hover:border-brand/40 hover:bg-brand-subtle/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              class="grid h-full w-full grid-cols-[auto_1fr] items-start gap-3 rounded-md border border-hairline bg-surface px-3 py-3 text-left transition-colors duration-150 ease-standard hover:border-control hover:bg-surface-raised"
               class:opacity-40={store.isFiltered && !isSelected}
               class:ring-2={store.isFiltered && isSelected}
               class:ring-brand={store.isFiltered && isSelected}
@@ -63,7 +63,7 @@
               aria-label="Open {t.tandem_id}, three-element locus with specifiers {t.specs.join(', ')}"
               onclick={() => push(`/locus/${t.tandem_id}`)}
             >
-              <span class="font-mono text-small font-semibold text-brand">{t.tandem_id}</span>
+              <span class="font-mono text-small font-semibold text-ink">{t.tandem_id}</span>
               <span class="min-w-0">
                 <span class="block truncate text-small font-medium text-ink">
                   {t.organism ?? 'unassigned organism'}

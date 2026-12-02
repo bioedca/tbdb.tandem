@@ -934,17 +934,17 @@
       <!-- ── Left HUD: controls ───────────────────────────────────────────────── -->
       <div class="flex shrink-0 flex-col gap-4 lg:w-60">
         <fieldset class="flex flex-col gap-1.5">
-          <legend class="text-small font-medium text-text">Tree</legend>
-          <div class="inline-flex overflow-hidden rounded-md border border-hairline text-small">
+          <legend class="text-small font-semibold text-ink">Tree</legend>
+          <div class="inline-flex gap-0.5 rounded-md bg-surface-subtle p-0.5 text-small">
             <button
               type="button"
-              class="flex-1 px-2.5 py-1 {which === 'main' ? 'bg-brand text-white' : 'bg-surface text-text'}"
+              class="flex-1 rounded-sm px-2.5 py-1 font-semibold whitespace-nowrap transition-colors duration-150 ease-standard {which === 'main' ? 'bg-brand text-page' : 'text-body hover:bg-ink/10 hover:text-ink'}"
               aria-pressed={which === 'main'}
               onclick={() => (which = 'main')}>Main · Stem I</button
             >
             <button
               type="button"
-              class="flex-1 border-l border-hairline px-2.5 py-1 {which === 'fallback' ? 'bg-brand text-white' : 'bg-surface text-text'}"
+              class="flex-1 rounded-sm px-2.5 py-1 font-semibold whitespace-nowrap transition-colors duration-150 ease-standard {which === 'fallback' ? 'bg-brand text-page' : 'text-body hover:bg-ink/10 hover:text-ink'}"
               aria-pressed={which === 'fallback'}
               onclick={() => (which = 'fallback')}>Fallback</button
             >
@@ -952,19 +952,19 @@
         </fieldset>
 
         <fieldset class="flex flex-col gap-1.5">
-          <legend class="flex items-center gap-1 text-small font-medium text-text">
+          <legend class="flex items-center gap-1 text-small font-semibold text-ink">
             View <InfoTip label="View" tip="Locus shows one dot per locus (at the centroid of its elements); Element shows every T-box element separately, and enables the nearest-neighbour overlay." />
           </legend>
-          <div class="inline-flex overflow-hidden rounded-md border border-hairline text-small">
+          <div class="inline-flex gap-0.5 rounded-md bg-surface-subtle p-0.5 text-small">
             <button
               type="button"
-              class="flex-1 px-2.5 py-1 {granularity === 'locus' ? 'bg-brand text-white' : 'bg-surface text-text'}"
+              class="flex-1 rounded-sm px-2.5 py-1 font-semibold whitespace-nowrap transition-colors duration-150 ease-standard {granularity === 'locus' ? 'bg-brand text-page' : 'text-body hover:bg-ink/10 hover:text-ink'}"
               aria-pressed={granularity === 'locus'}
               onclick={() => (granularity = 'locus')}>Locus</button
             >
             <button
               type="button"
-              class="flex-1 border-l border-hairline px-2.5 py-1 {granularity === 'element' ? 'bg-brand text-white' : 'bg-surface text-text'}"
+              class="flex-1 rounded-sm px-2.5 py-1 font-semibold whitespace-nowrap transition-colors duration-150 ease-standard {granularity === 'element' ? 'bg-brand text-page' : 'text-body hover:bg-ink/10 hover:text-ink'}"
               aria-pressed={granularity === 'element'}
               onclick={() => (granularity = 'element')}>Element</button
             >
@@ -972,14 +972,14 @@
         </fieldset>
 
         <fieldset class="flex flex-col gap-1.5">
-          <legend class="flex items-center gap-1 text-small font-medium text-text">
+          <legend class="flex items-center gap-1 text-small font-semibold text-ink">
             Color preset <InfoTip label="Preset" tip="Vetted color + size encodings. Switch to Advanced to set color and size independently." />
           </legend>
           <div class="flex flex-col gap-1">
             {#each presetList as p (p.key)}
               <button
                 type="button"
-                class="rounded-md border px-2.5 py-1 text-left text-small {!advanced && presetKey === p.key ? 'border-brand bg-brand/10 text-ink' : 'border-hairline bg-surface text-text'}"
+                class="rounded-md border px-2.5 py-1 text-left text-small {!advanced && presetKey === p.key ? 'border-brand bg-surface-subtle font-semibold text-ink' : 'border-control bg-surface text-body hover:border-brand'}"
                 aria-pressed={!advanced && presetKey === p.key}
                 onclick={() => {
                   advanced = false
@@ -990,7 +990,7 @@
             {/each}
             <button
               type="button"
-              class="rounded-md border px-2.5 py-1 text-left text-small {advanced ? 'border-brand bg-brand/10 text-ink' : 'border-hairline bg-surface text-text'}"
+              class="rounded-md border px-2.5 py-1 text-left text-small {advanced ? 'border-brand bg-surface-subtle font-semibold text-ink' : 'border-control bg-surface text-body hover:border-brand'}"
               aria-pressed={advanced}
               onclick={() => (advanced = !advanced)}>Advanced…</button
             >
@@ -1021,7 +1021,7 @@
         </fieldset>
 
         <div class="flex flex-col gap-1.5">
-          <label for="cloud-spread" class="flex items-center gap-1 text-small font-medium text-text">
+          <label for="cloud-spread" class="flex items-center gap-1 text-small font-semibold text-ink">
             Spread <InfoTip label="Spread" tip="De-piles the crowded core for clickability by repelling nearby points, while springing each toward its true position. 0 = exact distances; higher = more readable but inflated. Fully reversible." />
             <span class="ml-auto font-mono text-muted">{spread.toFixed(2)}</span>
           </label>
@@ -1036,7 +1036,7 @@
           />
         </div>
 
-        <div class="flex flex-col gap-1.5 text-small text-text">
+        <div class="flex flex-col gap-1.5 text-small text-body">
           <label class="flex items-center gap-2">
             <input type="checkbox" bind:checked={constellation} class="accent-brand" disabled={granularity !== 'element'} />
             Constellation
@@ -1056,7 +1056,7 @@
 
         <button
           type="button"
-          class="rounded-md border border-hairline bg-surface px-2.5 py-1 text-small text-text hover:border-brand"
+          class="rounded-md border border-control bg-surface px-2.5 py-1 text-small font-semibold text-ink transition-colors duration-150 ease-standard hover:border-brand hover:bg-surface-subtle"
           onclick={resetView}>Reset view</button
         >
       </div>
@@ -1078,12 +1078,12 @@
               {#if store.cloudStatus === 'error'}
                 <p class="max-w-measure px-6 text-center text-small text-muted">
                   The similarity-cloud data could not be loaded. The
-                  <a href="#/tree" class="text-brand underline">2D similarity map</a> and the locus detail pages remain available.
+                  <a href="#/tree" class="font-medium text-brand underline decoration-brand/35 underline-offset-[3px] transition-colors duration-150 ease-standard hover:decoration-brand">2D similarity map</a> and the locus detail pages remain available.
                 </p>
               {:else if webglFailed}
                 <p class="max-w-measure px-6 text-center text-small text-muted">
                   This browser can't display the 3D cloud (WebGL unavailable). The
-                  <a href="#/tree" class="text-brand underline">2D similarity map</a> shows the same Stem I relationships.
+                  <a href="#/tree" class="font-medium text-brand underline decoration-brand/35 underline-offset-[3px] transition-colors duration-150 ease-standard hover:decoration-brand">2D similarity map</a> shows the same Stem I relationships.
                 </p>
               {:else}
                 <Spinner label="Loading the 3D similarity cloud…" />
@@ -1093,12 +1093,12 @@
         </div>
 
         <!-- Honest readouts (PLAN §6.5) — always visible -->
-        <p class="mt-2 text-small text-text">
+        <p class="mt-2 text-small text-body">
           <span class="font-medium">{tipCount}</span>
           {granularity === 'locus' ? 'loci' : 'elements'} ·
           3 PCoA axes capture <span class="font-medium">{pct3D}%</span> of pairwise distance
           <span class="text-muted">(a flat 2D layout: {pct2D}%)</span>
-          {#if crossFiltered}<span class="text-brand"> · cross-filtered to {selectedTandemIds.size} loci</span>{/if}
+          {#if crossFiltered}<span class="font-medium text-ink"> · cross-filtered to {selectedTandemIds.size} loci</span>{/if}
         </p>
         {#if spread > 0.001}
           <p class="mt-1 text-caption text-muted">
@@ -1122,7 +1122,7 @@
 
 {#if tip.visible}
   <div
-    class="pointer-events-none fixed z-50 rounded-md border border-hairline bg-ink px-2.5 py-1.5 text-caption text-white shadow-md"
+    class="pointer-events-none fixed z-50 rounded-md bg-chrome px-2.5 py-1.5 text-caption text-chrome-fg"
     style:left="{tip.x}px"
     style:top="{tip.y}px"
   >

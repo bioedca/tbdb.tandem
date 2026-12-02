@@ -25,7 +25,7 @@
   {title}
   target={external ? '_blank' : undefined}
   rel={external ? 'noopener noreferrer' : undefined}
-  class="inline-flex items-center gap-1 text-brand underline decoration-brand/30 underline-offset-2 transition-colors duration-150 ease-standard hover:text-brand-strong hover:decoration-brand {klass}"
+  class="inline-flex items-center gap-1 font-medium text-brand underline decoration-brand/35 underline-offset-[3px] transition-colors duration-150 ease-standard hover:decoration-brand {klass}"
 >
   {@render children?.()}
   {#if external}

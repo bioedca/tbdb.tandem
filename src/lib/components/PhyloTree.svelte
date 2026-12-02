@@ -373,76 +373,76 @@
   {#snippet children()}
     <!-- Controls -->
     <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
-      <fieldset class="flex items-center gap-2">
+      <fieldset class="flex flex-wrap items-center gap-2">
         <legend class="sr-only">Tip granularity</legend>
         <span class="text-small text-muted">View</span>
         <InfoTip
           label="View"
           tip="Each tandem locus holds two or more T-box elements. Locus shows one dot per locus; Element shows every element separately, so when a locus's elements sit far apart in Element view, their Stem I sequences are markedly different."
         />
-        <div class="inline-flex overflow-hidden rounded-md border border-hairline">
+        <div class="inline-flex gap-0.5 rounded-md bg-surface-subtle p-0.5">
           <button
             type="button"
-            class="px-3 py-1 text-small {mode === 'locus' ? 'bg-brand text-white' : 'bg-surface text-text'}"
+            class="rounded-sm px-3 py-1 text-small font-semibold whitespace-nowrap transition-colors duration-150 ease-standard {mode === 'locus' ? 'bg-brand text-page' : 'text-body hover:bg-ink/10 hover:text-ink'}"
             aria-pressed={mode === 'locus'}
             onclick={() => (mode = 'locus')}>Locus</button
           >
           <button
             type="button"
-            class="border-l border-hairline px-3 py-1 text-small {mode === 'element' ? 'bg-brand text-white' : 'bg-surface text-text'}"
+            class="rounded-sm px-3 py-1 text-small font-semibold whitespace-nowrap transition-colors duration-150 ease-standard {mode === 'element' ? 'bg-brand text-page' : 'text-body hover:bg-ink/10 hover:text-ink'}"
             aria-pressed={mode === 'element'}
             onclick={() => (mode = 'element')}>Element</button
           >
         </div>
       </fieldset>
 
-      <fieldset class="flex items-center gap-2">
+      <fieldset class="flex flex-wrap items-center gap-2">
         <legend class="sr-only">Which tree</legend>
         <span class="text-small text-muted">Tree</span>
         <InfoTip
           label="Tree"
           tip="Main · Stem I builds the map from each element's Stem I, the region carrying the specifier codon that base-pairs the cognate tRNA's anticodon. Fallback maps the shorter, length-gated elements by their antiterminator region instead; positions are not comparable across the two trees."
         />
-        <div class="inline-flex overflow-hidden rounded-md border border-hairline">
+        <div class="inline-flex gap-0.5 rounded-md bg-surface-subtle p-0.5">
           <button
             type="button"
-            class="px-3 py-1 text-small {which === 'main' ? 'bg-brand text-white' : 'bg-surface text-text'}"
+            class="rounded-sm px-3 py-1 text-small font-semibold whitespace-nowrap transition-colors duration-150 ease-standard {which === 'main' ? 'bg-brand text-page' : 'text-body hover:bg-ink/10 hover:text-ink'}"
             aria-pressed={which === 'main'}
             onclick={() => (which = 'main')}>Main · Stem I</button
           >
           <button
             type="button"
-            class="border-l border-hairline px-3 py-1 text-small {which === 'fallback' ? 'bg-brand text-white' : 'bg-surface text-text'}"
+            class="rounded-sm px-3 py-1 text-small font-semibold whitespace-nowrap transition-colors duration-150 ease-standard {which === 'fallback' ? 'bg-brand text-page' : 'text-body hover:bg-ink/10 hover:text-ink'}"
             aria-pressed={which === 'fallback'}
             onclick={() => (which = 'fallback')}>Fallback · antiterminator</button
           >
         </div>
       </fieldset>
 
-      <fieldset class="flex items-center gap-2">
+      <fieldset class="flex flex-wrap items-center gap-2">
         <legend class="sr-only">Branch length scale</legend>
         <span class="text-small text-muted">Branches</span>
         <InfoTip
           label="Branches"
           tip="True draws each branch proportional to its sequence distance, so a single very divergent tip can stretch the whole map and squeeze the dense core. Compressed (√) shrinks the long branches so the core spreads out and reads more legibly. It is a display aid only; distances are then no longer to scale."
         />
-        <div class="inline-flex overflow-hidden rounded-md border border-hairline">
+        <div class="inline-flex gap-0.5 rounded-md bg-surface-subtle p-0.5">
           <button
             type="button"
-            class="px-3 py-1 text-small {branchScale === 'true' ? 'bg-brand text-white' : 'bg-surface text-text'}"
+            class="rounded-sm px-3 py-1 text-small font-semibold whitespace-nowrap transition-colors duration-150 ease-standard {branchScale === 'true' ? 'bg-brand text-page' : 'text-body hover:bg-ink/10 hover:text-ink'}"
             aria-pressed={branchScale === 'true'}
             onclick={() => (branchScale = 'true')}>True</button
           >
           <button
             type="button"
-            class="border-l border-hairline px-3 py-1 text-small {branchScale === 'sqrt' ? 'bg-brand text-white' : 'bg-surface text-text'}"
+            class="rounded-sm px-3 py-1 text-small font-semibold whitespace-nowrap transition-colors duration-150 ease-standard {branchScale === 'sqrt' ? 'bg-brand text-page' : 'text-body hover:bg-ink/10 hover:text-ink'}"
             aria-pressed={branchScale === 'sqrt'}
             onclick={() => (branchScale = 'sqrt')}>√ compressed</button
           >
         </div>
       </fieldset>
 
-      <div class="flex items-center gap-2 text-small text-text">
+      <div class="flex items-center gap-2 text-small text-body">
         <span>Fade support &lt;</span>
         <InfoTip term="branch_support" />
         <input
@@ -458,7 +458,7 @@
       </div>
 
       <div class="flex items-center gap-2">
-        <label class="flex items-center gap-2 text-small text-text">
+        <label class="flex items-center gap-2 text-small text-body">
           <input type="checkbox" bind:checked={nonFirmicutesOnly} class="accent-brand" />
           Non-Firmicutes only
         </label>
@@ -472,7 +472,7 @@
         {tipCount} tip{tipCount === 1 ? '' : 's'}
         <span class="text-caption">({mode === 'locus' ? 'loci' : 'elements'}, {which})</span>
         {#if crossFiltered}
-          <span class="text-caption text-brand">· cross-filtered</span>
+          <span class="text-caption font-medium text-ink">· cross-filtered</span>
         {/if}
       </span>
     </div>
@@ -497,7 +497,7 @@
     <!-- Legend -->
     <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-caption text-muted">
       <span class="inline-flex items-center gap-1">
-        <span class="font-medium text-text">Specifier</span>
+        <span class="font-semibold text-ink">Specifier</span>
         <InfoTip term="specifier" />
       </span>
       {#each legendSpecifiers as s (s)}
@@ -531,7 +531,7 @@
 
 {#if tip.visible}
   <div
-    class="pointer-events-none fixed z-50 rounded-md border border-hairline bg-ink px-2.5 py-1.5 text-caption text-white shadow-md"
+    class="pointer-events-none fixed z-50 rounded-md bg-chrome px-2.5 py-1.5 text-caption text-chrome-fg"
     style:left="{tip.x}px"
     style:top="{tip.y}px"
   >

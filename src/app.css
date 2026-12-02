@@ -1,13 +1,27 @@
 @import "tailwindcss";
 
-/* ── Self-hosted fonts (PLAN §8.3) — no Google-Fonts CDN; woff2 in public/fonts.
-   Vite rebases these root-relative url()s under the Pages base path at build. ── */
+/* ── Self-hosted fonts — no font CDN at runtime; woff2 in public/fonts.
+   Vite rebases these root-relative url()s under the Pages base path at build.
+   Manrope is the variable build from @fontsource-variable/manrope 5.3.0 (OFL-1.1), split
+   the way fontsource ships it: a Latin file and a Greek file (Δ, Σ, π in ΔΔG and friends)
+   selected by unicode-range, so only the scripts a page uses are fetched. ── */
 @font-face {
-  font-family: "Inter Variable";
+  font-family: "Manrope Variable";
   font-style: normal;
   font-display: swap;
-  font-weight: 100 900;
-  src: url("/fonts/inter-variable.woff2") format("woff2");
+  font-weight: 200 800;
+  src: url("/fonts/manrope-latin-variable.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Manrope Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/fonts/manrope-greek-variable.woff2") format("woff2");
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
 }
 @font-face {
   font-family: "JetBrains Mono Variable";
@@ -17,152 +31,126 @@
   src: url("/fonts/jetbrains-mono-variable.woff2") format("woff2");
 }
 
-/* Metric-matched fallback for Inter (FOUT / layout-shift fix). `font-display: swap`
+/* Metric-matched fallback for Manrope (FOUT / layout-shift fix). `font-display: swap`
    flashes the system fallback while the woff2 loads; these overrides scale the local
-   fallback (Arial/Helvetica, where present) to Inter's box so the swap doesn't reflow
-   the page. Values are the published Inter-vs-Arial fallback metrics (capsize / the
-   next-font generator). It sits AFTER "Inter Variable" in the stack, so once Inter
-   loads it is never used; on platforms without Arial it falls through harmlessly to
-   the generic families. (Pretext gates on onFontsReady, so canvas measurement always
-   uses the real Inter face, never this fallback.) */
+   fallback (Arial/Helvetica, where present) to Manrope's box so the swap doesn't reflow
+   the page. Computed the capsize way from the font files themselves:
+     Manrope  unitsPerEm 2000 · ascent 2132 · descent 600 · lineGap 0 · xWidthAvg 881.9
+     Arial    unitsPerEm 2048 · xWidthAvg 904
+     size-adjust      = (881.9 / 2000) / (904 / 2048)  = 99.9%
+     ascent-override  = 2132 / 2000 / 0.999            = 106.7%
+     descent-override =  600 / 2000 / 0.999            = 30.0%
+   It sits AFTER "Manrope Variable" in the stack, so once Manrope loads it is never used;
+   on platforms without Arial it falls through harmlessly to the generic families.
+   (Pretext gates on onFontsReady, so canvas measurement always uses the real face.) */
 @font-face {
-  font-family: "Inter Fallback";
+  font-family: "Manrope Fallback";
   src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
-  size-adjust: 107.4%;
-  ascent-override: 90.2%;
-  descent-override: 22.48%;
+  size-adjust: 99.9%;
+  ascent-override: 106.7%;
+  descent-override: 30%;
   line-gap-override: 0%;
 }
 
-/* ── Design tokens (PLAN §8). MIRRORED in src/lib/design/tokens.ts — keep in sync.
-   The 20-AA *data* palette is NOT here; it lives in src/lib/color.ts (§8.2). ── */
+/* ── Design tokens. MIRRORED in src/lib/design/tokens.ts — keep in sync.
+   The system is "sage paper and forest ink" (DESIGN.md): warm sage-tinted paper, one
+   forest ink for text AND for every interactive affordance, hairlines instead of shadows.
+   The 20-AA *data* palette is NOT here; it lives in src/lib/color.ts. ── */
 @theme {
-  /* Typography (§8.3): self-hosted Inter (UI) + JetBrains Mono (sequences/coords).
-     "Inter Fallback" is the metric-matched @font-face above — it removes the swap-time
-     layout shift without ever rendering once the real Inter face has loaded. */
-  --font-sans: "Inter Variable", "Inter Fallback", ui-sans-serif, system-ui, -apple-system,
+  /* Typography: self-hosted Manrope (UI) + JetBrains Mono (data only: numbers, identifiers,
+     coordinates, sequences, axis ticks, and short capital data labels). */
+  --font-sans: "Manrope Variable", "Manrope Fallback", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas,
     monospace;
 
-  /* Brand / UI accent (§8.2): ONE deep-teal hue (~192°), chosen OUTSIDE the 20-AA
-     specifier hue range — interactive affordances only (links, focus, primary,
-     active facet). An anodized teal: AA-safe as text on white (6.4:1), the cool page
-     (5.9:1), the inset surface (5.7:1), AND white-on-brand (6.4:1). Hue gap to the
-     nearest specifier (HIS ~221°) = 28.5°, well clear of the 20° floor. MIRRORS
-     tokens.ts `brand`; the chrome⟂data proof in color.ts gates it. */
-  --color-brand: #15677d; /* deep anodized teal — accent (AA text + fill safe) */
-  --color-brand-strong: #0e5364; /* darker teal — hover / pressed / visited */
-  --color-brand-subtle: #e4f1f4; /* soft teal tint — active-facet / info wells */
-  --color-brand-on-dark: #5ec2d6; /* light teal — brand mark/accents on the chrome bar */
+  /* Interactive ink. There is NO chromatic accent: links, focus, primary fills, active
+     tabs and facets are all forest ink, marked by weight, underline, border or fill.
+     The values sit at hue ≈167°, 24.1° clear of the nearest specifier (PRO, 142.8°), so
+     the chrome⟂data proof in color.ts holds on its hue clause exactly as written; they
+     are also far less saturated than any specifier. MIRRORS tokens.ts `brand`. */
+  --color-brand: #193932; /* forest ink — links / primary fill / active state (11.3:1 on page) */
+  --color-brand-strong: #102621; /* deeper ink — hover / pressed */
+  --color-brand-subtle: #dce8e6; /* pale celadon wash — pressed/selected wells */
+  --color-brand-on-dark: #acd8ce; /* light celadon — marks on an ink surface (8.1:1 on ink) */
 
-  /* Neutral base (§8.2): cool "instrument paper" greys (MIRRORS tokens.ts `neutral`).
-     Every value sits far below the 0.642 minimum specifier saturation, so the
-     chrome⟂data proof holds by saturation. The warm cream is retired for a cool,
-     premium near-white that lets the white cards read as lifted, calibrated panels. */
-  --color-ink: #0d1726; /* cool near-black — strongest text / headings / KPI numbers */
-  --color-body: #3a4656; /* cool slate — body text */
-  --color-muted: #5d6b7d; /* cool blue-slate — secondary text (AA ≥4.8:1 on every surface) */
-  --color-hairline: #dce2ea; /* cool blue-grey — 1px rules */
-  --color-hairline-strong: #cdd5e0; /* one step darker — structural / cell dividers */
-  --color-surface: #ffffff; /* cards / panels (the brightest layer) */
-  --color-surface-raised: #fafbfd; /* near-white raised tier — KPI metric row / inner wells */
-  --color-surface-subtle: #eef1f5; /* cool inset — zebra/header, hover, code wells */
-  --color-page: #f3f5f8; /* cool instrument paper — the page background */
-  --color-chrome: #11313d; /* deep anodized-teal header/footer bar */
-  --color-chrome-fg: #dbe7ec; /* light text on the chrome bar (10.9:1) */
+  /* Neutral base: sage paper (MIRRORS tokens.ts `neutral`). Every value is far below the
+     0.642 minimum specifier saturation, so the chrome⟂data proof holds by saturation. */
+  --color-ink: #193932; /* forest ink — headings, strong text, KPI numbers */
+  --color-body: #2b433b; /* body text (9.6:1 on page, 10.3:1 on surface) */
+  --color-muted: #526456; /* secondary text (5.7:1 page · 6.1:1 surface · 5.2:1 subtle) */
+  --color-hairline: #cdd5c5; /* every decorative 1px rule and panel border */
+  --color-hairline-strong: #b2bca9; /* structural dividers, chip and badge outlines */
+  --color-control: #758a75; /* form-control boundary (≥3:1 on page, surface and subtle) */
+  --color-surface: #fafbf7; /* panels and cards — the lightest layer; charts live here */
+  --color-surface-raised: #f6f8f1; /* row hover / inner wells, between surface and page */
+  --color-surface-subtle: #e4ecd9; /* sage tint — table heads, control strips, selected tabs */
+  --color-page: #f1f4eb; /* sage paper — the page background */
+  --color-chrome: #193932; /* the ink surface (tooltips, the one dark band) */
+  --color-chrome-fg: #f1f4eb; /* paper text on ink (11.3:1) */
 
-  /* ── Type ramp (§8.3) — ONE monotonic hierarchy, mirrored in tokens.ts `type`.
+  /* ── Type ramp — ONE monotonic hierarchy, mirrored in tokens.ts `type`.
      "body" is the base default (1rem/1.5rem, set in @layer base); there is
      deliberately NO `text-body` SIZE utility — that name is the body COLOR above.
 
-     The whole ramp is ordered so SIZE alone encodes hierarchy at EVERY width:
         hero > display > h2 > lead > body > small > caption
+
      The four upper steps are FLUID via clamp() so they breathe between phone and
      desktop while keeping that order intact (verified in tests/e2e/responsive.spec.ts).
-     The clamp() ceilings are the CSS *targets*; `use:fitText` (pretext) then guarantees
-     a single-line head/number never overflows its real box and re-grows when it widens.
-     tokens.ts is reference-only (never parsed at runtime), so the clamp() strings live
-     safely on both sides of the mirror.
-
-     One page-title tier (`text-hero`) and one section/card-title tier (`text-h2`) — the
-     old parallel `text-h1` / `text-card-title` steps are retired so a heading reads the
-     same on every page. Prose (lead + body) is held to a comfortable reading MEASURE
-     (max-w-measure / max-w-readable below) rather than scaled up to fill the band, so it
-     always sits BELOW the section title — fixing the prior intro-larger-than-heading
-     inversion (supersedes the full-width band-fill of the earlier banner pass). ── */
-
-  /* Page title — the per-page hero (Dashboard / Browse / Similarity / About / a locus ID).
-     ≈30px on a phone → 42px on a wide desktop: confident but calm, never shouty. */
+     `use:fitText` (pretext) then guarantees a single-line head/number never overflows.
+     Sizes and the 12px floor are the app's own; weight, tight tracking and line-height
+     for the display tiers follow the reference (600, −0.035em / −0.025em). ── */
   --text-hero: clamp(1.875rem, 1.3rem + 2.2vw, 2.625rem); /* ≈30px → 42px */
-  --text-hero--line-height: 1.05;
-  --text-hero--font-weight: 600; /* 600 (not 700) + tight tracking reads more refined at size */
-  --text-hero--letter-spacing: -0.011em;
-  /* Data display — the big mono KPI / stat numbers. ≈26px → 34px; sits just below the
-     hero so a headline figure reads as prominent data, never out-shouting the title. */
-  --text-display: clamp(1.625rem, 1.35rem + 1.4vw, 2.125rem); /* ≈26px → 34px */
+  --text-hero--line-height: 1.08;
+  --text-hero--font-weight: 600;
+  --text-hero--letter-spacing: -0.035em;
+  /* Data display — the big mono KPI / stat numbers. ≈26px → 34px. */
+  --text-display: clamp(1.625rem, 1.35rem + 1.4vw, 2.125rem);
   --text-display--line-height: 1.05;
-  --text-display--font-weight: 600; /* the mono readout: 600 + tabular for a calibrated-meter feel */
+  --text-display--font-weight: 600;
   --text-display--letter-spacing: -0.01em;
-  /* Section / card title — the SINGLE heading tier for every panel & card header.
-     Gently fluid ≈19px → 23px so it scales with the page yet stays clearly above the
-     lead (≤19px) at all widths. Replaces the old fixed-20 `h2` + fluid-30 `card-title`. */
+  /* Section / card title — the SINGLE heading tier for every panel & card header. */
   --text-h2: clamp(1.1875rem, 1rem + 0.8vw, 1.4375rem); /* ≈19px → 23px */
-  --text-h2--line-height: 1.25;
+  --text-h2--line-height: 1.2;
   --text-h2--font-weight: 600;
-  --text-h2--letter-spacing: -0.006em;
-  /* Lead / standfirst — the intro paragraph under a page title. Gently fluid ≈17px → 19px;
-     held to `max-w-measure` so the line length stays readable instead of running the band. */
+  --text-h2--letter-spacing: -0.025em;
+  /* Lead / standfirst — the intro paragraph under a page title; held to `max-w-measure`. */
   --text-lead: clamp(1.0625rem, 0.95rem + 0.5vw, 1.1875rem); /* ≈17px → 19px */
-  --text-lead--line-height: 1.6;
+  --text-lead--line-height: 1.65;
   --text-small: 0.875rem;
   --text-small--line-height: 1.25rem;
   --text-caption: 0.75rem;
   --text-caption--line-height: 1rem;
 
-  /* Surfaces + radius scale (§8.4) — mirrored in tokens.ts `radius`. */
-  --radius-sm: 0.375rem; /* chips, badges */
-  --radius-md: 0.5rem; /* buttons, inputs */
-  --radius-panel: 0.625rem; /* 10px — cards / panels (tightened from 12px: crisper, engineered) */
+  /* Radius scale — small, mirrored in tokens.ts `radius`. */
+  --radius-sm: 0.25rem; /* 4px — chips, badges, segmented tabs */
+  --radius-md: 0.3125rem; /* 5px — buttons, inputs */
+  --radius-panel: 0.5625rem; /* 9px — cards / panels */
 
-  /* Elevation (§8.4) — cool-tinted, layered shadows (shadow color = ink rgba(13,23,38,…))
-     so a card reads as a calibrated panel lifted off the paper, not a flat blog card. A
-     tight contact shadow under a soft ambient one is what gives the "expensive" depth.
-     These OVERRIDE Tailwind's defaults, so `shadow-sm/md/lg` carry the instrument language. */
-  --shadow-sm: 0 1px 1px rgba(13, 23, 38, 0.04), 0 1px 2px rgba(13, 23, 38, 0.06);
-  --shadow-md:
-    0 1px 2px -1px rgba(13, 23, 38, 0.08), 0 4px 12px -2px rgba(13, 23, 38, 0.1),
-    inset 0 0 0 1px rgba(13, 23, 38, 0.03);
-  --shadow-lg: 0 2px 4px -2px rgba(13, 23, 38, 0.1), 0 12px 28px -6px rgba(13, 23, 38, 0.16);
+  /* Elevation: none. Depth comes from hairlines and from the paper / surface / sage-tint
+     bands. These OVERRIDE Tailwind's shadow scale with empty shadows so a stray
+     `shadow-sm/md/lg` utility can never reintroduce a lifted card. */
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: 0 0 #0000;
+  --shadow-lg: 0 0 #0000;
 
-  /* Motion (§8.4): one shared easing token. Durations apply via Tailwind's
-     `duration-150` / `duration-200` utilities (= tokens.ts motion.fast / .base);
-     programmatic (Plotly/D3) transitions read tokens.ts `motion`. */
-  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Motion: one shared exponential ease-out. Durations apply via Tailwind's
+     `duration-150` / `duration-200`; programmatic transitions read tokens.ts `motion`. */
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Layout (§8.4): max-width content container — mirrored in tokens.ts `layout`. Sized to
-     actually use the horizontal real estate on large / QHD (≈2560px) desktops while still
-     centering with a gutter on ultrawide / 4K. Below this width the container is `w-full`
-     and simply fills the viewport, so phones and ≤1440 laptops are unchanged (their content
-     never reached the old 90rem cap either). Prose is NEVER stretched to this width — page
-     leads stay measure-capped and the About method cards tile into measure-width masonry
-     columns — so widening the band fills it with more columns / wider data viz, not long lines. */
-  --container-content: 144rem; /* 2304px — fills a 2560/QHD screen to ~90%; caps ultrawide/4K */
+  /* Layout: max-width content container — mirrored in tokens.ts `layout`. The data views
+     keep their width (the reference's narrow column is a landing-page device); prose is
+     never stretched to it. */
+  --container-content: 144rem; /* 2304px */
 
-  /* Reading measure (§8.4) — line-length caps that keep prose readable instead of letting
-     it run the full content width. Expressed in `ch`, so each scales with the element's own
-     font-size: the pixel column widens with the text while the character measure stays put.
-       · measure  — tighter band (~58ch ≈ 70 chars/line) for LEADS, card subtitles, and
-                    secondary captions. The standfirst under every page title uses this.
-       · readable — roomier band (~60ch ≈ 75 chars/line of Inter) for sustained BODY prose:
-                    the About method cards and any multi-paragraph copy — wider than the
-                    lead measure, but still inside the comfortable reading band.
-     Generate `max-w-measure` / `max-w-readable` (both mirrored in tokens.ts). */
+  /* Reading measure — line-length caps in `ch` (both mirrored in tokens.ts).
+       · measure  — leads, card subtitles, secondary captions
+       · readable — sustained body prose (About method cards) */
   --container-measure: 58ch;
   --container-readable: 60ch;
 }
 
-/* ── Base layer (§8.4): page surface, default font, sensible focus ── */
+/* ── Base layer: page surface, default font, focus, and the browser-drawn surfaces ── */
 @layer base {
   html {
     background-color: var(--color-page);
@@ -172,28 +160,34 @@
     line-height: 1.5rem;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    font-optical-sizing: auto; /* let Inter pick its display cut at the hero/display tiers */
+    /* Native checkboxes, radios and range sliders take the ink, not the browser blue. */
+    accent-color: var(--color-brand);
+    caret-color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-page);
   }
 
   /* DATA register: every monospace context (KPI numbers, coords, bp gaps, AA codes,
      sequences, axis ticks) gets tabular figures + the slashed zero, so digits column-
-     align like a real instrument readout. `.font-mono` is a utility (font-family only),
-     so adding these properties in @layer base never conflicts with it. */
+     align. `.font-mono` is a utility (font-family only), so adding these properties in
+     @layer base never conflicts with it. */
   .font-mono {
     font-variant-numeric: tabular-nums;
     font-feature-settings: "tnum" 1, "zero" 1;
   }
 
-  /* Visible, accessible focus on keyboard navigation (§8.5) — brand accent */
+  /* Visible, accessible focus on keyboard navigation — a 2px ink ring, offset so it
+     stays visible around ink-filled controls too. */
   :focus-visible {
     outline: 2px solid var(--color-brand);
     outline-offset: 2px;
     border-radius: 2px;
   }
 
-  /* Headings balance their line breaks where supported — keeps a 2–3-word heading
-     from leaving one orphan word on its own line as the viewport narrows. Cheap
-     (browsers cap balancing at a few lines) and degrades to normal wrapping. */
+  /* Headings balance their line breaks where supported. */
   h1,
   h2,
   h3 {
@@ -201,40 +195,10 @@
   }
 }
 
-/* ── Page atmosphere (§8 "depth, not flat fills") — the app root is the cool
-   instrument paper, dressed with a near-invisible engineering dot-grid on a 22px
-   lattice plus ONE soft brand-teal top-light, so cards read as lifted panels and
-   the page reads as graph-paper, never noise. Cards/KPI tiles are opaque white and
-   mask the grid, so the texture lives only in the margins and gutters. Everything
-   here is STATIC (no animation), so prefers-reduced-motion is honored automatically;
-   it also drops out for print. ── */
+/* ── Page surface: flat sage paper. No texture, gradient or top-light; the hairlines
+   and the surface bands carry all the structure. ── */
 .tv-app {
   background-color: var(--color-page);
-  background-image:
-    radial-gradient(rgba(13, 23, 38, 0.035) 1px, transparent 1px),
-    radial-gradient(120% 70% at 50% -10%, rgba(21, 103, 125, 0.06) 0%, transparent 60%);
-  background-size: 22px 22px, 100% 100%;
-  background-position: 0 0, 0 0;
-  background-attachment: fixed, fixed;
-}
-@media print {
-  .tv-app {
-    background-image: none;
-  }
-}
-/* Opt-out for dense panels that supply their own gridlines. */
-.tv-flat-bg {
-  background-image: none;
-}
-
-/* The chrome bar reads as machined anodized metal: a 1px brand inner sheen at the top
-   edge and a dark inner shadow at the bottom, over a subtle vertical gradient. Layered
-   on top of the `bg-chrome` token (the fallback solid). ── */
-.tv-chrome {
-  background: linear-gradient(180deg, #143a47 0%, var(--color-chrome) 100%);
-  box-shadow:
-    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(94, 194, 214, 0.16);
 }
 
 /* ── Horizontal scroll regions (mobile nav, etc.) — keep them scrollable and
@@ -292,13 +256,13 @@
 /* ── hatchlings theme bridge (PLAN §8.2) ────────────────────────────────────────
    The vendored LinearMap + the published SequenceViewer / ZoomControls / Tooltip key
    their chrome off `--hatch-*` CSS variables that default to a DARK instrument theme
-   (`--hatch-bg: #0c1018`, …). We map every used variable onto the Slate Instrument
+   (`--hatch-bg: #0c1018`, …). We map every used variable onto the sage-paper
    palette on a LOCAL `.tv-hatch` wrapper — NOT via hatchlings' <ThemeProvider>, whose
    $effect would mutate document.documentElement and leak the theme app-wide. The
    specifier data palette never appears here: element/feature fills are passed per-Part
    (the data-colour oracle), and every variable below resolves to neutral or brand
-   chrome, so the chrome⟂data invariant holds (brand teal is ≥24° off every specifier
-   hue). hatchlings' own component styles are Svelte-scoped class selectors, so unlike
+   chrome, so the chrome⟂data invariant holds (the ink is ≥24° off every specifier
+   hue and far less saturated). hatchlings' own component styles are Svelte-scoped class selectors, so unlike
    fornac they don't leak a bare `svg` rule. ── */
 .tv-hatch {
   --hatch-bg: transparent;
@@ -323,8 +287,8 @@
   --hatch-ruler-color: var(--color-hairline-strong);
   --hatch-ruler-text: var(--color-muted);
   --hatch-line-number: var(--color-muted);
-  --hatch-selection-fill: rgba(21, 103, 125, 0.12);
-  --hatch-selection-stroke: rgba(21, 103, 125, 0.4);
+  --hatch-selection-fill: rgba(25, 57, 50, 0.12);
+  --hatch-selection-stroke: rgba(25, 57, 50, 0.4);
   --hatch-selection-handle: var(--color-brand);
   --hatch-selection-outline: var(--color-ink);
   --hatch-caret-color: var(--color-ink);

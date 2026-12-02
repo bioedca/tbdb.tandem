@@ -100,7 +100,7 @@ export function fitFontSizePx(
  * phone, instead of capping the column to a narrow ribbon and leaving the banner empty.
  *
  * The size is analytic, not iterative: one pretext measurement of the whole text gives the
- * font's TRUE average glyph advance for THIS copy (≈0.5em for Inter, but exact per string),
+ * font's TRUE average glyph advance for THIS copy (≈0.5em for a grotesque, but exact per string),
  * and a full line of `targetChars` such glyphs is set equal to `boxWidthPx`. `fontAtProbe`
  * must be the CSS font shorthand at `probePx` (e.g. "400 24px Inter"). Reflow-free; falls
  * back to a glyph-count estimate off-canvas (jsdom/SSR).
@@ -155,7 +155,7 @@ export function truncateToWidth(text: string, font: string, maxPx: number): stri
 
 /**
  * Run `cb` once the document fonts have settled — canvas metrics are only correct after
- * the self-hosted Inter / JetBrains Mono woff2 (font-display: swap) finish loading, so
+ * the self-hosted Manrope / JetBrains Mono woff2 (font-display: swap) finish loading, so
  * any measurement done before then must be redone. Calls back immediately where the
  * Font Loading API is absent (jsdom / SSR).
  */

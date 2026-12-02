@@ -15,6 +15,7 @@
   import type { Member, StemKey } from '../data/types'
   import {
     aaColor,
+    contrastRatio,
     STEM_COLORS,
     STEM_META,
     FEATURE_OVERLAY_META,
@@ -23,7 +24,7 @@
     withAlpha,
     type OverlayFeatureKey,
   } from '../color'
-  import { neutral } from '../design/tokens'
+  import { brand, neutral } from '../design/tokens'
   import {
     buildSequenceSegments,
     overlayFeatures,
@@ -42,6 +43,11 @@
   /** Inline style for one segment: the stem tint (matching the in-app RNA), with the
    *  conserved motifs (specifier loop / UGGN) deepened + ringed, the codon bolded over
    *  the deepest tint, and the terminator as a neutral bottom-rule. */
+  /** True when paper letters read better than the deepest ink on this fill. */
+  function onDeepFill(fill: string): boolean {
+    return contrastRatio(neutral.surface, fill) > contrastRatio(brand.accentStrong, fill)
+  }
+
   function segStyle(seg: SeqSegment): string {
     const parts: string[] = []
     // the deepened motif shade (a deeper version of the parent stem) when in a feature
@@ -58,6 +64,8 @@
         `box-shadow:inset 0 0 0 1px ${withAlpha(neutral.ink, 0.55)}`,
         'border-radius:2px',
       )
+      // On a deep fill the letters flip to paper, whichever side reads better (AA).
+      if ((seg.stem || seg.feature) && onDeepFill(base)) parts.push(`color:${neutral.surface}`)
     } else if (featureColor) {
       // a conserved motif: a deeper shade of the parent stem + a discrete ring
       parts.push(
@@ -113,7 +121,7 @@
 
   /** Inline sample style for a marker legend chip (mirrors `segStyle`). */
   const MARKER_SAMPLE: Record<MarkerFeature, string> = {
-    codon: `background:${withAlpha(featureShade(STEM_COLORS.i), 0.9)};font-weight:700;box-shadow:inset 0 0 0 1px ${withAlpha(neutral.ink, 0.55)};border-radius:2px`,
+    codon: `background:${withAlpha(featureShade(STEM_COLORS.i), 0.9)};${onDeepFill(featureShade(STEM_COLORS.i)) ? `color:${neutral.surface};` : ''}font-weight:700;box-shadow:inset 0 0 0 1px ${withAlpha(neutral.ink, 0.55)};border-radius:2px`,
     term: `border-bottom:2px solid ${neutral.ink}`,
   }
 </script>
@@ -130,13 +138,13 @@
     {/each}
     {#each legendFeatures as f (f.key)}
       <li class="inline-flex items-center gap-1.5">
-        <span class="rounded-xs px-0.5 font-mono text-ink" style={FEATURE_SAMPLE[f.key]}>ACG</span>
+        <span class="rounded-xs px-0.5 font-mono text-brand-strong" style={FEATURE_SAMPLE[f.key]}>ACG</span>
         <span>{f.label}</span>
       </li>
     {/each}
     {#each legendMarkers as f (f)}
       <li class="inline-flex items-center gap-1.5">
-        <span class="rounded-xs px-0.5 font-mono text-ink" style={MARKER_SAMPLE[f]}>ACG</span>
+        <span class="rounded-xs px-0.5 font-mono text-brand-strong" style={MARKER_SAMPLE[f]}>ACG</span>
         <span>{FEATURE_LABEL[f]}</span>
       </li>
     {/each}
@@ -185,11 +193,12 @@
      leader runs ~200–600 nt. Tight tracking keeps long sequences compact. */
   .tv-seq {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px; /* the type floor (DESIGN.md) */
     line-height: 1.7;
     letter-spacing: 0.02em;
     word-break: break-all;
     overflow-wrap: anywhere;
-    color: var(--color-ink);
+    /* The deepest ink: every tinted span keeps this text at 4.5:1 or better. */
+    color: var(--color-brand-strong);
   }
 </style>

@@ -6,7 +6,7 @@
     <svg viewBox="0 0 24 16" class="h-4 w-6 shrink-0 text-muted" fill="none" aria-hidden="true">
       <rect x="1.5" y="3.5" width="21" height="9" rx="2" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.3" />
     </svg>
-    <span>T-box element <span class="text-muted/80">(tinted + labelled by specifier amino acid)</span></span>
+    <span>T-box element <span class="text-muted">(tinted + labelled by specifier amino acid)</span></span>
   </li>
   <li class="inline-flex items-center gap-1.5">
     <svg viewBox="0 0 24 16" class="h-4 w-6 shrink-0 text-muted" aria-hidden="true">
@@ -26,5 +26,5 @@
     </svg>
     <span>spacer (bp gap)</span>
   </li>
-  <li class="text-muted/90">Elements numbered 1…n in 5′→3′ order; 5′ / 3′ mark the leader ends.</li>
+  <li class="text-muted">Elements numbered 1…n in 5′→3′ order; 5′ / 3′ mark the leader ends.</li>
 </ul>

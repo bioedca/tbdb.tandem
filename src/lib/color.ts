@@ -11,7 +11,7 @@
 // specifier (`ILE;LEU`, `GLY;TRP`, …) → a 45° two-tone split of its constituents.
 
 import type { FuncClass } from './data/types'
-import { brand, neutral } from './design/tokens'
+import { brand, countRamp, neutral } from './design/tokens'
 
 /** The 20 standard amino-acid 3-letter codes used as specifier keys. */
 export type AminoAcid =
@@ -555,8 +555,9 @@ export function ddgDivergingColor(v: number | null | undefined): string {
 // ── Chrome ⟂ data disjointness proof (§8.2 invariant; S1.2 exit criterion) ──────
 
 /**
- * The chromatic BRAND accents (teals). Separated from data by HUE — this is the
- * §8.2 "brand accent chosen OUTSIDE the 20-AA hue range" requirement.
+ * The BRAND accents (the interactive forest ink and its tints, hue ≈166–170°). Separated
+ * from data by HUE — this is the §8.2 "brand accent chosen OUTSIDE the 20-AA hue range"
+ * requirement. (They are also low-saturation, but the hue clause below is what gates them.)
  */
 const BRAND_ACCENTS: string[] = [brand.accent, brand.accentStrong, brand.accentSubtle, brand.onDark]
 
@@ -573,10 +574,13 @@ const CHROME_NEUTRALS: string[] = [
   neutral.muted,
   neutral.hairline,
   neutral.hairlineStrong,
+  neutral.control,
   neutral.surface,
   neutral.surfaceRaised,
   neutral.surfaceSubtle,
   neutral.page,
+  // The count ramp (element-pair matrix cells) is ink-on-paper chrome: gate it here too.
+  ...countRamp,
   // The muted func_class palette (S2.5) is chrome too — prove it disjoint from data
   // alongside the brand/neutral chrome, so a future edit can't drift a func_class
   // color up into specifier saturation without tripping the dev-time assertion.

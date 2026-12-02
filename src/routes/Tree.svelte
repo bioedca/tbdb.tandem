@@ -8,10 +8,10 @@
 </script>
 
 <section class="space-y-6">
-  <!-- Masthead (PLAN §8): shared PageHeader — kicker, fitText hero, measure-capped lead.
+  <!-- Masthead (PLAN §8): shared PageHeader — fitText hero, measure-capped lead.
        The no-polarity banner is promoted into the masthead aside (up-and-right on wide
        screens) so it sits above the fold and fills the otherwise-empty right half. -->
-  <PageHeader kicker="Sequence similarity" title="Similarity map">
+  <PageHeader title="Similarity map">
     <p class="max-w-measure text-lead text-muted">
       An unrooted map that groups the tandem T-box riboswitches by how alike their Stem I sequences are,
       Stem I being the part of the RNA that carries the specifier codon, which base-pairs the cognate

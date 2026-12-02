@@ -288,7 +288,7 @@
       </div>
     {/if}
   </div>
-  <p class="mt-2 text-caption text-muted">
+  <p class="mt-2 max-w-measure text-caption text-muted">
     Counts shown in-cell; shade encodes magnitude (capped). Blank = no loci. A semicolon (e.g.
     <span class="font-mono">ILE;LEU</span>) marks a mixed-specifier locus: its elements sense different
     amino acids. The <span class="font-mono">unassigned</span> row holds the 3 loci whose phylum could

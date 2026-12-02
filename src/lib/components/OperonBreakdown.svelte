@@ -293,7 +293,7 @@
       <button
         type="button"
         class="inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 text-caption font-medium transition-colors duration-150 ease-standard {active
-          ? 'border-brand/40 bg-brand-subtle text-brand-strong'
+          ? 'border-brand bg-surface-subtle font-semibold text-ink'
           : 'border-hairline bg-surface-subtle text-body hover:bg-surface'}"
         title="Filter by regulation mode ({t.type})"
         onclick={() => toggleType(t.type)}
@@ -314,13 +314,13 @@
         <h3 class="text-small font-medium text-ink">By function class</h3>
         <InfoTip term="func_class" />
       </div>
-      <p class="mb-2 text-caption text-muted">
+      <p class="mb-2 max-w-measure text-caption text-muted">
         Function of the regulated gene (from its EC number or text annotation):
         <span class="font-mono">aaRS</span> = aminoacyl-tRNA synthetase · biosynthesis = biosynthetic
         enzyme (transferase/lyase) · transporter = membrane transporter/permease · oxidoreductase =
         oxidation–reduction (redox) enzyme · unknown = no annotation.
       </p>
-      <p class="mb-2 text-caption text-muted">
+      <p class="mb-2 max-w-measure text-caption text-muted">
         Classification source: backed by an EC (Enzyme Commission) number · inferred from the gene's
         text annotation (<span class="font-mono">*</span>lower confidence) · or no annotation. Click a
         bar to cross-filter.
@@ -354,7 +354,7 @@
     <!-- ② specifier → func_class Sankey (responder; narrows with the dashboard) -->
     <div class="min-w-0 lg:col-span-3">
       <h3 class="mb-1 text-small font-medium text-ink">Specifier → function coupling</h3>
-      <p class="mb-2 text-caption text-muted">
+      <p class="mb-2 max-w-measure text-caption text-muted">
         Each band counts the loci whose specifier amino acid (left, colored by amino acid) regulates a
         given function class (right, in muted function-class colors). Width = number of loci, an observed
         association, not a cause.

@@ -18,7 +18,7 @@
 </script>
 
 <span
-  class="inline-flex items-center gap-1.5 rounded-sm border border-hairline bg-surface py-0.5 pl-2 pr-1 text-small text-body"
+  class="inline-flex items-center gap-1.5 rounded-sm border border-hairline-strong bg-surface py-0.5 pl-2 pr-1 text-small text-ink"
 >
   {#if swatch}
     <span
@@ -28,11 +28,11 @@
     ></span>
   {/if}
   <span class="text-muted">{label}:</span>
-  <span class="font-medium">{value}</span>
+  <span class="font-semibold">{value}</span>
   {#if onremove}
     <button
       type="button"
-      class="ml-0.5 grid size-4 place-items-center rounded-sm text-muted transition-colors duration-150 ease-standard hover:bg-surface-subtle hover:text-ink"
+      class="ml-0.5 grid size-6 place-items-center rounded-sm text-muted transition-colors duration-150 ease-standard hover:bg-surface-subtle hover:text-ink"
       aria-label="Remove {label} filter"
       onclick={onremove}
     >

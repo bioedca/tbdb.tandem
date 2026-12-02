@@ -60,7 +60,7 @@
 </script>
 
 <section class="space-y-6">
-  <a use:link href="/browse" class="inline-flex items-center gap-1 text-small text-brand hover:text-brand-strong">
+  <a use:link href="/browse" class="inline-flex items-center gap-1 text-small font-medium text-ink underline decoration-transparent underline-offset-[3px] transition-colors duration-150 ease-standard hover:decoration-brand">
     <svg viewBox="0 0 16 16" class="size-3.5" aria-hidden="true">
       <path d="M10 3.5L5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
@@ -71,7 +71,7 @@
     <Card>
       <p class="text-body text-muted">
         No locus <span class="font-mono text-ink">{id || '–'}</span> found.
-        <a use:link href="/browse" class="text-brand hover:text-brand-strong">Browse all 470 loci.</a>
+        <a use:link href="/browse" class="font-medium text-brand underline decoration-brand/35 underline-offset-[3px] transition-colors duration-150 ease-standard hover:decoration-brand">Browse all 470 loci.</a>
       </p>
     </Card>
   {:else}
@@ -79,7 +79,7 @@
          other page, in the mono face. The specifier / confidence / type / element-count
          chips and the organism line are header meta below it (previously the ID was a small
          inline `text-h1`, breaking the page-title hierarchy). -->
-    <PageHeader kicker="Tandem locus" title={locus.tandem_id} mono titleMinPx={22}>
+    <PageHeader title={locus.tandem_id} mono titleMinPx={22}>
       <div class="flex flex-wrap items-center gap-2 text-small">
         <span class="inline-flex items-center gap-1.5 rounded-sm border border-hairline bg-surface px-2 py-0.5">
           <span
@@ -120,35 +120,35 @@
     <Card title="Locus">
       <dl class="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4">
         <div>
-          <dt class="text-caption uppercase tracking-wide text-muted">Accession</dt>
+          <dt class="font-mono text-caption font-medium uppercase tracking-[0.06em] text-muted">Accession</dt>
           <dd class="font-mono text-small text-ink">{locus.accession}</dd>
         </div>
         <div>
-          <dt class="text-caption uppercase tracking-wide text-muted">Strand</dt>
+          <dt class="font-mono text-caption font-medium uppercase tracking-[0.06em] text-muted">Strand</dt>
           <dd class="font-mono text-small text-ink">{locus.strand}</dd>
         </div>
         <div>
-          <dt class="text-caption uppercase tracking-wide text-muted">Function class</dt>
+          <dt class="font-mono text-caption font-medium uppercase tracking-[0.06em] text-muted">Function class</dt>
           <dd class="text-small text-ink">
             {locus.func_class}{#if locus.func_source === 'text'}<span title="Inferred from downstream annotation text, not an EC (Enzyme Commission) number">*</span>{/if}
           </dd>
         </div>
         <div>
-          <dt class="text-caption uppercase tracking-wide text-muted">Downstream gene</dt>
+          <dt class="font-mono text-caption font-medium uppercase tracking-[0.06em] text-muted">Downstream gene</dt>
           <dd class="text-small text-ink">{locus.downstream_gene ?? '–'}</dd>
         </div>
         <div>
-          <dt class="inline-flex items-center gap-1 text-caption uppercase tracking-wide text-muted">
+          <dt class="inline-flex items-center gap-1 font-mono text-caption font-medium uppercase tracking-[0.06em] text-muted">
             Mean %id <InfoTip term="mean_identity" />
           </dt>
           <dd class="font-mono text-small text-ink">{locus.mean_pairwise_identity === null ? '–' : locus.mean_pairwise_identity.toFixed(1)}</dd>
         </div>
         <div>
-          <dt class="text-caption uppercase tracking-wide text-muted">Complete elements</dt>
+          <dt class="font-mono text-caption font-medium uppercase tracking-[0.06em] text-muted">Complete elements</dt>
           <dd class="font-mono text-small text-ink">{fmt(locus.n_complete_cores)}</dd>
         </div>
         <div>
-          <dt class="text-caption uppercase tracking-wide text-muted">Element span</dt>
+          <dt class="font-mono text-caption font-medium uppercase tracking-[0.06em] text-muted">Element span</dt>
           <dd class="font-mono text-small text-ink">{fmt(locus.core_span, ' bp')}</dd>
         </div>
       </dl>

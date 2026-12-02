@@ -18,11 +18,11 @@
 </script>
 
 <section class="space-y-6">
-  <!-- Masthead (PLAN §8): the shared PageHeader — kicker, fitText hero, then the LEAD
+  <!-- Masthead (PLAN §8): the shared PageHeader — fitText hero, then the LEAD
        (the definition). The smaller helper note is the masthead aside, so it sits
        up-and-right of the lead on a wide screen (filling the otherwise-empty right half)
        and stacks beneath the lead below xl. Prose stays measure-capped, never band-wide. -->
-  <PageHeader kicker="Overview" title="Dashboard">
+  <PageHeader title="Dashboard">
     <p class="max-w-measure text-lead text-body">
       A <strong class="font-medium text-ink">T-box riboswitch</strong> is a regulatory RNA in a bacterial
       mRNA leader that senses whether its cognate tRNA is charged with its amino acid, switching the
@@ -37,7 +37,7 @@
         <a
           use:link
           href="/about"
-          class="text-brand underline decoration-brand/30 underline-offset-2 hover:text-brand-strong"
+          class="font-medium text-brand underline decoration-brand/35 underline-offset-[3px] transition-colors duration-150 ease-standard hover:decoration-brand"
           >About &amp; method</a
         > for what a tandem T-box locus is and how these 470 loci were detected.
       </p>

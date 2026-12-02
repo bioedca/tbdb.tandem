@@ -15,7 +15,7 @@
   role="note"
   class="flex items-center gap-2 rounded-md border border-hairline bg-surface px-3 py-2 text-small text-muted"
 >
-  <svg viewBox="0 0 16 16" class="size-4 shrink-0 text-brand" aria-hidden="true">
+  <svg viewBox="0 0 16 16" class="size-4 shrink-0 text-ink" aria-hidden="true">
     <circle cx="8" cy="8" r="6.75" stroke="currentColor" stroke-width="1.3" fill="none" />
     <path d="M8 7.25V11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
     <circle cx="8" cy="5" r="0.9" fill="currentColor" />

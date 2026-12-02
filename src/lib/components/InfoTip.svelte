@@ -91,7 +91,7 @@
 <button
   bind:this={triggerEl}
   type="button"
-  class="tv-infotip inline-grid size-4 shrink-0 cursor-help place-items-center rounded-full text-muted transition-colors duration-150 ease-standard hover:text-brand focus-visible:text-brand"
+  class="tv-infotip inline-grid size-4 shrink-0 cursor-help place-items-center rounded-full text-muted transition-colors duration-150 ease-standard hover:text-ink focus-visible:text-ink"
   aria-label={name}
   onmouseenter={() => {
     hovered = true
@@ -124,12 +124,12 @@
   <div
     bind:this={popEl}
     aria-hidden="true"
-    class="tv-infotip-pop pointer-events-none fixed z-50 max-w-[18rem] rounded-md border border-hairline bg-ink px-3 py-2 text-left text-caption leading-relaxed text-chrome-fg shadow-md"
+    class="tv-infotip-pop pointer-events-none fixed z-50 max-w-[18rem] rounded-md bg-chrome px-3 py-2 text-left font-sans text-caption leading-relaxed font-normal tracking-normal text-chrome-fg normal-case"
     style:left="{pos.left}px"
     style:top="{pos.top}px"
     style:visibility={pos.ready ? 'visible' : 'hidden'}
   >
-    {#if headword}<span class="block font-semibold text-white">{headword}</span>{/if}
+    {#if headword}<span class="block font-semibold text-chrome-fg">{headword}</span>{/if}
     <span class="block">{body}</span>
   </div>
 {/if}

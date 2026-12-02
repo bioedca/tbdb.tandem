@@ -276,7 +276,7 @@
           type="button"
           title="Zoom in"
           aria-label="Zoom in"
-          class="grid size-6 place-items-center bg-surface/85 text-ink transition-colors hover:bg-brand-subtle disabled:opacity-40"
+          class="grid size-6 place-items-center bg-surface/85 text-ink transition-colors hover:bg-surface-subtle disabled:opacity-40"
           disabled={zoom >= maxZoom - 0.01}
           onclick={() => zoomBy(1.4)}>+</button
         >
@@ -284,7 +284,7 @@
           type="button"
           title="Zoom out / reset"
           aria-label="Zoom out"
-          class="grid size-6 place-items-center border-t border-hairline bg-surface/85 text-ink transition-colors hover:bg-brand-subtle disabled:opacity-40"
+          class="grid size-6 place-items-center border-t border-hairline bg-surface/85 text-ink transition-colors hover:bg-surface-subtle disabled:opacity-40"
           disabled={zoom <= 1.01}
           onclick={() => (zoom <= 1.01 ? reset() : zoomBy(1 / 1.4))}>−</button
         >
@@ -294,7 +294,7 @@
           type="button"
           title="Reset zoom"
           aria-label="Reset zoom"
-          class="grid size-6 place-items-center rounded-md bg-surface/85 text-muted ring-1 ring-hairline transition-colors hover:bg-brand-subtle hover:text-ink"
+          class="grid size-6 place-items-center rounded-md bg-surface/85 text-muted ring-1 ring-hairline transition-colors hover:bg-surface-subtle hover:text-ink"
           onclick={reset}
         >
           <svg viewBox="0 0 16 16" class="size-3.5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">

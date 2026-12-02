@@ -1,4 +1,4 @@
-// tbdb.tandem design tokens (PLAN §8).
+// tbdb.tandem design tokens (see DESIGN.md).
 //
 // These mirror the Tailwind v4 `@theme` block in `src/app.css` and exist for
 // PROGRAMMATIC use — Plotly and D3 cannot read Tailwind utility classes, so any
@@ -11,37 +11,47 @@
 // from this chrome/identity layer.
 
 /**
- * Brand / UI accent — ONE deliberate hue chosen OUTSIDE the 20-AA specifier hue
- * range (a deep-blue direction ~197°, §8.2), used only for interactive affordances:
- * links, focus rings, primary buttons, active facets. A darkened relative of the
- * site's #6096B4 palette blue, pushed dark + clear of the specifier "Basic" blues
- * (≥24° hue gap) so it stays AA-legible as text and never reads as data. Invariant:
- * chrome color never overlaps data color — proven in `color.ts` via
- * `assertChromeDataDisjoint()`.
+ * Interactive ink. The chrome is ink-and-paper: there is NO chromatic accent. Links,
+ * focus rings, primary buttons, active tabs and facets are all forest ink, told apart
+ * from plain text by weight, underline, border or fill.
+ *
+ * These four are still the "brand accents" the chrome⟂data proof in `color.ts` gates by
+ * HUE (`assertChromeDataDisjoint()`, clause 2), and they pass it as written: each sits
+ * at hue ≈166–170°, at least 23.6° from the nearest specifier (PRO, 142.8°; floor 20°).
+ * The reference's exact ink (#19392e, hue 159.4°) would miss by 3.4°, so the blue
+ * channel is nudged by four steps. They are also far less saturated (≤0.41) than any
+ * specifier (≥0.642).
  */
 export const brand = {
-  accent: '#15677d', // deep anodized teal (hue 192.7°, S 0.71) — links / active facet / primary.
-  //                    AA as text on white 6.4:1, page 5.9:1, inset 5.7:1; white-on-fill 6.4:1.
-  //                    Hue gap to the nearest specifier (HIS ~221°) = 28.5° — well clear of the 20° floor.
-  accentStrong: '#0e5364', // darker teal — hover / pressed / visited (7.4:1 on white)
-  accentSubtle: '#e4f1f4', // soft teal tint — active-facet / info-well backgrounds (hue ~191°)
-  onDark: '#5ec2d6', // light teal — the brand mark/accents ON the deep-teal chrome bar (6.6:1 on chrome)
+  accent: '#193932', // forest ink (hue 166.9°, S 0.39) — links / primary fill / active state.
+  //                    11.3:1 on page, 12.1:1 on surface, 10.3:1 on the sage tint. Hue gap to PRO 24.1°.
+  accentStrong: '#102621', // deeper ink — hover / pressed (hue 166.4°, gap 23.6°)
+  accentSubtle: '#dce8e6', // pale celadon wash — pressed / selected wells (hue 170.0°, gap 27.2°)
+  onDark: '#acd8ce', // light celadon — marks on an ink surface (8.1:1 on ink; hue 166.4°, gap 23.6°)
 } as const
 
-/** Neutral base — cool "instrument paper" greys (PLAN §8.2). Every value is far below
- *  the 0.642 minimum specifier saturation, so the chrome⟂data proof holds by saturation. */
+/** Neutral base — sage paper. Every value is far below the 0.642 minimum specifier
+ *  saturation (the highest here is 0.333), so the chrome⟂data proof holds by saturation. */
 export const neutral = {
-  ink: '#0d1726', // cool near-black — strongest text / headings / KPI numbers (17.98:1 on white)
-  text: '#3a4656', // cool slate — body prose (9.6:1 on white)
-  muted: '#5d6b7d', // cool blue-slate — secondary / caption / axis text (AA on every surface: ≥4.8:1)
-  hairline: '#dce2ea', // cool blue-grey — 1px rules
-  hairlineStrong: '#cdd5e0', // one step darker — structural panel / cell dividers
-  surface: '#ffffff', //         — cards / panels (the brightest layer)
-  surfaceRaised: '#fafbfd', // near-white raised tier — KPI metric row / inner wells
-  surfaceSubtle: '#eef1f5', // cool inset — table zebra/header, hover, code wells (one step under the page)
-  page: '#f3f5f8', // cool instrument paper — the page background (replaces the warm cream)
-  chromeFg: '#dbe7ec', // light — text on the deep-teal chrome bar (10.9:1)
+  ink: '#193932', // forest ink — headings, strong text, KPI numbers
+  text: '#2b433b', // body prose (9.6:1 on page, 10.3:1 on surface)
+  muted: '#526456', // secondary / caption / axis text (5.7:1 page · 6.1:1 surface · 5.2:1 subtle)
+  hairline: '#cdd5c5', // every decorative 1px rule and panel border
+  hairlineStrong: '#b2bca9', // structural dividers, chip and badge outlines
+  control: '#758a75', // form-control boundary (≥3:1 on page, surface and subtle)
+  surface: '#fafbf7', // panels / cards — the lightest layer; charts live here
+  surfaceRaised: '#f6f8f1', // row hover / inner wells
+  surfaceSubtle: '#e4ecd9', // sage tint — table heads, control strips, selected tabs
+  page: '#f1f4eb', // sage paper — the page background
+  chromeFg: '#f1f4eb', // paper text on an ink surface (11.3:1)
 } as const
+
+/**
+ * Count ramp: the sequential scale for a cell that encodes a COUNT (the element-pair
+ * matrix). Tints of the ink on paper, so it is chrome and is registered with the neutrals
+ * in color.ts's proof. The darkest stop keeps ink text at 4.8:1.
+ */
+export const countRamp = ['#e9efe2', '#d2dfcd', '#a9c4b3', '#84a898'] as const
 
 /**
  * Type ramp (§8.3): [font-size, line-height]. Components never hard-code sizes.
@@ -57,39 +67,39 @@ export const neutral = {
  * sizes), so the clamp() strings are safe here and keep the app.css mirror honest.
  */
 export const type = {
-  hero: ['clamp(1.875rem, 1.3rem + 2.2vw, 2.625rem)', '1.05'], // ≈30→42 — page title (fitText-fitted)
+  hero: ['clamp(1.875rem, 1.3rem + 2.2vw, 2.625rem)', '1.08'], // ≈30→42 — page title (fitText-fitted)
   display: ['clamp(1.625rem, 1.35rem + 1.4vw, 2.125rem)', '1.05'], // ≈26→34 — big mono data numbers (KPI/stat)
-  h2: ['clamp(1.1875rem, 1rem + 0.8vw, 1.4375rem)', '1.25'], // ≈19→23 — the single section/card-title tier
-  lead: ['clamp(1.0625rem, 0.95rem + 0.5vw, 1.1875rem)', '1.6'], // ≈17→19 — intro/standfirst prose (measure-capped)
+  h2: ['clamp(1.1875rem, 1rem + 0.8vw, 1.4375rem)', '1.2'], // ≈19→23 — the single section/card-title tier
+  lead: ['clamp(1.0625rem, 0.95rem + 0.5vw, 1.1875rem)', '1.65'], // ≈17→19 — intro/standfirst prose (measure-capped)
   body: ['1rem', '1.5rem'], // 16/24 — base default
   small: ['0.875rem', '1.25rem'], // 14/20
   caption: ['0.75rem', '1rem'], // 12/16
 } as const
 
-/** Font stacks (§8.3): self-hosted Inter (UI) + JetBrains Mono (sequences/coords). */
+/** Font stacks: self-hosted Manrope (UI) + JetBrains Mono (data: numbers, ids, sequences). */
 export const fontFamily = {
-  sans: '"Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+  sans: '"Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
   mono: '"JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
 } as const
 
-/** Surface treatment (§8.4): one radius/border/shadow language for every panel. */
+/** Radius scale: small. Depth is hairlines and surface bands; there are no shadows. */
 export const radius = {
-  sm: '0.375rem', // 6px  — chips, badges
-  md: '0.5rem', // 8px  — buttons, inputs
-  lg: '0.625rem', // 10px — cards / panels (tightened from 12px — crisper, more engineered)
+  sm: '0.25rem', // 4px — chips, badges, segmented tabs
+  md: '0.3125rem', // 5px — buttons, inputs
+  lg: '0.5625rem', // 9px — cards / panels
 } as const
 
 /**
- * Motion (§8.4): purposeful and brief; honors `prefers-reduced-motion` in CSS.
+ * Motion: purposeful and brief; honors `prefers-reduced-motion` in CSS.
  * For PROGRAMMATIC transitions (Plotly/D3). On the CSS side the same durations
- * are applied with Tailwind's `duration-150` / `duration-200` utilities (matching
- * fast / base), and `ease` is the shared `--ease-standard` token (`ease-standard`).
+ * are applied with Tailwind's `duration-150` / `duration-200` utilities, and `ease`
+ * is the shared `--ease-standard` token (an exponential ease-out).
  */
 export const motion = {
   fast: '150ms',
   base: '200ms',
   slow: '250ms',
-  ease: 'cubic-bezier(0.4, 0, 0.2, 1)',
+  ease: 'cubic-bezier(0.16, 1, 0.3, 1)',
 } as const
 
 /** Layout (§8.4): max-width content container + dashboard grid gutter + reading measures. */
