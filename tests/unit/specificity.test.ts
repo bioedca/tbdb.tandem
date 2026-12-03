@@ -109,10 +109,10 @@ describe('barModel', () => {
   })
 
   test('colors: single AA hue, mixed → first constituent, `?` → grey', () => {
-    expect(bar.colors[0]).toBe('#9333ea') // TRP
-    expect(bar.colors[1]).toBe('#ea580c') // THR
-    expect(bar.colors[2]).toBe('#4d7c0f') // ILE;LEU → ILE
-    expect(bar.colors[3]).toBe('#84cc16') // ALA;VAL → ALA
+    expect(bar.colors[0]).toBe('#742db9') // TRP
+    expect(bar.colors[1]).toBe('#c2501c') // THR
+    expect(bar.colors[2]).toBe('#4a6614') // ILE;LEU → ILE
+    expect(bar.colors[3]).toBe('#6b8f1e') // ALA;VAL → ALA
     expect(bar.colors[4]).toBe(UNKNOWN_SPECIFIER_COLOR) // ?
   })
 })

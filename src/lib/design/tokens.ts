@@ -17,20 +17,20 @@
  *
  * These four are still the "brand accents" the chrome⟂data proof in `color.ts` gates by
  * HUE (`assertChromeDataDisjoint()`, clause 2), and they pass it as written: each sits
- * at hue ≈166–170°, at least 23.6° from the nearest specifier (PRO, 142.8°; floor 20°).
+ * at hue ≈166–170°, at least 22.6° from the nearest specifier (LEU, 143.8°; floor 20°).
  * The reference's exact ink (#19392e, hue 159.4°) would miss by 3.4°, so the blue
  * channel is nudged by four steps. They are also far less saturated (≤0.41) than any
- * specifier (≥0.642).
+ * specifier (≥0.600).
  */
 export const brand = {
   accent: '#193932', // forest ink (hue 166.9°, S 0.39) — links / primary fill / active state.
-  //                    11.3:1 on page, 12.1:1 on surface, 10.3:1 on the sage tint. Hue gap to PRO 24.1°.
-  accentStrong: '#102621', // deeper ink — hover / pressed (hue 166.4°, gap 23.6°)
-  accentSubtle: '#dce8e6', // pale celadon wash — pressed / selected wells (hue 170.0°, gap 27.2°)
-  onDark: '#acd8ce', // light celadon — marks on an ink surface (8.1:1 on ink; hue 166.4°, gap 23.6°)
+  //                    11.3:1 on page, 12.1:1 on surface, 10.3:1 on the sage tint. Hue gap to LEU 23.1°.
+  accentStrong: '#102621', // deeper ink — hover / pressed (hue 166.4°, gap 22.6°)
+  accentSubtle: '#dce8e6', // pale celadon wash — pressed / selected wells (hue 170.0°, gap 26.2°)
+  onDark: '#acd8ce', // light celadon — marks on an ink surface (8.1:1 on ink; hue 166.4°, gap 22.6°)
 } as const
 
-/** Neutral base — sage paper. Every value is far below the 0.642 minimum specifier
+/** Neutral base — sage paper. Every value is far below the 0.600 minimum specifier
  *  saturation (the highest here is 0.333), so the chrome⟂data proof holds by saturation. */
 export const neutral = {
   ink: '#193932', // forest ink — headings, strong text, KPI numbers

@@ -13,7 +13,7 @@ describe('FacetChip', () => {
 
   test('shows a swatch when given, none otherwise', () => {
     const { container, unmount } = render(FacetChip, {
-      props: { label: 'Specifier', value: 'ILE;LEU', swatch: 'linear-gradient(45deg, #4d7c0f 0% 50%, #16a34a 50% 100%)' },
+      props: { label: 'Specifier', value: 'ILE;LEU', swatch: 'linear-gradient(45deg, #4a6614 0% 50%, #1f7f45 50% 100%)' },
     })
     expect(container.querySelector('[style*="background"]')).not.toBeNull()
     unmount()

@@ -185,8 +185,8 @@ are gated with the neutrals in the proof. Cell text is the deepest ink.
 ### Named Rules
 **The Chrome and Data Rule.** Interface colour never overlaps data colour.
 `assertChromeDataDisjoint()` in `src/lib/color.ts` proves it: the four `brand` inks sit at least 20
-degrees of hue from every specifier colour (measured 23.6), and every neutral is less saturated
-than the least saturated specifier (0.45 against 0.64). The reference's exact ink (`#19392e`, hue
+degrees of hue from every specifier colour (measured 22.6), and every neutral is less saturated
+than the least saturated specifier (0.42 against 0.60). The reference's exact ink (`#19392e`, hue
 159.4) misses the hue clause by 3.4 degrees, so this system's ink is `#193932` (hue 166.9): four
 steps of blue, not visible to the eye, and the proof holds as written.
 
