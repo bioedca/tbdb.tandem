@@ -53,10 +53,10 @@
   // The ramp, top → bottom (mirrors app.css @theme + tokens.ts `type`): one page-title
   // tier (hero) and one section-title tier (h2); `display` is the big mono data number.
   const typeRamp = [
-    { cls: 'text-hero text-ink', label: 'hero', spec: '30–42 / 600 / 1.08', sample: 'Similarity map' },
-    { cls: 'text-display font-mono text-ink', label: 'display', spec: '26–34 / 600 / 1.05', sample: '470 · 949 · 488' },
-    { cls: 'text-h2 text-ink', label: 'h2', spec: '19–23 / 600 / 1.2', sample: 'Regulated-operon breakdown' },
-    { cls: 'text-lead text-muted', label: 'lead', spec: '17–19 / 400 / 1.65', sample: 'A tandem locus stacks two or more T-box elements in one leader.' },
+    { cls: 'text-hero text-ink', label: 'hero', spec: '28–38 / 600 / 1.12', sample: 'Similarity map' },
+    { cls: 'text-display font-mono text-ink', label: 'display', spec: '26–34 / 500 / 1.05', sample: '470 · 949 · 488' },
+    { cls: 'text-h2 text-ink', label: 'h2', spec: '18–21 / 600 / 1.25', sample: 'Regulated-operon breakdown' },
+    { cls: 'text-lead text-muted', label: 'lead', spec: '17–18 / 400 / 1.6', sample: 'A tandem locus stacks two or more T-box elements in one leader.' },
     // base default size (no text-body size utility)
     { cls: 'text-body', label: 'body', spec: '16 / 400 / 1.5', sample: 'Each element senses one amino acid through the specifier codon in its Stem I.' },
     { cls: 'text-small text-body', label: 'small', spec: '14 / 400 / 1.43', sample: 'Showing 470 of 470 loci' },
@@ -121,7 +121,7 @@
 <div class="space-y-8">
   <PageHeader title="Design system">
     <p class="max-w-measure text-lead text-muted">
-      Sage paper and forest ink: hairlines in place of shadows, Manrope for the interface, mono
+      Sage paper and forest ink: hairlines in place of shadows, IBM Plex Sans for the interface, mono
       reserved for data. A dev-only review surface at <code class="font-mono text-small text-ink"
         >/styleguide</code
       >.
@@ -154,7 +154,7 @@
     </p>
   </Card>
 
-  <Card title="Typography" subtitle="Manrope for the interface, JetBrains Mono for data. Both self-hosted.">
+  <Card title="Typography" subtitle="IBM Plex Sans for the interface, IBM Plex Mono for data. Both self-hosted.">
     <div class="space-y-3">
       {#each typeRamp as t (t.label)}
         <div class="grid items-baseline gap-x-4 gap-y-0.5 sm:grid-cols-[13rem_1fr]">

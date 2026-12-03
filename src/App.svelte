@@ -52,7 +52,7 @@
            `navOverflowFade` adds a directional edge fade when the row overflows (so the
            swiped-off "About & method" is discoverable), gated reflow-free with pretext. -->
       <nav
-        use:navOverflowFade={{ font: '600 14px "Manrope Variable"', gap: 4, itemPad: 20 }}
+        use:navOverflowFade={{ font: '600 14px "IBM Plex Sans Variable"', gap: 4, itemPad: 20 }}
         class="tv-no-scrollbar -mx-1 flex w-full items-center gap-1 overflow-x-auto px-1 py-1.5 -my-1 text-small font-semibold sm:mx-0 sm:w-auto sm:overflow-visible sm:px-0"
         aria-label="Primary"
       >
