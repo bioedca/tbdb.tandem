@@ -40,7 +40,7 @@
         </p>
         {#if store.isFiltered}
           <p class="mt-3 text-caption text-muted">
-            {visibleTriples} match the current dashboard filter.
+            {visibleTriples} match the current filter.
           </p>
         {:else}
           <p class="mt-3 text-caption text-muted">

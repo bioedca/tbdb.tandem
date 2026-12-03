@@ -36,9 +36,10 @@ script that regenerates the dataset from the public TBDB master table.
 
 ## Operating Context
 
-- One cross-filtered workspace: clicking a bar, matrix cell or tree tip narrows every panel and the
-  table together.
-- Routes: Dashboard (`/`), Browse (`/browse`), Similarity map (`/tree`), 3D cloud (`/cloud`), Locus
+- One shared filter: clicking a bar or matrix cell on a chart page narrows the dataset table and
+  every other chart to the same loci.
+- Routes: Dataset (`/`, the table; `/browse` is an alias), Charts (`/charts/:chart`, one graph per
+  page), Similarity map (`/tree`), 3D cloud (`/cloud`), Locus
   detail (`/locus/:id`), About and method (`/about`). A dev-only `/styleguide` reviews the design
   tokens.
 - Static single-page app on GitHub Pages with hash routing and baked JSON; there is no backend and

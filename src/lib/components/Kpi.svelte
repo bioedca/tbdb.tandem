@@ -1,5 +1,5 @@
 <script lang="ts">
-  // KPI tile (PLAN §8.5, §9 dashboard strip). A big mono value over a caption
+  // KPI tile (PLAN §8.5). A big mono value over a caption
   // label, on the standard card surface. The value is mono so digits align (§8.3).
   // An optional `tip` (a glossary key or literal text) attaches an inline ⓘ next to
   // the label so a newcomer can resolve the term in place (first-contact clarity).

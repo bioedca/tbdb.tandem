@@ -16,14 +16,16 @@ Every element deep-links back to its canonical tbdb.io entry.
 
 ## What you can do
 
-The whole app is one cross-filtered view: click any bar, matrix cell, or tree tip and every
-panel and the table narrow together.
+The whole app shares one filter: click a bar or a matrix cell on any chart page and the
+dataset table and every other chart narrow to the same loci.
 
-- **Dashboard (`/`)** — a KPI strip over three coordinated panels (specifier-pairing bars +
-  element-pair matrix; operon/function bars + a specifier↔function Sankey; the similarity
-  map) above a faceted, searchable table of all 470 loci. One shared filter drives everything.
-- **Browse (`/browse`)** — full-screen faceted table: search, sort, stack facet filters
-  (specifier, phylum, type, confidence, function class), export CSV.
+- **Dataset (`/`)** — the entry page is the faceted, searchable table of all 470 loci and
+  nothing else: search, sort, stack facet filters (specifier, phylum, type, confidence,
+  function class), export CSV. (`/browse` is an alias kept for old links.)
+- **Charts (`/charts/…`)** — one graph per page, switched by tabs: loci by specifier
+  (`specifier`), the element-pair matrix with the three-element loci (`pairs`), specifier ×
+  phylum (`phylum`), regulated function class (`function`) and the specifier→function
+  Sankey (`coupling`). Each page shows the current selection and links back to the table.
 - **Similarity map (`/tree`)** — an unrooted, radial map of the Stem-I consensus (847
   main-tree tips; degenerate elements route to a 102-tip antiterminator fallback). Locus⇄
   element and main⇄fallback toggles, a branch-support fade, a non-Firmicutes filter. Tips are

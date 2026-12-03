@@ -34,7 +34,7 @@
         <SpecificityChart view="matrix" />
         <TripleLociPanel />
       {:else if page.slug === 'phylum'}
-        <SpecPhylumHeatmap solo />
+        <SpecPhylumHeatmap />
       {:else if page.slug === 'function'}
         <OperonBreakdown view="bar" />
       {:else if page.slug === 'coupling'}

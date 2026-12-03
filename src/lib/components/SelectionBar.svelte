@@ -5,22 +5,15 @@
   import { link } from 'svelte-spa-router'
   import { store } from '../stores/filters.svelte'
   import { swatchBackground } from '../color'
-  import type { FacetKey } from '../data/types'
+  import { FACET_LABEL } from '../facets'
   import FacetChip from './FacetChip.svelte'
   import Button from './Button.svelte'
-
-  const FACET_LABEL: Record<FacetKey, string> = {
-    specifier: 'Specifier',
-    phylum: 'Phylum',
-    type: 'Type',
-    confidence: 'Confidence',
-    func_class: 'Function',
-  }
 </script>
 
 <div
   class="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-panel border border-hairline bg-surface-subtle px-4 py-2.5"
   aria-live="polite"
+  data-selection-bar
 >
   <p class="text-small text-muted">
     {#if store.isFiltered}Selection:{:else}No filter:{/if}
@@ -31,7 +24,7 @@
     <div class="flex flex-wrap items-center gap-2">
       {#each store.activeFilters as f (f.facet + ':' + f.value)}
         <FacetChip
-          label={FACET_LABEL[f.facet] ?? f.facet}
+          label={FACET_LABEL[f.facet]}
           value={f.value}
           swatch={f.facet === 'specifier' ? swatchBackground(f.value) : undefined}
           onremove={() => store.toggleFacet(f.facet, f.value)}

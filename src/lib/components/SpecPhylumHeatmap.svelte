@@ -30,23 +30,6 @@
   import Card from './Card.svelte'
   import Spinner from './Spinner.svelte'
 
-  const DEFAULT_SUBTITLE =
-    'Loci by specifier amino acid (the amino acid each T-box senses) and phylum. The dataset is strongly Firmicutes-dominated (454/470 Firmicutes), so cells use a neutral grey ramp and the 16 non-Firmicutes loci stand out. Click a cell to cross-filter.'
-
-  let {
-    embedded = false,
-    solo = false,
-    title = 'Specifier × phylum',
-    subtitle = DEFAULT_SUBTITLE,
-  }: {
-    /** Render as an unframed section inside a parent panel instead of as its own Card. */
-    embedded?: boolean
-    /** Render alone at page size, untitled, for its dedicated route. */
-    solo?: boolean
-    title?: string
-    subtitle?: string
-  } = $props()
-
   // Axes from the FULL locus set (stable layout); z counts from the cross-filtered
   // selection (narrows live). Boots with loci.json — needs no members.json.
   const grid = $derived<SpecPhylumGrid | null>(
@@ -91,7 +74,7 @@
   let scrollWrap: HTMLDivElement
   let bound = false
   // No `responsive: true` — its window 'resize' listener survives `purge` and leaks
-  // per dashboard mount; we refit via fitOnResize() instead (see ../plotly).
+  // per mount; we refit via fitOnResize() instead (see ../plotly).
   const CONFIG = { displayModeBar: false }
 
   /** Cross-filter on a cell: set the specifier + phylum facets (toggle to clear).
@@ -275,7 +258,7 @@
 {#snippet heatmapBody()}
   <!-- overflow-x-auto + a measured min-width: on a phone the cells keep a tappable size
        and the plot scrolls horizontally; on desktop the min never binds, so it fills. -->
-  <div bind:this={scrollWrap} class="relative w-full overflow-x-auto {solo ? 'h-[clamp(20rem,58vh,38rem)]' : 'h-[clamp(17rem,44vh,24rem)]'}">
+  <div bind:this={scrollWrap} class="relative h-[clamp(20rem,58vh,38rem)] w-full overflow-x-auto">
     <div
       bind:this={el}
       class="h-full w-full"
@@ -299,20 +282,6 @@
   </p>
 {/snippet}
 
-{#if embedded}
-  <section class="border-t border-hairline pt-5">
-    <div class="mb-2">
-      <h3 class="text-small font-medium text-ink">{title}</h3>
-      <p class="mt-1 max-w-measure text-caption text-muted">{subtitle}</p>
-    </div>
-    {@render heatmapBody()}
-  </section>
-{:else if solo}
-  <Card>
-    {@render heatmapBody()}
-  </Card>
-{:else}
-  <Card {title} {subtitle}>
-    {@render heatmapBody()}
-  </Card>
-{/if}
+<Card>
+  {@render heatmapBody()}
+</Card>

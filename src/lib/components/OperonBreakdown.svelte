@@ -1,5 +1,6 @@
 <script lang="ts">
-  // Regulated-operon breakdown (PLAN §9③). Three coordinated pieces over the one
+  // Regulated-operon charts (PLAN §9③); `view` picks the one this instance draws, and each
+  // has its own page. Three coordinated pieces over the one
   // shared filter state (§7.3): ① horizontal STACKED BARS of loci by `func_class`,
   // split by the two-tier classifier's provenance — solid (EC-backed) · hatched
   // (text-inferred*) · dotted (no annotation) (§5.3); ② a specifier → func_class
@@ -10,7 +11,7 @@
   // specifier data palette by §8.2); specifier nodes use the data palette.
   //
   // The bars/chips render their COUNTS from `store.selected` (and the Sankey its
-  // flows), so the whole panel narrows live with the dashboard (S2.6); the bar AXIS
+  // flows), so the whole panel narrows live with the shared filter (S2.6); the bar AXIS
   // comes from the full set so its layout stays stable. Every label states an
   // OBSERVED association — NO evolutionary-direction language anywhere (§6/§13).
   // Plotly is dynamically import()-ed so it never enters the boot bundle (§7.1).
@@ -42,12 +43,11 @@
   import Spinner from './Spinner.svelte'
 
   let {
-    view = 'all',
+    view,
   }: {
-    /** `bar` / `sankey` render that one chart alone, at page size, for its dedicated route. */
-    view?: 'all' | 'bar' | 'sankey'
+    /** Which of the two operon charts this instance draws; each has its own page. */
+    view: 'bar' | 'sankey'
   } = $props()
-  const solo = $derived(view !== 'all')
 
   // ── Derived models (all boot from loci.json — no members.json needed) ───────────
   const bars = $derived<OperonBars | null>(
@@ -100,7 +100,7 @@
   let barSize = $state({ w: 0, h: 0 })
   let sankeySize = $state({ w: 0, h: 0 })
   // No `responsive: true` — its window 'resize' listener survives `purge` and leaks
-  // per dashboard mount; we refit via fitOnResize() instead (see ../plotly).
+  // per mount; we refit via fitOnResize() instead (see ../plotly).
   const CONFIG = { displayModeBar: false }
 
   /** Single-select-from-chart on a func_class bar: clicking the sole active class
@@ -221,7 +221,7 @@
     })
   })
 
-  // ── Sankey render effect (responder only — narrows live with the dashboard) ─────
+  // ── Sankey render effect (responder only — narrows live with the shared filter) ─────
   $effect(() => {
     if (!plotly || !sankeyEl || !sankey) return
     void sankeySize.w
@@ -352,9 +352,18 @@
   </div>
 {/snippet}
 
-{#snippet barPanel()}
-  <div class="min-w-0 {solo ? 'grid gap-x-8 gap-y-3 lg:grid-cols-[minmax(0,1fr)_18rem]' : 'lg:col-span-2'}">
-    {#if !solo}
+<Card>
+  {@render typeChips()}
+  <!-- The plot takes the wide track and its reading notes sit beside it (below it under lg).
+       min-w-0 lets the plot track shrink below Plotly's intrinsic width so the chart refits
+       to the real column instead of overflowing the page. -->
+  <div class="grid grid-cols-1 gap-x-8 gap-y-3 lg:grid-cols-[minmax(0,1fr)_18rem]" data-chart={view}>
+    {#if view === 'bar'}
+      <!-- Stacked bars by func_class (solid = EC · hatched = text-inferred* · dotted = none) -->
+      <div class="relative h-[clamp(18rem,52vh,34rem)] min-w-0">
+        <div bind:this={barEl} class="h-full w-full"></div>
+        {@render loading()}
+      </div>
       <div>
         <div class="mb-1 flex items-center gap-1">
           <h3 class="text-small font-medium text-ink">By function class</h3>
@@ -362,50 +371,25 @@
         </div>
         {@render barNotes()}
       </div>
+    {:else}
+      <!-- specifier → func_class Sankey (responder; narrows with the shared filter) -->
+      <div class="relative h-[clamp(22rem,64vh,46rem)] min-w-0">
+        <div bind:this={sankeyEl} class="h-full w-full"></div>
+        {@render loading()}
+        {#if store.status === 'ready' && empty}
+          <div class="absolute inset-0 grid place-items-center">
+            <p class="text-small text-muted">No loci match the current filter.</p>
+          </div>
+        {/if}
+      </div>
+      <div>
+        <h3 class="mb-1 text-small font-medium text-ink">Specifier → function coupling</h3>
+        <p class="max-w-measure text-caption text-muted">
+        Each band counts the loci whose specifier amino acid (left, colored by amino acid) regulates a
+        given function class (right, in muted function-class colors). Width = number of loci, an observed
+        association, not a cause.
+        </p>
+      </div>
     {/if}
-    <div class="relative w-full {solo ? 'h-[clamp(18rem,52vh,34rem)]' : 'h-[clamp(14rem,34vh,18rem)]'}">
-      <div bind:this={barEl} class="h-full w-full"></div>
-      {@render loading()}
-    </div>
-    {#if solo}<div>{@render barNotes()}</div>{/if}
   </div>
-{/snippet}
-
-{#snippet sankeyPanel()}
-  <div class="min-w-0 {solo ? 'grid gap-x-8 gap-y-3 lg:grid-cols-[minmax(0,1fr)_18rem]' : 'lg:col-span-3'}">
-    {#if !solo}
-      <h3 class="mb-1 text-small font-medium text-ink">Specifier → function coupling</h3>
-    {/if}
-    <div class="relative w-full {solo ? 'h-[clamp(22rem,64vh,46rem)] lg:order-first' : 'order-last h-[clamp(20rem,50vh,30rem)]'}">
-      <div bind:this={sankeyEl} class="h-full w-full"></div>
-      {@render loading()}
-      {#if store.status === 'ready' && empty}
-        <div class="absolute inset-0 grid place-items-center">
-          <p class="text-small text-muted">No loci match the current filter.</p>
-        </div>
-      {/if}
-    </div>
-    <p class="mb-2 max-w-measure text-caption text-muted">
-      Each band counts the loci whose specifier amino acid (left, colored by amino acid) regulates a
-      given function class (right, in muted function-class colors). Width = number of loci, an observed
-      association, not a cause.
-    </p>
-  </div>
-{/snippet}
-
-{#if view === 'bar'}
-  <Card>{@render typeChips()}{@render barPanel()}</Card>
-{:else if view === 'sankey'}
-  <Card>{@render typeChips()}{@render sankeyPanel()}</Card>
-{:else}
-  <Card
-    title="Regulated-operon breakdown"
-    subtitle="Each T-box sits in the leader of a downstream gene or operon and toggles its expression by sensing the charging state of one cognate tRNA: uncharged tRNA, which builds up when its amino acid is scarce, flips the switch. Loci are grouped here by the function class of that regulated gene or operon (split by classification source). Observed associations only, no evolutionary direction is implied."
-  >
-    {@render typeChips()}
-    <div class="grid grid-cols-1 gap-6 lg:grid-cols-5">
-      {@render barPanel()}
-      {@render sankeyPanel()}
-    </div>
-  </Card>
-{/if}
+</Card>
