@@ -53,9 +53,13 @@ test.describe('Cloud (/cloud)', () => {
   test('the spread slider surfaces the honest "inflated for clarity" caveat', async ({ page }) => {
     await gotoRoute(page, '/cloud')
     await expect(page.getByText(/PCoA axes capture/)).toBeVisible({ timeout: 30_000 })
+    // The cloud opens lightly de-piled (default spread 0.12), so the honest caveat shows.
+    await expect(page.locator('#cloud-spread')).toHaveValue('0.12')
+    await expect(page.getByText(/inflated for clarity/i)).toBeVisible()
     // At spread 0 there is no inflation warning.
+    await page.locator('#cloud-spread').fill('0')
     await expect(page.getByText(/inflated for clarity/i)).toHaveCount(0)
-    // Drive the slider up; the honest offset caveat appears.
+    // Drive the slider up; the offset caveat reappears.
     await page.locator('#cloud-spread').fill('0.6')
     await expect(page.getByText(/inflated for clarity/i)).toBeVisible()
   })
