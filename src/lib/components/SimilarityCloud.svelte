@@ -95,7 +95,8 @@
   let advanced = $state(false)
   let advColor = $state<ColorMode>('specifier')
   let advSize = $state<SizeMode>('uniform')
-  let spread = $state(0)
+  // Opens lightly de-piled so the crowded core is clickable; 0 restores true distances.
+  let spread = $state(0.12)
   let constellation = $state(false)
   let highlightNonFirm = $state(false)
   const reducedMotion =
