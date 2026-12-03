@@ -35,15 +35,15 @@ import {
 
 describe('aaColor', () => {
   test('maps a known amino acid to its exact palette hex', () => {
-    expect(aaColor('TRP')).toBe('#9333ea')
-    expect(aaColor('ILE')).toBe('#4d7c0f')
-    expect(aaColor('LEU')).toBe('#16a34a')
-    expect(aaColor('THR')).toBe('#ea580c')
+    expect(aaColor('TRP')).toBe('#742db9')
+    expect(aaColor('ILE')).toBe('#4a6614')
+    expect(aaColor('LEU')).toBe('#1f7f45')
+    expect(aaColor('THR')).toBe('#c2501c')
   })
 
   test('is case-insensitive and trims', () => {
-    expect(aaColor('trp')).toBe('#9333ea')
-    expect(aaColor('  Ile ')).toBe('#4d7c0f')
+    expect(aaColor('trp')).toBe('#742db9')
+    expect(aaColor('  Ile ')).toBe('#4a6614')
   })
 
   test('returns the neutral grey for `?`, unknown, empty, or null', () => {
@@ -107,8 +107,8 @@ describe('isMixed', () => {
 
 describe('specifierColors', () => {
   test('one color for a single specifier, ordered constituents for a mixed one', () => {
-    expect(specifierColors('TRP')).toEqual(['#9333ea'])
-    expect(specifierColors('ILE;LEU')).toEqual(['#4d7c0f', '#16a34a'])
+    expect(specifierColors('TRP')).toEqual(['#742db9'])
+    expect(specifierColors('ILE;LEU')).toEqual(['#4a6614', '#1f7f45'])
   })
 
   test('null collapses to the single neutral grey', () => {
@@ -118,7 +118,7 @@ describe('specifierColors', () => {
 
 describe('swatchBackground (PLAN §8.2 mixed = 45° two-tone)', () => {
   test('a single specifier is a solid color', () => {
-    expect(swatchBackground('TRP')).toBe('#9333ea')
+    expect(swatchBackground('TRP')).toBe('#742db9')
     expect(swatchBackground('?')).toBe(UNKNOWN_SPECIFIER_COLOR)
     expect(swatchBackground(null)).toBe(UNKNOWN_SPECIFIER_COLOR)
   })
@@ -126,8 +126,8 @@ describe('swatchBackground (PLAN §8.2 mixed = 45° two-tone)', () => {
   test('a mixed specifier is a 45° hard-stop two-tone of its constituents', () => {
     const bg = swatchBackground('ILE;LEU')
     expect(bg).toContain('linear-gradient(45deg,')
-    expect(bg).toContain('#4d7c0f 0.000% 50.000%')
-    expect(bg).toContain('#16a34a 50.000% 100.000%')
+    expect(bg).toContain('#4a6614 0.000% 50.000%')
+    expect(bg).toContain('#1f7f45 50.000% 100.000%')
   })
 
   test('the angle is configurable', () => {
@@ -137,7 +137,7 @@ describe('swatchBackground (PLAN §8.2 mixed = 45° two-tone)', () => {
 
 describe('phylumColor', () => {
   test('maps a known phylum, falls back to the neutral default otherwise', () => {
-    expect(phylumColor('Firmicutes')).toBe('#cbd5e1')
+    expect(phylumColor('Firmicutes')).toBe('#cfd7c6')
     expect(phylumColor('Nonexistent')).toBe(PHYLUM_DEFAULT_COLOR)
     expect(phylumColor(null)).toBe(PHYLUM_DEFAULT_COLOR)
     expect(phylumColor(undefined)).toBe(PHYLUM_DEFAULT_COLOR)

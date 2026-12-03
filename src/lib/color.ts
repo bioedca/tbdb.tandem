@@ -29,42 +29,44 @@ export const SPECIFIER_GROUPS: { name: string; members: AminoAcid[] }[] = [
 ]
 
 /**
- * The 20-AA specifier palette. Hue families are spaced so the brand teal (≈175°)
- * lands in an unused gap; within a family, lightness separates members. The
+ * The 20-AA specifier palette ("deep pigment"). Hue families are spaced so the forest ink
+ * (≈167°) lands in an unused gap; within a family, lightness separates members. Every
+ * colour is deep enough to hold ≥ 3:1 against the panel surface (#fafbf7; lowest 3.07),
+ * so no swatch, bar or tree tip washes out on the sage paper. The
  * high-frequency specifiers (TRP, THR, MET, LEU, HIS, TYR, ILE) deliberately sit
  * in DIFFERENT hue families so they're distinguishable at a glance.
  */
 export const SPECIFIER_COLORS: Record<AminoAcid, string> = {
-  // Aliphatic — greens & limes (hue ≈ 83 / 142)
-  GLY: '#a3e635',
-  ALA: '#84cc16',
-  VAL: '#4ade80',
-  LEU: '#16a34a',
-  ILE: '#4d7c0f',
-  PRO: '#166534',
-  // Aromatic — purple / fuchsia / pink (hue ≈ 271–330)
-  PHE: '#c026d3',
-  TRP: '#9333ea',
-  TYR: '#db2777',
-  // Sulfur — yellow / gold (hue ≈ 43–48)
-  CYS: '#a16207',
-  MET: '#eab308',
-  // Polar uncharged — oranges (hue ≈ 18–27)
-  SER: '#fb923c',
-  THR: '#ea580c',
-  ASN: '#9a3412',
-  GLN: '#c2410c',
-  // Basic — blues & indigo (hue ≈ 217–243)
-  HIS: '#2563eb',
-  LYS: '#4f46e5',
-  ARG: '#1e40af',
-  // Acidic — reds (hue ≈ 0)
-  ASP: '#dc2626',
-  GLU: '#991b1b',
+  // Aliphatic — olives & greens (hue ≈ 71–80 / 137–144)
+  GLY: '#829918',
+  ALA: '#6b8f1e',
+  VAL: '#29a54c',
+  LEU: '#1f7f45',
+  ILE: '#4a6614',
+  PRO: '#14502b',
+  // Aromatic — purple / magenta / rose (hue ≈ 270–341)
+  PHE: '#ab2a9e',
+  TRP: '#742db9',
+  TYR: '#c5305e',
+  // Sulfur — bronze / ochre (hue ≈ 41–46)
+  CYS: '#7d5a0c',
+  MET: '#b08a0e',
+  // Polar uncharged — oranges (hue ≈ 17–27)
+  SER: '#d87727',
+  THR: '#c2501c',
+  ASN: '#7d3416',
+  GLN: '#a3441a',
+  // Basic — blues & indigo (hue ≈ 217–245)
+  HIS: '#2d62b7',
+  LYS: '#3e32c9',
+  ARG: '#203a80',
+  // Acidic — reds (hue ≈ 2)
+  ASP: '#c2302b',
+  GLU: '#80201d',
 }
 
 /** `?` / unknown / null specifier — deliberately neutral (achromatic), NOT a hue. */
-export const UNKNOWN_SPECIFIER_COLOR = '#9ca3af' // gray-400
+export const UNKNOWN_SPECIFIER_COLOR = '#a4a99b' // sage grey
 
 // ── RNA stem overlay (a SEPARATE categorical axis) ──────────────────────────────
 /**
@@ -81,11 +83,11 @@ export const UNKNOWN_SPECIFIER_COLOR = '#9ca3af' // gray-400
 export type StemKey = 'i' | 'ii' | 'iiab' | 'iii' | 'at'
 
 export const STEM_META: { key: StemKey; label: string; color: string }[] = [
-  { key: 'i', label: 'Stem I', color: '#4f8fc0' }, //     blue
-  { key: 'ii', label: 'Stem II', color: '#5ba6a0' }, //   teal
-  { key: 'iiab', label: 'Stem IIA/B', color: '#93c9c4' }, // light teal (sibling of II)
-  { key: 'iii', label: 'Stem III', color: '#b284c0' }, //  muted purple
-  { key: 'at', label: 'Antiterminator', color: '#dd8a6a' }, // warm coral (the switch)
+  { key: 'i', label: 'Stem I', color: '#557fa8' }, //     slate blue
+  { key: 'ii', label: 'Stem II', color: '#3f8f84' }, //   viridian
+  { key: 'iiab', label: 'Stem IIA/B', color: '#98c8ba' }, // light viridian (sibling of II)
+  { key: 'iii', label: 'Stem III', color: '#a57fae' }, //  heather
+  { key: 'at', label: 'Antiterminator', color: '#d68a55' }, // terracotta (the switch)
 ]
 
 /** `stems[].key` → overlay color. */
@@ -97,8 +99,8 @@ export const STEM_COLORS: Record<StemKey, string> = STEM_META.reduce(
   {} as Record<StemKey, string>,
 )
 
-/** Nucleotides outside any labelled stem (linkers / single strand) — quiet grey. */
-export const STEM_LINKER_COLOR = '#cbd3d8'
+/** Nucleotides outside any labelled stem (linkers / single strand) — quiet sage grey. */
+export const STEM_LINKER_COLOR = '#d3d8ca'
 
 /**
  * The TERMINATOR conformation hue (PLAN §9) — the gene-OFF hairpin, the alternative fold
@@ -106,7 +108,7 @@ export const STEM_LINKER_COLOR = '#cbd3d8'
  * the chrome⟂data proof): a muted brick-red that reads as "the OFF switch" and stays
  * distinct from the warm-coral antiterminator and the saturated specifier reds.
  */
-export const TERMINATOR_COLOR = '#b3635a'
+export const TERMINATOR_COLOR = '#a9523f'
 
 /**
  * Per-nucleotide colors for a FULL-LENGTH TERMINATOR diagram (PLAN §9). The gene-OFF
@@ -240,36 +242,36 @@ export function featurePositions(
  * The dataset is ~monochrome (454/470 Firmicutes), so this is intentionally quiet.
  */
 export const PHYLUM_COLORS: Record<string, string> = {
-  Firmicutes: '#cbd5e1', // slate-300 — the quiet majority
-  Actinobacteria: '#94a3b8', // slate-400
-  Tenericutes: '#78716c', // stone-500
-  Chloroflexi: '#a8a29e', // stone-400
-  'Deinococcus-Thermus': '#64748b', // slate-500
-  Synergistetes: '#57534e', // stone-600
+  Firmicutes: '#cfd7c6', // pale sage grey — the quiet majority
+  Actinobacteria: '#9aa88f', // sage grey
+  Tenericutes: '#86796a', // clay grey
+  Chloroflexi: '#b5aa98', // light clay grey
+  'Deinococcus-Thermus': '#66765f', // deep sage grey
+  Synergistetes: '#5c5045', // deep clay grey
 }
 /** Fallback for unassigned/null phylum (the 3 unassigned loci). */
-export const PHYLUM_DEFAULT_COLOR = '#d6d3d1' // stone-300
+export const PHYLUM_DEFAULT_COLOR = '#dcd8cd' // pale clay grey
 
 /**
  * Phylum COUNT ramp (§8.2) — the continuous companion to `PHYLUM_COLORS`, for the
  * specifier×phylum heatmap's count cells (S2.4). A deliberately quiet, low-
- * saturation slate ramp: it is CHROME (a magnitude scale), so it never collides
+ * saturation sage ramp (tints of the ink on paper, like the matrix count ramp): it is CHROME (a magnitude scale), so it never collides
  * with the saturated 20-AA specifier palette (§8.2 chrome⟂data) and is distinct
- * from the brand teal. It tops out at slate-400 so the dark in-cell count text
+ * from the specifier hues. It tops out at a mid sage so the dark in-cell count text
  * stays AA-readable on the most-saturated cell. Expressed as a Plotly colorscale.
  */
 export const PHYLUM_COUNT_RAMP: [number, string][] = [
-  [0, '#f8fafc'], // slate-50  — lowest counts
-  [0.25, '#e2e8f0'], // slate-200
-  [0.6, '#cbd5e1'], // slate-300
-  [1, '#94a3b8'], // slate-400 — capped maximum (ink text ≈ 7:1 contrast)
+  [0, '#f4f7ef'], // lowest counts
+  [0.25, '#e0e9d9'],
+  [0.6, '#c5d5c3'],
+  [1, '#96b1a1'], // capped maximum (ink text 5.4:1)
 ]
 
 /**
  * Regulated-`func_class` CHROME colors (§8.2) — a MUTED categorical palette: five
  * distinct hues so the function classes are readable at a glance (bars, ORF arrow,
  * Sankey nodes), but deliberately LOW-saturation (S ≤ ~0.45) so they stay clear of
- * the vivid 20-AA specifier data palette (S ≥ 0.64) and can never read as a data
+ * the 20-AA specifier data palette (S ≥ 0.60) and can never read as a data
  * swatch. They remain part of the chrome⟂data proof below — `assertChromeDataDisjoint`
  * gates them less-saturated than every specifier (a saturation, not a hue, margin),
  * so the func-class encoding is still chrome, just no longer grey. Single source of
@@ -279,11 +281,11 @@ export const PHYLUM_COUNT_RAMP: [number, string][] = [
  * arrow (the hatchlings LinearMap feature) is also filled from this map.
  */
 export const FUNC_CLASS_SHADE: Record<FuncClass, string> = {
-  aaRS: '#4767ad', // muted blue
-  biosynthesis: '#34685f', // deep muted teal-green (the most common class)
-  transporter: '#cdb07a', // muted sand/gold (light)
-  oxidoreductase: '#8a5285', // muted plum
-  unknown: '#c4ccd6', // quiet cool grey (light)
+  aaRS: '#4a6a9c', // muted blue
+  biosynthesis: '#2f6657', // deep muted teal-green (the most common class)
+  transporter: '#c9b07c', // muted sand/gold (light)
+  oxidoreductase: '#8c5078', // muted plum
+  unknown: '#c9cfc2', // quiet sage grey (light)
 }
 
 const AA_SET = new Set(Object.keys(SPECIFIER_COLORS))
@@ -503,27 +505,27 @@ export const FUNC_CLASS_COLORS: Record<FuncClass, string> = FUNC_CLASS_SHADE
 
 /** Regulation-mode colors (cloud "type" axis): a muted steel-blue ↔ amber split. */
 export const TYPE_COLORS: Record<string, string> = {
-  Transcriptional: '#4f87a6', // muted steel blue
-  Translational: '#cf9350', // muted amber
+  Transcriptional: '#4d82a0', // muted steel blue
+  Translational: '#cc8f45', // muted amber
 }
 
 /** Locus-confidence colors (cloud "QC / confidence" preset): confident teal ↔ flagged amber. */
 export const CONFIDENCE_COLORS: Record<string, string> = {
-  high: '#4a9d8e', // muted teal — confident
-  low: '#d98c4a', // muted orange — kept-and-flagged
+  high: '#3f958a', // muted teal — confident
+  low: '#d68a45', // muted orange — kept-and-flagged
 }
 
 /** Neutral fallback for an unknown categorical value on a cloud encoding axis. */
-export const CLOUD_NEUTRAL_COLOR = '#9aa6b2' // cool grey, distinct from the `?`-specifier grey
+export const CLOUD_NEUTRAL_COLOR = '#9fa99f' // sage grey, distinct from the `?`-specifier grey
 
 /** ΔΔG diverging-ramp domain (kcal/mol): clamped; more-negative = stronger switch. */
 export const DDG_DOMAIN: readonly [number, number] = [-25, -5]
 
 /** ΔΔG diverging-ramp stops: blue (strong/very-negative) → neutral → red (weak/positive). */
 export const DDG_STOPS = {
-  strong: '#2c6fb0', // blue — strongest switch (ΔΔG ≤ −25)
-  neutral: '#e7ebf1', // cool light grey — mid (harmonizes with the cool instrument paper)
-  weak: '#c0563b', // red — weakest / positive switch (ΔΔG ≥ −5)
+  strong: '#2f6a9f', // blue — strongest switch (ΔΔG ≤ −25)
+  neutral: '#ebeee4', // pale paper grey — mid (sits on the sage paper)
+  weak: '#b8552f', // red — weakest / positive switch (ΔΔG ≥ −5)
 } as const
 
 /** Linear RGB interpolation between two hex colors at `t ∈ [0,1]` → `#rrggbb`. */

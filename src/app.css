@@ -109,7 +109,7 @@
 
   /* Interactive ink. There is NO chromatic accent: links, focus, primary fills, active
      tabs and facets are all forest ink, marked by weight, underline, border or fill.
-     The values sit at hue ≈167°, 24.1° clear of the nearest specifier (PRO, 142.8°), so
+     The values sit at hue ≈167°, 23.1° clear of the nearest specifier (LEU, 143.8°), so
      the chrome⟂data proof in color.ts holds on its hue clause exactly as written; they
      are also far less saturated than any specifier. MIRRORS tokens.ts `brand`. */
   --color-brand: #193932; /* forest ink — links / primary fill / active state (11.3:1 on page) */
@@ -118,7 +118,7 @@
   --color-brand-on-dark: #acd8ce; /* light celadon — marks on an ink surface (8.1:1 on ink) */
 
   /* Neutral base: sage paper (MIRRORS tokens.ts `neutral`). Every value is far below the
-     0.642 minimum specifier saturation, so the chrome⟂data proof holds by saturation. */
+     0.600 minimum specifier saturation, so the chrome⟂data proof holds by saturation. */
   --color-ink: #193932; /* forest ink — headings, strong text, KPI numbers */
   --color-body: #2b433b; /* body text (9.6:1 on page, 10.3:1 on surface) */
   --color-muted: #526456; /* secondary text (5.7:1 page · 6.1:1 surface · 5.2:1 subtle) */
