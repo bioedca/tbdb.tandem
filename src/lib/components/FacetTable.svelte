@@ -138,7 +138,7 @@
     columnsFitted = true
     // 600 14px must match the .tabulator-header CSS; chrome = cell padding + the sort
     // arrow. fitColumnHeaders widens only what would clip and preserves Organism's grow.
-    const fitted = fitColumnHeaders(columns, '600 14px "Manrope Variable"', 42)
+    const fitted = fitColumnHeaders(columns, '600 14px "IBM Plex Sans Variable"', 42)
     table.setColumns(fitted)
     table.redraw(true)
   }

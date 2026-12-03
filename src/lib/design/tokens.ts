@@ -67,19 +67,19 @@ export const countRamp = ['#e9efe2', '#d2dfcd', '#a9c4b3', '#84a898'] as const
  * sizes), so the clamp() strings are safe here and keep the app.css mirror honest.
  */
 export const type = {
-  hero: ['clamp(1.875rem, 1.3rem + 2.2vw, 2.625rem)', '1.08'], // ≈30→42 — page title (fitText-fitted)
+  hero: ['clamp(1.75rem, 1.3rem + 1.8vw, 2.375rem)', '1.12'], // ≈28→38 — page title (fitText-fitted)
   display: ['clamp(1.625rem, 1.35rem + 1.4vw, 2.125rem)', '1.05'], // ≈26→34 — big mono data numbers (KPI/stat)
-  h2: ['clamp(1.1875rem, 1rem + 0.8vw, 1.4375rem)', '1.2'], // ≈19→23 — the single section/card-title tier
-  lead: ['clamp(1.0625rem, 0.95rem + 0.5vw, 1.1875rem)', '1.65'], // ≈17→19 — intro/standfirst prose (measure-capped)
+  h2: ['clamp(1.125rem, 1rem + 0.5vw, 1.3125rem)', '1.25'], // ≈18→21 — the single section/card-title tier
+  lead: ['clamp(1.0625rem, 1rem + 0.25vw, 1.125rem)', '1.6'], // ≈17→18 — intro/standfirst prose (measure-capped)
   body: ['1rem', '1.5rem'], // 16/24 — base default
   small: ['0.875rem', '1.25rem'], // 14/20
   caption: ['0.75rem', '1rem'], // 12/16
 } as const
 
-/** Font stacks: self-hosted Manrope (UI) + JetBrains Mono (data: numbers, ids, sequences). */
+/** Font stacks: self-hosted IBM Plex Sans (UI) + IBM Plex Mono (data: numbers, ids, sequences). */
 export const fontFamily = {
-  sans: '"Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
-  mono: '"JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+  sans: '"IBM Plex Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+  mono: '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
 } as const
 
 /** Radius scale: small. Depth is hairlines and surface bands; there are no shadows. */
