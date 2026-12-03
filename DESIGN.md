@@ -139,8 +139,8 @@ The mood is calm and exact. Structure comes from hairlines and from three bands 
 panel, sage tint), never from shadow. Type is confident at the top of a page and small and even
 below it. The monospace face appears only where there is data to read.
 
-Density stays high. The dashboard keeps its wide container and its stacked panels, because the
-charts need the room.
+Density stays high. The entry page is the dataset table alone, and each chart has its own page in
+the same wide container, because a table and a chart both need the room.
 
 **Key Characteristics:**
 - Sage paper and forest ink, with no chromatic accent in the interface.

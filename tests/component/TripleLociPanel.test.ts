@@ -16,10 +16,10 @@ describe('TripleLociPanel', () => {
     expect(screen.getByRole('button', { name: /three-element locus with specifiers TRP, ILE, LEU/ })).toBeInTheDocument()
   })
 
-  test('shows how many three-element loci match the active dashboard filter', () => {
+  test('shows how many three-element loci match the active filter', () => {
     seedStore()
     store.setFacet('specifier', ['ILE;LEU'])
     render(TripleLociPanel)
-    expect(screen.getByText('0 match the current dashboard filter.')).toBeInTheDocument()
+    expect(screen.getByText('0 match the current filter.')).toBeInTheDocument()
   })
 })

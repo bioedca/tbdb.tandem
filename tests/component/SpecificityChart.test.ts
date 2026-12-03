@@ -56,24 +56,29 @@ beforeEach(() => {
 afterEach(resetStore)
 
 describe('SpecificityChart', () => {
-  test('mounts all specificity Plotly views', async () => {
-    render(SpecificityChart)
-    await waitFor(() => expect(mock.reactCalls.length).toBeGreaterThanOrEqual(3))
-    expect(mock.reactCalls.some((c) => c.trace === 'bar')).toBe(true)
-    expect(mock.reactCalls.some((c) => c.trace === 'matrix')).toBe(true)
-    expect(mock.reactCalls.some((c) => c.trace === 'phylum')).toBe(true)
-    expect(screen.getByText(/Specifier × phylum/)).toBeInTheDocument()
+  test('each view mounts only its own Plotly chart', async () => {
+    const bar = render(SpecificityChart, { view: 'bar' })
+    await waitFor(() => expect(mock.reactCalls.some((c) => c.trace === 'bar')).toBe(true))
+    expect(mock.reactCalls.some((c) => c.trace === 'matrix')).toBe(false)
+    expect(screen.getByText('Specifier (per locus)')).toBeInTheDocument()
+    bar.unmount()
+
+    mock.reactCalls.length = 0
+    render(SpecificityChart, { view: 'matrix' })
+    await waitFor(() => expect(mock.reactCalls.some((c) => c.trace === 'matrix')).toBe(true))
+    expect(mock.reactCalls.some((c) => c.trace === 'bar')).toBe(false)
+    expect(screen.getByText('Element-pair matrix (symmetric)')).toBeInTheDocument()
   })
 
   test('clicking a bar cross-filters the store to that specifier', async () => {
-    render(SpecificityChart)
+    render(SpecificityChart, { view: 'bar' })
     await waitFor(() => expect(mock.handlers.bar.plotly_click).toBeTypeOf('function'))
     mock.handlers.bar.plotly_click({ points: [{ y: 'TRP' }] })
     expect([...store.filter.specifier]).toEqual(['TRP'])
   })
 
   test('clicking the active bar again clears it (single-select toggle)', async () => {
-    render(SpecificityChart)
+    render(SpecificityChart, { view: 'bar' })
     await waitFor(() => expect(mock.handlers.bar.plotly_click).toBeTypeOf('function'))
     mock.handlers.bar.plotly_click({ points: [{ y: 'TRP' }] })
     expect([...store.filter.specifier]).toEqual(['TRP'])
@@ -82,24 +87,16 @@ describe('SpecificityChart', () => {
   })
 
   test('clicking the ILE×LEU matrix cell cross-filters to ILE;LEU', async () => {
-    render(SpecificityChart)
+    render(SpecificityChart, { view: 'matrix' })
     await waitFor(() => expect(mock.handlers.matrix.plotly_click).toBeTypeOf('function'))
     mock.handlers.matrix.plotly_click({ points: [{ x: 'ILE', y: 'LEU', z: 10 }] })
     expect([...store.filter.specifier]).toEqual(['ILE;LEU'])
   })
 
   test('clicking an empty (null-z) matrix cell does nothing', async () => {
-    render(SpecificityChart)
+    render(SpecificityChart, { view: 'matrix' })
     await waitFor(() => expect(mock.handlers.matrix.plotly_click).toBeTypeOf('function'))
     mock.handlers.matrix.plotly_click({ points: [{ x: 'TRP', y: 'ALA', z: null }] })
     expect(store.filter.specifier.size).toBe(0)
-  })
-
-  test('clicking the embedded specifier × phylum heatmap cross-filters both facets', async () => {
-    render(SpecificityChart)
-    await waitFor(() => expect(mock.handlers.phylum.plotly_click).toBeTypeOf('function'))
-    mock.handlers.phylum.plotly_click({ points: [{ x: 'TRP', y: 'Firmicutes', z: 2 }] })
-    expect([...store.filter.specifier]).toEqual(['TRP'])
-    expect([...store.filter.phylum]).toEqual(['Firmicutes'])
   })
 })

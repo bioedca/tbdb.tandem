@@ -5,7 +5,7 @@
   // disclosures, the search box, and the active-filter chips all mutate `store`,
   // and Tabulator renders `store.selected` (the `ALL.filter(...)` selection) —
   // never its own internal filters. That keeps ONE shared filter state so the same
-  // selection drives the dashboard's viz panels (wired at S2.6). Tabulator owns
+  // selection drives the chart pages (wired at S2.6). Tabulator owns
   // column SORT, virtual rendering, and CSV export; row click → the detail page.
   import { onMount } from 'svelte'
   import { push } from 'svelte-spa-router'
@@ -16,6 +16,7 @@
   import { store, FACET_KEYS } from '../stores/filters.svelte'
   import { FACET_FIELD, type FacetKey, type Locus } from '../data/types'
   import { swatchBackground } from '../color'
+  import { FACET_LABEL } from '../facets'
   import { onFontsReady } from '../text/measure'
   import { fitColumnHeaders } from '../text/fitColumns'
   import FacetChip from './FacetChip.svelte'
@@ -24,14 +25,6 @@
   let { height = 'clamp(26rem, 70vh, 54rem)' }: { height?: string } = $props()
 
   // ── Facet UI metadata ─────────────────────────────────────────────────────────
-
-  const FACET_LABEL: Record<FacetKey, string> = {
-    specifier: 'Specifier',
-    phylum: 'Phylum',
-    type: 'Type',
-    confidence: 'Confidence',
-    func_class: 'Function class',
-  }
 
   /** Facet value vocabularies from `loci.json` (specifier is frequency-desc; §5.2). */
   const facetValues = $derived(store.facets)

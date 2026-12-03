@@ -60,18 +60,18 @@
 </script>
 
 <section class="space-y-6">
-  <a use:link href="/browse" class="inline-flex items-center gap-1 text-small font-medium text-ink underline decoration-transparent underline-offset-[3px] transition-colors duration-150 ease-standard hover:decoration-brand">
+  <a use:link href="/" class="inline-flex items-center gap-1 text-small font-medium text-ink underline decoration-transparent underline-offset-[3px] transition-colors duration-150 ease-standard hover:decoration-brand">
     <svg viewBox="0 0 16 16" class="size-3.5" aria-hidden="true">
       <path d="M10 3.5L5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
-    Back to browse
+    Back to the dataset
   </a>
 
   {#if !locus}
     <Card>
       <p class="text-body text-muted">
         No locus <span class="font-mono text-ink">{id || '–'}</span> found.
-        <a use:link href="/browse" class="font-medium text-brand underline decoration-brand/35 underline-offset-[3px] transition-colors duration-150 ease-standard hover:decoration-brand">Browse all 470 loci.</a>
+        <a use:link href="/" class="font-medium text-brand underline decoration-brand/35 underline-offset-[3px] transition-colors duration-150 ease-standard hover:decoration-brand">Browse all 470 loci.</a>
       </p>
     </Card>
   {:else}

@@ -1,8 +1,8 @@
 import type { Component } from 'svelte'
 import type { WrappedComponent } from 'svelte-spa-router'
 import { wrap } from 'svelte-spa-router/wrap'
-import Dashboard from './routes/Dashboard.svelte'
-import Browse from './routes/Browse.svelte'
+import Dataset from './routes/Dataset.svelte'
+import Chart from './routes/Chart.svelte'
 import LocusDetail from './routes/LocusDetail.svelte'
 import Tree from './routes/Tree.svelte'
 import About from './routes/About.svelte'
@@ -12,10 +12,15 @@ import About from './routes/About.svelte'
 //
 // `/cloud` (the 3D similarity cloud, PLAN /cloud) is LAZY: a `wrap({asyncComponent})`
 // code-splits its route — and the heavy `three` it dynamically imports — out of the
-// boot bundle, so the dashboard's first paint never pays for WebGL (PLAN §6.2).
+// boot bundle, so the entry page's first paint never pays for WebGL (PLAN §6.2).
 export const routes: Record<string, Component<any, any> | WrappedComponent> = {
-  '/': Dashboard,
-  '/browse': Browse,
+  '/': Dataset,
+  // `/browse` was the full-screen table before the entry page became that table; the alias
+  // keeps old links working.
+  '/browse': Dataset,
+  // One graph per page; bare `/charts` (and an unknown slug) redirects to the first chart.
+  '/charts': Chart,
+  '/charts/:chart': Chart,
   '/locus/:id': LocusDetail,
   '/tree': Tree,
   '/cloud': wrap({

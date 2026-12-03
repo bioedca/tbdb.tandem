@@ -1,5 +1,6 @@
 <script lang="ts">
-  // Dashboard KPI strip (PLAN §9, §3.1). Boots from `summary.json` (already in the
+  // KPI strip (PLAN §9, §3.1); not on any route now, kept as a design-system surface
+  // (shown in the dev styleguide). Boots from `summary.json` (already in the
   // store after the §7.3 core fetch) and surfaces the load-bearing counts —
   // 470 loci · 949 members · 488 intra-locus pairs (CLAUDE §2) — plus the
   // confidence / specifier-agreement / non-Firmicutes context figures (§3.1).

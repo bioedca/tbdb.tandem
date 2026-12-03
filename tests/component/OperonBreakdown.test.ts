@@ -44,33 +44,39 @@ beforeEach(() => {
 afterEach(resetStore)
 
 describe('OperonBreakdown', () => {
-  test('mounts the stacked bars and the Sankey', async () => {
-    render(OperonBreakdown)
+  test('each view mounts only its own Plotly chart', async () => {
+    const bar = render(OperonBreakdown, { view: 'bar' })
+    await waitFor(() => expect(mock.reactCalls.some((c) => c.trace === 'bar')).toBe(true))
+    expect(mock.reactCalls.some((c) => c.trace === 'sankey')).toBe(false)
+    bar.unmount()
+
+    mock.reactCalls.length = 0
+    render(OperonBreakdown, { view: 'sankey' })
     await waitFor(() => expect(mock.reactCalls.some((c) => c.trace === 'sankey')).toBe(true))
-    expect(mock.reactCalls.some((c) => c.trace === 'bar')).toBe(true)
+    expect(mock.reactCalls.some((c) => c.trace === 'bar')).toBe(false)
   })
 
   test('renders the regulation-type chips with their counts', () => {
-    render(OperonBreakdown)
+    render(OperonBreakdown, { view: 'bar' })
     expect(screen.getByRole('button', { name: /Transcriptional/ })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Translational/ })).toBeInTheDocument()
   })
 
   test('clicking a func_class bar cross-filters the store', async () => {
-    render(OperonBreakdown)
+    render(OperonBreakdown, { view: 'bar' })
     await waitFor(() => expect(mock.handlers.bar.plotly_click).toBeTypeOf('function'))
     mock.handlers.bar.plotly_click({ points: [{ y: 'aaRS' }] })
     expect([...store.filter.func_class]).toEqual(['aaRS'])
   })
 
   test('clicking a type chip toggles the type facet', () => {
-    render(OperonBreakdown)
+    render(OperonBreakdown, { view: 'bar' })
     fireEvent.click(screen.getByRole('button', { name: /Transcriptional/ }))
     expect(store.isActive('type', 'Transcriptional')).toBe(true)
   })
 
   test('the Sankey carries one node per axis value and one link per coupling', async () => {
-    render(OperonBreakdown)
+    render(OperonBreakdown, { view: 'sankey' })
     await waitFor(() => expect(mock.reactCalls.some((c) => c.trace === 'sankey')).toBe(true))
     const sankey = mock.reactCalls.findLast((c) => c.trace === 'sankey')!.data[0] as {
       node: { label: string[] }

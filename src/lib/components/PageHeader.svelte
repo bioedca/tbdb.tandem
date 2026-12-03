@@ -1,6 +1,6 @@
 <script lang="ts">
   // Page masthead (PLAN §8) — the SINGLE page-header treatment shared by every route, so
-  // the top of Dashboard / Browse / Similarity map / Cloud / About / a locus detail all
+  // the top of Dataset / a chart page / Similarity map / Cloud / About / a locus detail all
   // read with identical hierarchy: the hero title, then the lead. There is no eyebrow label
   // above the title; the title names the page on its own.
   //
