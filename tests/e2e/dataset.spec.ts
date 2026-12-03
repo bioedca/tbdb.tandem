@@ -2,13 +2,28 @@ import { readFileSync } from 'node:fs'
 import { test, expect } from '@playwright/test'
 import { gotoRoute, shownCount } from './_helpers'
 
-// Browse (PLAN §10.4): the faceted table sorts, filters, searches, and exports CSV.
+// Dataset, the entry page (PLAN §10.4): the faceted table sorts, filters, searches, and exports CSV.
 // The shared cross-filter store is the single filter source (§7.3); Tabulator owns
 // column sort + CSV.
 
-test.describe('Browse', () => {
-  test('free-text search narrows and clears', async ({ page }) => {
+test.describe('Dataset (entry page)', () => {
+  test('the entry page is the dataset table and nothing else; /browse still lands on it', async ({
+    page,
+  }) => {
+    await gotoRoute(page, '/')
+    await expect(page.getByRole('heading', { level: 1, name: 'Dataset' })).toBeVisible()
+    await expect(shownCount(page)).toHaveText('470')
+    // No chart on the entry page: every graph has its own page under /charts.
+    await expect(page.locator('.js-plotly-plot')).toHaveCount(0)
+    await expect(page.locator('.tv-phylotree')).toHaveCount(0)
+
     await gotoRoute(page, '/browse')
+    await expect(page.getByRole('heading', { level: 1, name: 'Dataset' })).toBeVisible()
+    await expect(shownCount(page)).toHaveText('470')
+  })
+
+  test('free-text search narrows and clears', async ({ page }) => {
+    await gotoRoute(page, '/')
     await expect(shownCount(page)).toHaveText('470')
 
     const search = page.locator('input[type="search"]')
@@ -20,7 +35,7 @@ test.describe('Browse', () => {
   })
 
   test('a facet checkbox filters the table', async ({ page }) => {
-    await gotoRoute(page, '/browse')
+    await gotoRoute(page, '/')
     await expect(shownCount(page)).toHaveText('470')
 
     // Open the Specifier disclosure and tick TRP (139 loci; matches summary.json).
@@ -35,7 +50,7 @@ test.describe('Browse', () => {
   })
 
   test('column sort reorders the rows', async ({ page }) => {
-    await gotoRoute(page, '/browse')
+    await gotoRoute(page, '/')
     await expect(shownCount(page)).toHaveText('470')
 
     const meanHeader = page.locator('.tabulator-col[tabulator-field="mean_pairwise_identity"]')
@@ -53,7 +68,7 @@ test.describe('Browse', () => {
   })
 
   test('CSV export downloads the current selection', async ({ page }) => {
-    await gotoRoute(page, '/browse')
+    await gotoRoute(page, '/')
     await expect(shownCount(page)).toHaveText('470')
 
     const [download] = await Promise.all([

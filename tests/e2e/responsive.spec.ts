@@ -20,14 +20,15 @@ test.describe('Responsive type hierarchy', () => {
   test('the ramp keeps hero > section-title > lead at phone and desktop widths', async ({
     page,
   }) => {
-    // The dashboard carries the full masthead + section ramp in one view.
+    // The element-pair chart page carries the full masthead + section ramp in one view
+    // (its three-element panel is a titled section card).
     for (const width of [380, 1440]) {
       await page.setViewportSize({ width, height: 900 })
-      await gotoRoute(page, '/')
+      await gotoRoute(page, '/charts/pairs')
       // Wait for a section card to render so its h2 exists, then for fonts + the hero fit.
       const sectionTitle = page.locator('section.rounded-panel h2').first()
       await expect(sectionTitle).toBeVisible({ timeout: 30_000 })
-      await expect(page.getByRole('heading', { level: 1, name: 'Dashboard' })).toHaveAttribute(
+      await expect(page.getByRole('heading', { level: 1, name: 'Element-pair matrix' })).toHaveAttribute(
         'data-fitted',
         '',
       )
@@ -47,9 +48,9 @@ test.describe('Responsive type hierarchy', () => {
 
   test('the hero title grows as the viewport widens and shrinks back', async ({ page }) => {
     await page.setViewportSize({ width: 600, height: 900 })
-    await gotoRoute(page, '/browse')
+    await gotoRoute(page, '/')
 
-    const h1 = page.getByRole('heading', { level: 1, name: 'Browse' })
+    const h1 = page.getByRole('heading', { level: 1, name: 'Dataset' })
     await expect(h1).toHaveAttribute('data-fitted', '') // first fit has landed
     await page.evaluate(async () => {
       await document.fonts.ready

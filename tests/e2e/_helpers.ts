@@ -37,10 +37,7 @@ export async function gotoRoute(page: Page, hash: string): Promise<void> {
 export async function readMatrixCell(page: Page, x: string, y: string): Promise<number | null> {
   return page.evaluate(
     ({ x, y }) => {
-      const h3 = Array.from(document.querySelectorAll('h3')).find((h) =>
-        h.textContent?.includes('Element-pair matrix'),
-      )
-      const plot = h3?.closest('div.lg\\:col-span-3')?.querySelector('.js-plotly-plot') as
+      const plot = document.querySelector('[data-chart="matrix"] .js-plotly-plot') as
         | { data?: Array<{ x?: string[]; y?: string[]; z?: (number | null)[][] }> }
         | null
       const trace = plot?.data?.[0]
@@ -55,7 +52,7 @@ export async function readMatrixCell(page: Page, x: string, y: string): Promise<
 }
 
 /**
- * The dashboard's element-pair matrix is a Plotly heatmap; Plotly's drag layer
+ * The element-pair matrix (/charts/pairs) is a Plotly heatmap; Plotly's drag layer
  * intercepts real pointer events, so we drive the component's registered
  * `plotly_click` handler directly on the matrix graph div (the technique the
  * unit/component tests use). `cellFacetValue` folds (ILE,LEU)→"ILE;LEU".
@@ -68,10 +65,7 @@ export async function clickMatrixCell(
 ): Promise<void> {
   await page.evaluate(
     ({ x, y, z }) => {
-      const h3 = Array.from(document.querySelectorAll('h3')).find((h) =>
-        h.textContent?.includes('Element-pair matrix'),
-      )
-      const plot = h3?.closest('div.lg\\:col-span-3')?.querySelector('.js-plotly-plot') as
+      const plot = document.querySelector('[data-chart="matrix"] .js-plotly-plot') as
         | (Element & { emit?: (ev: string, data: unknown) => void })
         | null
       if (!plot || typeof plot.emit !== 'function') {
@@ -86,4 +80,9 @@ export async function clickMatrixCell(
 /** The "Showing N of 470 loci" toolbar count (the live cross-filtered selection). */
 export function shownCount(page: Page): Locator {
   return page.locator('p:has-text("Showing") strong').first()
+}
+
+/** The selection bar's "N of 470 loci" count on a chart page (the same shared selection). */
+export function selectionCount(page: Page): Locator {
+  return page.locator('[data-selection-bar] strong').first()
 }
