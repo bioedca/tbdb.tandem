@@ -155,7 +155,7 @@ export function truncateToWidth(text: string, font: string, maxPx: number): stri
 
 /**
  * Run `cb` once the document fonts have settled — canvas metrics are only correct after
- * the self-hosted Manrope / JetBrains Mono woff2 (font-display: swap) finish loading, so
+ * the self-hosted IBM Plex Sans / IBM Plex Mono woff2 (font-display: swap) finish loading, so
  * any measurement done before then must be redone. Calls back immediately where the
  * Font Loading API is absent (jsdom / SSR).
  */
