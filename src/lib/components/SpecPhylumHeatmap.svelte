@@ -35,11 +35,14 @@
 
   let {
     embedded = false,
+    solo = false,
     title = 'Specifier × phylum',
     subtitle = DEFAULT_SUBTITLE,
   }: {
     /** Render as an unframed section inside a parent panel instead of as its own Card. */
     embedded?: boolean
+    /** Render alone at page size, untitled, for its dedicated route. */
+    solo?: boolean
     title?: string
     subtitle?: string
   } = $props()
@@ -272,7 +275,7 @@
 {#snippet heatmapBody()}
   <!-- overflow-x-auto + a measured min-width: on a phone the cells keep a tappable size
        and the plot scrolls horizontally; on desktop the min never binds, so it fills. -->
-  <div bind:this={scrollWrap} class="relative h-[clamp(17rem,44vh,24rem)] w-full overflow-x-auto">
+  <div bind:this={scrollWrap} class="relative w-full overflow-x-auto {solo ? 'h-[clamp(20rem,58vh,38rem)]' : 'h-[clamp(17rem,44vh,24rem)]'}">
     <div
       bind:this={el}
       class="h-full w-full"
@@ -304,6 +307,10 @@
     </div>
     {@render heatmapBody()}
   </section>
+{:else if solo}
+  <Card>
+    {@render heatmapBody()}
+  </Card>
 {:else}
   <Card {title} {subtitle}>
     {@render heatmapBody()}

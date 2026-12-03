@@ -7,9 +7,9 @@
   import Spinner from './lib/components/Spinner.svelte'
 
   // Real nav (PLAN §7.2 routes); detail pages are reached from the table.
-  const nav = [
-    { path: '/', label: 'Dashboard' },
-    { path: '/browse', label: 'Browse' },
+  const nav: { path: string; label: string; prefix?: string }[] = [
+    { path: '/', label: 'Dataset' },
+    { path: '/charts/specifier', label: 'Charts', prefix: '/charts' },
     { path: '/tree', label: 'Similarity map' },
     { path: '/cloud', label: '3D cloud' },
     { path: '/about', label: 'About & method' },
@@ -57,14 +57,17 @@
         aria-label="Primary"
       >
         {#each nav as item (item.path)}
+          {@const active = item.prefix
+            ? router.location.startsWith(item.prefix)
+            : router.location === item.path || (item.path === '/' && router.location === '/browse')}
           <a
             href={item.path}
             use:link
             class="shrink-0 whitespace-nowrap rounded-md px-2.5 py-1.5 transition-colors duration-150 ease-standard hover:text-ink"
-            class:bg-surface-subtle={router.location === item.path}
-            class:text-ink={router.location === item.path}
-            class:text-muted={router.location !== item.path}
-            aria-current={router.location === item.path ? 'page' : undefined}
+            class:bg-surface-subtle={active}
+            class:text-ink={active}
+            class:text-muted={!active}
+            aria-current={active ? 'page' : undefined}
           >
             {item.label}
           </a>

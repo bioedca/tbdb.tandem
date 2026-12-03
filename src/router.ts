@@ -2,7 +2,7 @@ import type { Component } from 'svelte'
 import type { WrappedComponent } from 'svelte-spa-router'
 import { wrap } from 'svelte-spa-router/wrap'
 import Dashboard from './routes/Dashboard.svelte'
-import Browse from './routes/Browse.svelte'
+import Chart from './routes/Chart.svelte'
 import LocusDetail from './routes/LocusDetail.svelte'
 import Tree from './routes/Tree.svelte'
 import About from './routes/About.svelte'
@@ -15,7 +15,10 @@ import About from './routes/About.svelte'
 // boot bundle, so the dashboard's first paint never pays for WebGL (PLAN §6.2).
 export const routes: Record<string, Component<any, any> | WrappedComponent> = {
   '/': Dashboard,
-  '/browse': Browse,
+  // `/browse` was the full-screen table; the entry page is that table now.
+  '/browse': Dashboard,
+  '/charts': Chart,
+  '/charts/:chart': Chart,
   '/locus/:id': LocusDetail,
   '/tree': Tree,
   '/cloud': wrap({

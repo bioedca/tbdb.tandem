@@ -41,6 +41,14 @@
   import InfoTip from './InfoTip.svelte'
   import Spinner from './Spinner.svelte'
 
+  let {
+    view = 'all',
+  }: {
+    /** `bar` / `sankey` render that one chart alone, at page size, for its dedicated route. */
+    view?: 'all' | 'bar' | 'sankey'
+  } = $props()
+  const solo = $derived(view !== 'all')
+
   // ── Derived models (all boot from loci.json — no members.json needed) ───────────
   const bars = $derived<OperonBars | null>(
     store.status === 'ready' ? buildOperonBars(store.loci, store.selected) : null,
@@ -84,8 +92,8 @@
 
   // ── Plotly (dynamically imported; §7.1) ─────────────────────────────────────────
   let plotly = $state<PlotlyStatic | null>(null)
-  let barEl: HTMLDivElement
-  let sankeyEl: HTMLDivElement
+  let barEl = $state<HTMLDivElement>()!
+  let sankeyEl = $state<HTMLDivElement>()!
   let barBound = false
   // Live graph sizes (debounced) so margins, fonts, gaps and Sankey primitives adapt
   // to the available space (responsive).
@@ -265,12 +273,16 @@
   onMount(() => {
     let disposed = false
     let teardown: (() => void) | null = null
-    const unobserveBar = observeElementSize(barEl, (s) => (barSize = s), { fontsReady: true })
-    const unobserveSankey = observeElementSize(sankeyEl, (s) => (sankeySize = s), { fontsReady: true })
+    const unobserveBar = barEl
+      ? observeElementSize(barEl, (s) => (barSize = s), { fontsReady: true })
+      : () => {}
+    const unobserveSankey = sankeyEl
+      ? observeElementSize(sankeyEl, (s) => (sankeySize = s), { fontsReady: true })
+      : () => {}
     void import('plotly.js-dist-min').then((mod) => {
       if (disposed) return
       plotly = mod.default ?? (mod as unknown as PlotlyStatic)
-      teardown = fitOnResize(plotly, [barEl, sankeyEl])
+      teardown = fitOnResize(plotly, [barEl, sankeyEl].filter(Boolean))
     })
     return () => {
       disposed = true
@@ -281,10 +293,7 @@
   })
 </script>
 
-<Card
-  title="Regulated-operon breakdown"
-  subtitle="Each T-box sits in the leader of a downstream gene or operon and toggles its expression by sensing the charging state of one cognate tRNA: uncharged tRNA, which builds up when its amino acid is scarce, flips the switch. Loci are grouped here by the function class of that regulated gene or operon (split by classification source). Observed associations only, no evolutionary direction is implied."
->
+{#snippet typeChips()}
   <!-- Regulation type — shown as chips, not a toggle (§2.2/§9③) -->
   <div class="mb-4 flex flex-wrap items-center gap-2">
     <span class="text-small text-muted">Regulation type:</span>
@@ -303,78 +312,100 @@
       </button>
     {/each}
   </div>
+{/snippet}
 
-  <!-- grid-cols-1 + min-w-0: the mobile track is minmax(0,1fr) (not an `auto` track
-       sized to the Plotly plot's max-content), so the charts refit to the real column
-       width instead of overflowing the page. -->
-  <div class="grid grid-cols-1 gap-6 lg:grid-cols-5">
-    <!-- ① Stacked bars by func_class (solid = EC · hatched = text-inferred* · dotted = none) -->
-    <div class="min-w-0 lg:col-span-2">
-      <div class="mb-1 flex items-center gap-1">
-        <h3 class="text-small font-medium text-ink">By function class</h3>
-        <InfoTip term="func_class" />
-      </div>
-      <p class="mb-2 max-w-measure text-caption text-muted">
-        Function of the regulated gene (from its EC number or text annotation):
-        <span class="font-mono">aaRS</span> = aminoacyl-tRNA synthetase · biosynthesis = biosynthetic
-        enzyme (transferase/lyase) · transporter = membrane transporter/permease · oxidoreductase =
-        oxidation–reduction (redox) enzyme · unknown = no annotation.
-      </p>
-      <p class="mb-2 max-w-measure text-caption text-muted">
-        Classification source: backed by an EC (Enzyme Commission) number · inferred from the gene's
-        text annotation (<span class="font-mono">*</span>lower confidence) · or no annotation. Click a
-        bar to cross-filter.
-      </p>
-      <!-- Provenance key (custom HTML — Plotly's own legend renders the per-point
-           patterned bars white-on-transparent, i.e. invisible). The neutral swatches
-           show the solid/hatched/dotted SHAPE; the bars carry the same shapes, tinted
-           per func_class. -->
-      <div class="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-caption text-muted">
-        {#each TIERS as tier (tier.key)}
-          <span class="inline-flex items-center gap-1.5">
-            <span style={swatchStyle(tier.kind)} aria-hidden="true"></span>
-            {tier.name}
-          </span>
-        {/each}
-      </div>
-      <div class="relative h-[clamp(14rem,34vh,18rem)] w-full">
-        <div bind:this={barEl} class="h-full w-full"></div>
-        {#if store.status !== 'ready'}
-          <div class="absolute inset-0 grid place-items-center">
-            {#if store.status === 'error'}
-              <p class="text-small text-muted">Locus data unavailable.</p>
-            {:else}
-              <Spinner label="Loading loci…" />
-            {/if}
-          </div>
-        {/if}
-      </div>
+{#snippet loading()}
+  {#if store.status !== 'ready'}
+    <div class="absolute inset-0 grid place-items-center">
+      {#if store.status === 'error'}
+        <p class="text-small text-muted">Locus data unavailable.</p>
+      {:else}
+        <Spinner label="Loading loci…" />
+      {/if}
     </div>
+  {/if}
+{/snippet}
 
-    <!-- ② specifier → func_class Sankey (responder; narrows with the dashboard) -->
-    <div class="min-w-0 lg:col-span-3">
-      <h3 class="mb-1 text-small font-medium text-ink">Specifier → function coupling</h3>
-      <p class="mb-2 max-w-measure text-caption text-muted">
-        Each band counts the loci whose specifier amino acid (left, colored by amino acid) regulates a
-        given function class (right, in muted function-class colors). Width = number of loci, an observed
-        association, not a cause.
-      </p>
-      <div class="relative h-[clamp(20rem,50vh,30rem)] w-full">
-        <div bind:this={sankeyEl} class="h-full w-full"></div>
-        {#if store.status !== 'ready'}
-          <div class="absolute inset-0 grid place-items-center">
-            {#if store.status === 'error'}
-              <p class="text-small text-muted">Locus data unavailable.</p>
-            {:else}
-              <Spinner label="Loading loci…" />
-            {/if}
-          </div>
-        {:else if empty}
-          <div class="absolute inset-0 grid place-items-center">
-            <p class="text-small text-muted">No loci match the current filter.</p>
-          </div>
-        {/if}
-      </div>
-    </div>
+{#snippet barNotes()}
+  <p class="mb-2 max-w-measure text-caption text-muted">
+    Function of the regulated gene (from its EC number or text annotation):
+    <span class="font-mono">aaRS</span> = aminoacyl-tRNA synthetase · biosynthesis = biosynthetic
+    enzyme (transferase/lyase) · transporter = membrane transporter/permease · oxidoreductase =
+    oxidation–reduction (redox) enzyme · unknown = no annotation.
+  </p>
+  <p class="mb-2 max-w-measure text-caption text-muted">
+    Classification source: backed by an EC (Enzyme Commission) number · inferred from the gene's
+    text annotation (<span class="font-mono">*</span>lower confidence) · or no annotation. Click a
+    bar to cross-filter.
+  </p>
+  <!-- Provenance key (custom HTML — Plotly's own legend renders the per-point
+       patterned bars white-on-transparent, i.e. invisible). The neutral swatches
+       show the solid/hatched/dotted SHAPE; the bars carry the same shapes, tinted
+       per func_class. -->
+  <div class="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-caption text-muted">
+    {#each TIERS as tier (tier.key)}
+      <span class="inline-flex items-center gap-1.5">
+        <span style={swatchStyle(tier.kind)} aria-hidden="true"></span>
+        {tier.name}
+      </span>
+    {/each}
   </div>
-</Card>
+{/snippet}
+
+{#snippet barPanel()}
+  <div class="min-w-0 {solo ? 'grid gap-x-8 gap-y-3 lg:grid-cols-[minmax(0,1fr)_18rem]' : 'lg:col-span-2'}">
+    {#if !solo}
+      <div>
+        <div class="mb-1 flex items-center gap-1">
+          <h3 class="text-small font-medium text-ink">By function class</h3>
+          <InfoTip term="func_class" />
+        </div>
+        {@render barNotes()}
+      </div>
+    {/if}
+    <div class="relative w-full {solo ? 'h-[clamp(18rem,52vh,34rem)]' : 'h-[clamp(14rem,34vh,18rem)]'}">
+      <div bind:this={barEl} class="h-full w-full"></div>
+      {@render loading()}
+    </div>
+    {#if solo}<div>{@render barNotes()}</div>{/if}
+  </div>
+{/snippet}
+
+{#snippet sankeyPanel()}
+  <div class="min-w-0 {solo ? 'grid gap-x-8 gap-y-3 lg:grid-cols-[minmax(0,1fr)_18rem]' : 'lg:col-span-3'}">
+    {#if !solo}
+      <h3 class="mb-1 text-small font-medium text-ink">Specifier → function coupling</h3>
+    {/if}
+    <div class="relative w-full {solo ? 'h-[clamp(22rem,64vh,46rem)] lg:order-first' : 'order-last h-[clamp(20rem,50vh,30rem)]'}">
+      <div bind:this={sankeyEl} class="h-full w-full"></div>
+      {@render loading()}
+      {#if store.status === 'ready' && empty}
+        <div class="absolute inset-0 grid place-items-center">
+          <p class="text-small text-muted">No loci match the current filter.</p>
+        </div>
+      {/if}
+    </div>
+    <p class="mb-2 max-w-measure text-caption text-muted">
+      Each band counts the loci whose specifier amino acid (left, colored by amino acid) regulates a
+      given function class (right, in muted function-class colors). Width = number of loci, an observed
+      association, not a cause.
+    </p>
+  </div>
+{/snippet}
+
+{#if view === 'bar'}
+  <Card>{@render typeChips()}{@render barPanel()}</Card>
+{:else if view === 'sankey'}
+  <Card>{@render typeChips()}{@render sankeyPanel()}</Card>
+{:else}
+  <Card
+    title="Regulated-operon breakdown"
+    subtitle="Each T-box sits in the leader of a downstream gene or operon and toggles its expression by sensing the charging state of one cognate tRNA: uncharged tRNA, which builds up when its amino acid is scarce, flips the switch. Loci are grouped here by the function class of that regulated gene or operon (split by classification source). Observed associations only, no evolutionary direction is implied."
+  >
+    {@render typeChips()}
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-5">
+      {@render barPanel()}
+      {@render sankeyPanel()}
+    </div>
+  </Card>
+{/if}

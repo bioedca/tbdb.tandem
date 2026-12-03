@@ -31,6 +31,19 @@
   import SpecPhylumHeatmap from './SpecPhylumHeatmap.svelte'
   import Spinner from './Spinner.svelte'
 
+  let {
+    view = 'all',
+  }: {
+    /** `bar` / `matrix` render that one chart alone, at page size, for its dedicated route. */
+    view?: 'all' | 'bar' | 'matrix'
+  } = $props()
+  const solo = $derived(view !== 'all')
+  const PLOT_H = $derived(
+    solo
+      ? 'h-[clamp(22rem,64vh,46rem)]'
+      : 'h-[clamp(18rem,46vh,26rem)] 2xl:h-[clamp(26rem,40vh,40rem)]',
+  )
+
   // ── Derived models (bar boots from summary; matrix waits for members) ───────────
   const bar = $derived(store.summary ? barModel(store.summary.distributions.specifier) : null)
   const matrix = $derived(
@@ -40,8 +53,8 @@
 
   // ── Plotly (dynamically imported; §7.1) ─────────────────────────────────────────
   let plotly = $state<PlotlyStatic | null>(null)
-  let barEl: HTMLDivElement
-  let matrixEl: HTMLDivElement
+  let barEl = $state<HTMLDivElement>()!
+  let matrixEl = $state<HTMLDivElement>()!
   let barBound = false
   let matrixBound = false
   let barSize = $state({ w: 0, h: 0 })
@@ -247,12 +260,16 @@
   onMount(() => {
     let disposed = false
     let teardown: (() => void) | null = null
-    const unobserveBar = observeElementSize(barEl, (s) => (barSize = s), { fontsReady: true })
-    const unobserveMatrix = observeElementSize(matrixEl, (s) => (matrixSize = s), { fontsReady: true })
+    const unobserveBar = barEl
+      ? observeElementSize(barEl, (s) => (barSize = s), { fontsReady: true })
+      : () => {}
+    const unobserveMatrix = matrixEl
+      ? observeElementSize(matrixEl, (s) => (matrixSize = s), { fontsReady: true })
+      : () => {}
     void import('plotly.js-dist-min').then((mod) => {
       if (disposed) return
       plotly = mod.default ?? (mod as unknown as PlotlyStatic)
-      teardown = fitOnResize(plotly, [barEl, matrixEl])
+      teardown = fitOnResize(plotly, [barEl, matrixEl].filter(Boolean))
     })
     return () => {
       disposed = true
@@ -263,38 +280,37 @@
   })
 </script>
 
-<Card
-  title="Specificity overview"
-  subtitle="Each T-box element senses one amino acid via a specifier codon in its Stem I: the “specifier” shown here is that amino acid (3-letter code). The bar counts loci by specifier; the matrix counts two-element loci by the specifiers of their two elements. Click a bar or cell to cross-filter."
->
-  <!-- grid-cols-1 makes the mobile track minmax(0,1fr) (not an `auto` track sized to
-       the Plotly plot's max-content), and min-w-0 lets each panel shrink below the
-       plot's intrinsic width so Plotly refits to the real column width instead of
-       overflowing the page. -->
-  <div class="grid grid-cols-1 gap-6 lg:grid-cols-5">
-    <!-- Specifier-AA bar (locus-level; boots from summary.json) -->
-    <div class="min-w-0 lg:col-span-2">
-      <div class="mb-1 flex items-center gap-1">
-        <h3 class="text-small font-medium text-ink">Specifier (per locus)</h3>
-        <InfoTip term="specifier" />
-      </div>
-      <div bind:this={barEl} class="h-[clamp(18rem,46vh,26rem)] w-full 2xl:h-[clamp(26rem,40vh,40rem)]"></div>
-      <p class="mt-2 max-w-measure text-caption text-muted">
-        Each locus counted once by its overall specifier; mixed loci appear as
-        <span class="font-mono">A;B</span> (e.g. ILE;LEU).
-      </p>
+{#snippet barPanel()}
+  <div class="min-w-0 {solo ? 'grid gap-x-8 gap-y-3 lg:grid-cols-[minmax(0,1fr)_18rem]' : 'lg:col-span-2'}">
+    <div class="min-w-0">
+      {#if !solo}
+        <div class="mb-1 flex items-center gap-1">
+          <h3 class="text-small font-medium text-ink">Specifier (per locus)</h3>
+          <InfoTip term="specifier" />
+        </div>
+      {/if}
+      <div bind:this={barEl} class="{PLOT_H} w-full"></div>
     </div>
+    <p class="max-w-measure text-caption text-muted {solo ? '' : 'mt-2'}">
+      Each locus counted once by its overall specifier; mixed loci appear as
+      <span class="font-mono">A;B</span> (e.g. ILE;LEU).
+    </p>
+  </div>
+{/snippet}
 
-    <!-- Symmetric element-pair matrix (element-level; needs members.json) -->
-    <div class="min-w-0 lg:col-span-3">
-      <div class="mb-1 flex items-center gap-1">
-        <h3 class="text-small font-medium text-ink">Element-pair matrix (symmetric)</h3>
-        <InfoTip
-          label="Element-pair matrix"
-          tip="Each cell counts the two-element loci whose two elements carry those two specifiers (row × column). The grid is folded, so every pair appears on both sides of the diagonal."
-        />
-      </div>
-      <div class="relative h-[clamp(18rem,46vh,26rem)] w-full 2xl:h-[clamp(26rem,40vh,40rem)]">
+{#snippet matrixPanel()}
+  <div class="min-w-0 {solo ? 'grid gap-x-8 gap-y-3 lg:grid-cols-[minmax(0,1fr)_18rem]' : 'lg:col-span-3'}">
+    <div class="min-w-0">
+      {#if !solo}
+        <div class="mb-1 flex items-center gap-1">
+          <h3 class="text-small font-medium text-ink">Element-pair matrix (symmetric)</h3>
+          <InfoTip
+            label="Element-pair matrix"
+            tip="Each cell counts the two-element loci whose two elements carry those two specifiers (row × column). The grid is folded, so every pair appears on both sides of the diagonal."
+          />
+        </div>
+      {/if}
+      <div class="relative {PLOT_H} w-full">
         <div bind:this={matrixEl} class="h-full w-full"></div>
         {#if store.membersStatus !== 'ready'}
           <div class="absolute inset-0 grid place-items-center">
@@ -306,20 +322,35 @@
           </div>
         {/if}
       </div>
-      <p class="mt-2 max-w-measure text-caption text-muted">
-        Each cell = number of two-element loci with those two specifiers (row × column); darker = more
-        loci, <span class="font-mono">?</span> = an element whose specifier is unresolved.
-        <span class="font-medium text-body">Diagonal</span> cells = same-specifier loci (both elements sense
-        the same amino acid); <span class="font-medium text-body">off-diagonal</span> = mixed. Cell color is
-        count only. Read the amino acids from the row and column labels. The largest off-diagonal
-        cell, <span class="font-mono">ILE×LEU</span> (10 loci), pairs an isoleucine-sensing element with a
-        leucine-sensing one, both branched-chain amino acids.
-      </p>
     </div>
+    <p class="max-w-measure text-caption text-muted {solo ? '' : 'mt-2'}">
+      Each cell = number of two-element loci with those two specifiers (row × column); darker = more
+      loci, <span class="font-mono">?</span> = an element whose specifier is unresolved.
+      <span class="font-medium text-body">Diagonal</span> cells = same-specifier loci (both elements sense
+      the same amino acid); <span class="font-medium text-body">off-diagonal</span> = mixed. Cell color is
+      count only. Read the amino acids from the row and column labels. The largest off-diagonal
+      cell, <span class="font-mono">ILE×LEU</span> (10 loci), pairs an isoleucine-sensing element with a
+      leucine-sensing one, both branched-chain amino acids.
+    </p>
   </div>
+{/snippet}
 
-  <SpecPhylumHeatmap
-    embedded
-    subtitle="The same specificity overview crossed with phylum. Axes stay stable while the counts respond to the dashboard filter; cells use the neutral phylum ramp so the non-Firmicutes outliers remain easy to spot."
-  />
-</Card>
+{#if view === 'bar'}
+  <Card>{@render barPanel()}</Card>
+{:else if view === 'matrix'}
+  <Card>{@render matrixPanel()}</Card>
+{:else}
+  <Card
+    title="Specificity overview"
+    subtitle="Each T-box element senses one amino acid via a specifier codon in its Stem I: the “specifier” shown here is that amino acid (3-letter code). The bar counts loci by specifier; the matrix counts two-element loci by the specifiers of their two elements. Click a bar or cell to cross-filter."
+  >
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-5">
+      {@render barPanel()}
+      {@render matrixPanel()}
+    </div>
+    <SpecPhylumHeatmap
+      embedded
+      subtitle="The same specificity overview crossed with phylum. Axes stay stable while the counts respond to the dashboard filter; cells use the neutral phylum ramp so the non-Firmicutes outliers remain easy to spot."
+    />
+  </Card>
+{/if}
