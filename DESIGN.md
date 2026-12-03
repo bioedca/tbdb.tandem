@@ -20,43 +20,43 @@ colors:
   chrome-fg: "#f1f4eb"
 typography:
   hero:
-    fontFamily: "Manrope Variable, Manrope Fallback, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.875rem, 1.3rem + 2.2vw, 2.625rem)"
+    fontFamily: "IBM Plex Sans Variable, IBM Plex Sans Fallback, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(1.75rem, 1.3rem + 1.8vw, 2.375rem)"
     fontWeight: 600
-    lineHeight: 1.08
-    letterSpacing: "-0.035em"
+    lineHeight: 1.12
+    letterSpacing: "-0.018em"
   display:
-    fontFamily: "JetBrains Mono Variable, ui-monospace, monospace"
+    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
     fontSize: "clamp(1.625rem, 1.35rem + 1.4vw, 2.125rem)"
-    fontWeight: 600
+    fontWeight: 500
     lineHeight: 1.05
-    letterSpacing: "-0.01em"
+    letterSpacing: "-0.02em"
   h2:
-    fontFamily: "Manrope Variable, Manrope Fallback, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.1875rem, 1rem + 0.8vw, 1.4375rem)"
+    fontFamily: "IBM Plex Sans Variable, IBM Plex Sans Fallback, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(1.125rem, 1rem + 0.5vw, 1.3125rem)"
     fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: "-0.025em"
+    lineHeight: 1.25
+    letterSpacing: "-0.008em"
   lead:
-    fontFamily: "Manrope Variable, Manrope Fallback, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.0625rem, 0.95rem + 0.5vw, 1.1875rem)"
+    fontFamily: "IBM Plex Sans Variable, IBM Plex Sans Fallback, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(1.0625rem, 1rem + 0.25vw, 1.125rem)"
     fontWeight: 400
-    lineHeight: 1.65
+    lineHeight: 1.6
   body:
-    fontFamily: "Manrope Variable, Manrope Fallback, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "IBM Plex Sans Variable, IBM Plex Sans Fallback, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: "1.5rem"
   small:
-    fontFamily: "Manrope Variable, Manrope Fallback, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "IBM Plex Sans Variable, IBM Plex Sans Fallback, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.875rem"
     lineHeight: "1.25rem"
   caption:
-    fontFamily: "Manrope Variable, Manrope Fallback, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "IBM Plex Sans Variable, IBM Plex Sans Fallback, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.75rem"
     lineHeight: "1rem"
   data-label:
-    fontFamily: "JetBrains Mono Variable, ui-monospace, monospace"
+    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
     fontSize: "0.75rem"
     fontWeight: 500
     lineHeight: "1rem"
@@ -145,7 +145,7 @@ charts need the room.
 **Key Characteristics:**
 - Sage paper and forest ink, with no chromatic accent in the interface.
 - Hairlines in place of shadows; no `box-shadow` anywhere.
-- Manrope for the interface, JetBrains Mono reserved for data.
+- IBM Plex Sans for the interface, IBM Plex Mono reserved for data.
 - Small radii: 4px, 5px and 9px.
 - Interaction marked by ink, weight, underline, border or fill.
 - Data colours untouched and always on the lightest surface.
@@ -200,19 +200,20 @@ pale limes (GLY, VAL) lose contrast on every step toward the sage tint.
 
 ## Typography
 
-**Display Font:** Manrope Variable (with a metric-matched Arial fallback)
-**Body Font:** Manrope Variable
-**Label/Mono Font:** JetBrains Mono Variable
+**Display Font:** IBM Plex Sans Variable (with a metric-matched Arial fallback)
+**Body Font:** IBM Plex Sans Variable, with its true italic for species names
+**Label/Mono Font:** IBM Plex Mono (400, 500, 600)
 
-**Character:** A warm geometric sans with tight display tracking, paired with a technical mono that
+**Character:** A sober technical sans with only light display tracking, paired with the mono drawn
+for it. One family for text and data, so the page reads as an instrument. The mono
 only ever sets data: numbers, identifiers, coordinates, sequences, axis ticks, and short capital
 data labels.
 
 ### Hierarchy
-- **Hero** (600, 30px to 42px fluid, 1.08, -0.035em): one page title per route, fitted to a line.
-- **Display** (mono 600, 26px to 34px fluid, 1.05): KPI and stat numbers.
-- **H2** (600, 19px to 23px fluid, 1.2, -0.025em): every card and section title.
-- **Lead** (400, 17px to 19px fluid, 1.65, in `muted`): the standfirst under a page title, capped
+- **Hero** (600, 28px to 38px fluid, 1.12, -0.018em): one page title per route, fitted to a line.
+- **Display** (mono 500, 26px to 34px fluid, 1.05): KPI and stat numbers.
+- **H2** (600, 18px to 21px fluid, 1.25, -0.008em): every card and section title.
+- **Lead** (400, 17px to 18px fluid, 1.6, in `muted`): the standfirst under a page title, capped
   at 58ch. Emphasised terms step up to ink at weight 600.
 - **Body** (400, 16px, 24px line): prose, capped at 60ch in long-form cards.
 - **Small** (14px) and **Caption** (12px): controls, table cells, hints. Controls and navigation
